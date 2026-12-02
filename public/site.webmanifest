@@ -1,0 +1,21 @@
+{
+  "name": "dhanzs.dev",
+  "short_name": "dhanzs.dev",
+  "description": "Hánzs Dániel (danielhanzs) — Open Source & Full-Stack Developer",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#7e22ce",
+  "background_color": "#090714",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
