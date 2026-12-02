@@ -342,75 +342,26 @@ const otherProjects = PROJECTS.filter((p) => !p.featured);
   </div>
 </section>
 
-<!-- ABOUT & TECH STACK -->
-<section id="about" class="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="about-heading">
-  <div class="grid gap-10 lg:grid-cols-12">
-    <div data-reveal class="lg:col-span-6">
+<!-- ABOUT -->
+<section id="about" class="mx-auto max-w-6xl px-4 py-12 sm:px-6" aria-labelledby="about-heading">
+  <div
+    data-reveal
+    data-glow-card
+    data-tilt-card
+    data-tilt-max="3"
+    class="glass-card glow-card tilt-card rounded-3xl p-6 sm:p-10"
+  >
+    <div class="tilt-glare" aria-hidden="true"></div>
+    <div class="max-w-3xl">
       <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)]">
         {t.about.eyebrow}
       </p>
       <h2 id="about-heading" class="mt-2 font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
         {t.about.title}
       </h2>
-
-      <div class="mt-6 space-y-4 text-base leading-relaxed text-[var(--text-secondary)]">
-        {t.about.paragraphs.map((p) => (
-          <p>{p}</p>
-        ))}
-      </div>
-
-      <h3 class="mt-8 font-display text-lg font-bold text-[var(--text-primary)]">
-        {t.about.principlesTitle}
-      </h3>
-      <div class="mt-4 space-y-3">
-        {t.about.principles.map((item) => (
-          <div class="glass-card glow-card rounded-2xl p-4" data-glow-card>
-            <h4 class="text-sm font-bold text-[var(--text-primary)]">{item.title}</h4>
-            <p class="mt-1 text-sm text-[var(--text-secondary)]">{item.desc}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    <div data-reveal data-reveal-delay="120" class="lg:col-span-6">
-      <div class="glass-card glow-card flex h-full flex-col rounded-3xl p-6 sm:p-8" data-glow-card>
-        <h3 class="font-display text-xl font-bold text-[var(--text-primary)]">
-          {t.about.stackTitle}
-        </h3>
-
-        <div class="mt-6 space-y-7">
-          {t.about.stackCategories.map((cat) => (
-            <div>
-              <h4 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                {cat.name}
-              </h4>
-              <div class="mt-3 flex flex-wrap gap-2.5">
-                {cat.items.map((tech) => (
-                  <span class="tech-pill cursor-default rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2 font-mono text-xs font-medium text-[var(--text-primary)]">
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div class="mt-auto pt-8">
-          <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-code)] p-4 font-mono text-xs leading-relaxed text-[var(--text-secondary)]">
-          <div class="flex items-center gap-2 text-[var(--text-muted)]">
-            <span class="h-2.5 w-2.5 rounded-full bg-purple-500/70" aria-hidden="true"></span>
-            <span class="h-2.5 w-2.5 rounded-full bg-fuchsia-400/70" aria-hidden="true"></span>
-            <span class="h-2.5 w-2.5 rounded-full bg-indigo-400/70" aria-hidden="true"></span>
-            <span class="ml-1">dhanzs.dev — profile.toml</span>
-          </div>
-          <pre class="mt-3 overflow-x-auto text-[var(--accent-text)]"><code>{`[developer]
-name = "Hánzs Dániel"
-handle = "danielhanzs"
-focus = ["COSMIC Desktop", "Rust", "TypeScript"]
-flagship = "https://orbit.dhanzs.dev/"`}</code></pre>
-          </div>
-        </div>
-      </div>
+      <p class="mt-4 text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+        {t.about.summary}
+      </p>
     </div>
   </div>
 </section>

@@ -75,17 +75,7 @@ export interface TranslationSchema {
   about: {
     eyebrow: string;
     title: string;
-    paragraphs: string[];
-    principlesTitle: string;
-    principles: {
-      title: string;
-      desc: string;
-    }[];
-    stackTitle: string;
-    stackCategories: {
-      name: string;
-      items: string[];
-    }[];
+    summary: string;
   };
   sponsor: {
     eyebrow: string;
@@ -301,38 +291,10 @@ export const translations: Record<Lang, TranslationSchema> = {
       moreOnGithubCta: 'Explore @danielhanzs',
     },
     about: {
-      eyebrow: 'Developer Profile',
-      title: 'Craftsmanship across Systems & Web',
-      paragraphs: [
-        'I build software with a strong focus on ergonomics, keyboard accessibility, and native responsiveness. On Linux, my current focus is the COSMIC desktop ecosystem — turning everyday system controls, developer dashboards, and calm visual polish into fast Rust applets.',
-        'On the web side, I design accessible, high-contrast, static-first experiences with TypeScript and modern CSS that feel responsive to the cursor without sacrificing performance or WCAG compliance.',
-      ],
-      principlesTitle: 'How I Build',
-      principles: [
-        {
-          title: 'Native & Fast',
-          desc: 'Low memory footprint, instant startup, and smooth frame pacing in Rust and modern web standards.',
-        },
-        {
-          title: 'Accessible by Default',
-          desc: 'Full keyboard control, semantic markup, crisp contrast in both dark and light themes, and reduced-motion respect.',
-        },
-        {
-          title: 'Community First',
-          desc: 'Transparent roadmaps, localized interfaces (Fluent / i18n), and reproducible packaging via Flatpak.',
-        },
-      ],
-      stackTitle: 'Core Stack & Ecosystem',
-      stackCategories: [
-        {
-          name: 'Systems & Desktop',
-          items: ['Rust', 'COSMIC / libcosmic', 'Wayland', 'Flatpak', 'DBus / Keyring', 'Linux'],
-        },
-        {
-          name: 'Web & Tooling',
-          items: ['TypeScript', 'Astro', 'Tailwind CSS', 'HTML5 Canvas', 'Node.js', 'WCAG 2.1 AA'],
-        },
-      ],
+      eyebrow: 'About',
+      title: 'Full-stack developer, end to end.',
+      summary:
+        'From Linux desktop apps and backend architecture to frontend interfaces and deployment — I build complete products from idea to production.',
     },
     sponsor: {
       eyebrow: 'Sponsor Hub',
@@ -681,38 +643,10 @@ export const translations: Record<Lang, TranslationSchema> = {
       moreOnGithubCta: '@danielhanzs profilja',
     },
     about: {
-      eyebrow: 'Fejlesztői Profil',
-      title: 'Minőség rendszer- és webszinten',
-      paragraphs: [
-        'Olyan szoftvereket építek, ahol az ergonómia, a billentyűzetes elérhetőség és a natív reszponzivitás alapelv. Linuxon jelenleg a COSMIC ökoszisztémára fókuszálok — a mindennapi rendszervezérlőket és fejlesztői műszerfalakat gyors Rust appletekbe sűrítem.',
-        'Webes oldalon TypeScripttel és modern CSS-sel olyan akadálymentes, kontrasztos, statikus-első felületeket készítek, amelyek látványosan reagálnak az egérmozgásra a teljesítmény és a WCAG-megfelelés feláldozása nélkül.',
-      ],
-      principlesTitle: 'Alapelvek',
-      principles: [
-        {
-          title: 'Natív és gyors',
-          desc: 'Alacsony erőforrás-igény, azonnali reakció és sima képfrissítés Rustban és modern webes szabványokkal.',
-        },
-        {
-          title: 'Akadálymentesség alapból',
-          desc: 'Teljes billentyűzetes navigáció, szemantikus HTML, erős kontraszt sötét és világos módban, valamint csökkentett mozgás támogatás.',
-        },
-        {
-          title: 'Közösségközpontúság',
-          desc: 'Nyitott forráskód, többnyelvűsítés (Fluent / i18n) és reprodukálható Flatpak csomagolás.',
-        },
-      ],
-      stackTitle: 'Technológiai Stack',
-      stackCategories: [
-        {
-          name: 'Rendszer & Linux Desktop',
-          items: ['Rust', 'COSMIC / libcosmic', 'Wayland', 'Flatpak', 'DBus / Keyring', 'Linux'],
-        },
-        {
-          name: 'Web & Eszköztár',
-          items: ['TypeScript', 'Astro', 'Tailwind CSS', 'HTML5 Canvas', 'Node.js', 'WCAG 2.1 AA'],
-        },
-      ],
+      eyebrow: 'Rólam',
+      title: 'Full stack fejlesztő, az elejétől a végéig.',
+      summary:
+        'Az ötlettől a kész, éles rendszerig — backend, frontend, asztali alkalmazások és üzemeltetés egy kézben.',
     },
     sponsor: {
       eyebrow: 'Támogatói Hub',
