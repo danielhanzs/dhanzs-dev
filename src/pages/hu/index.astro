@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HomePage from '../../components/HomePage.astro';
+import { getTranslations } from '../../i18n/utils';
+
+const lang = 'hu';
+const t = getTranslations(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.meta.homeTitle}
+  description={t.meta.homeDescription}
+  currentPath="/hu/"
+  pageType="home"
+>
+  <HomePage lang={lang} />
+</BaseLayout>

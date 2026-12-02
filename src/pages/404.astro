@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getTranslations } from '../i18n/utils';
+
+const lang = 'en';
+const t = getTranslations(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title="404 — dhanzs.dev"
+  description={t.notFound.description}
+  currentPath="/404"
+  pageType="notFound"
+>
+  <section class="mx-auto flex max-w-3xl flex-col items-center justify-center px-4 py-28 text-center sm:px-6">
+    <p class="font-mono text-sm font-semibold uppercase tracking-widest text-[var(--accent-text)]">
+      {t.notFound.code}
+    </p>
+    <h1 class="mt-3 font-display text-4xl font-bold text-[var(--text-primary)] sm:text-5xl">
+      {t.notFound.title}
+    </h1>
+    <p class="mt-4 max-w-md text-base text-[var(--text-secondary)]">
+      {t.notFound.description}
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="/" data-magnetic class="magnetic-btn btn-primary rounded-xl px-5 py-3 text-sm font-semibold">
+        {t.notFound.backHome}
+      </a>
+      <a href="/orbit" data-magnetic class="magnetic-btn btn-secondary rounded-xl px-5 py-3 text-sm font-semibold">
+        {t.notFound.exploreOrbit}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

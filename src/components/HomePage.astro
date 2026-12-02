@@ -1,0 +1,483 @@
+---
+import { Image } from 'astro:assets';
+import dropdownImg from '../assets/orbit/dropdown.png';
+import type { Lang } from '../i18n/translations';
+import { getLocalizedPath, getTranslations } from '../i18n/utils';
+import { PROJECTS, SOCIAL_LINKS } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+const orbitPath = getLocalizedPath('/orbit', lang);
+const otherProjects = PROJECTS.filter((p) => !p.featured);
+---
+
+<!-- HERO SECTION -->
+<section class="relative overflow-hidden border-b border-[var(--border-subtle)] py-20 sm:py-28">
+  <canvas
+    data-orbital-canvas
+    class="pointer-events-none absolute inset-0 h-full w-full"
+    aria-hidden="true"
+  ></canvas>
+
+  <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="max-w-3xl">
+      <div
+        class="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[var(--accent-text)] shadow-sm backdrop-blur-md"
+      >
+        <span class="h-2 w-2 rounded-full bg-fuchsia-400 orbit-dot-pulse" aria-hidden="true"></span>
+        <span>{t.hero.badge}</span>
+      </div>
+
+      <h1
+        class="mt-6 font-display text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-6xl sm:leading-[1.08]"
+      >
+        {t.hero.titlePrefix}
+        <span class="text-gradient-purple">{t.hero.titleHighlight}</span>
+      </h1>
+
+      <p
+        class="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--text-secondary)] sm:text-xl"
+      >
+        {t.hero.subtitle}
+      </p>
+
+      <div class="mt-9 flex flex-wrap items-center gap-3.5">
+        <a
+          href={orbitPath}
+          data-magnetic
+          class="magnetic-btn btn-primary rounded-xl px-5 py-3 text-sm font-semibold"
+        >
+          <span>{t.hero.ctaOrbit}</span>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"></path>
+          </svg>
+        </a>
+
+        <a
+          href="#projects"
+          data-magnetic
+          class="magnetic-btn btn-secondary rounded-xl px-5 py-3 text-sm font-semibold"
+        >
+          <span>{t.hero.ctaProjects}</span>
+        </a>
+
+        <a
+          href="#sponsor"
+          data-magnetic
+          class="magnetic-btn rounded-xl border border-[var(--border-subtle)] bg-purple-500/10 px-5 py-3 text-sm font-semibold text-[var(--accent-text)] transition-colors hover:border-[var(--border-strong)] hover:bg-purple-500/20"
+        >
+          <span>{t.hero.ctaSponsor}</span>
+        </a>
+      </div>
+
+      <dl
+        class="mt-12 grid grid-cols-1 gap-4 border-t border-[var(--border-subtle)] pt-8 sm:grid-cols-3"
+      >
+        {t.hero.stats.map((stat) => (
+          <div class="glass-card glow-card rounded-2xl px-4 py-3.5" data-glow-card>
+            <dt class="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">
+              {stat.label}
+            </dt>
+            <dd class="mt-1 font-display text-base font-semibold text-[var(--text-primary)]">
+              {stat.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PROJECT: ORBIT -->
+<section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24" aria-labelledby="featured-orbit-heading">
+  <div data-reveal class="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)]">
+        {t.featured.eyebrow}
+      </p>
+      <h2 id="featured-orbit-heading" class="mt-2 font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
+        {t.featured.title}
+      </h2>
+    </div>
+    <a
+      href={SOCIAL_LINKS.orbitWebsite}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-1.5 font-mono text-sm font-medium text-[var(--accent-text)] underline decoration-purple-400/40 underline-offset-4 transition-colors hover:decoration-purple-400"
+    >
+      <span>orbit.dhanzs.dev</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+
+  <div
+    data-reveal
+    data-glow-card
+    data-tilt-card
+    data-tilt-max="4"
+    class="glass-card glow-card tilt-card rounded-3xl p-6 sm:p-10"
+  >
+    <div class="tilt-glare" aria-hidden="true"></div>
+
+    <div class="grid items-center gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <div class="flex items-center gap-3.5">
+          <img
+            src="/images/orbit/icon.svg"
+            alt=""
+            width="48"
+            height="48"
+            class="h-12 w-12 rounded-xl border border-[var(--border-subtle)] bg-purple-950/40 p-1.5"
+          />
+          <div class="flex flex-wrap gap-2">
+            {['Rust', 'COSMIC', 'Wayland', 'GPL-3.0'].map((badge) => (
+              <span class="rounded-full border border-[var(--border-subtle)] bg-purple-500/10 px-2.5 py-0.5 font-mono text-xs font-medium text-[var(--accent-text)]">
+                {badge}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <p class="mt-6 text-base leading-relaxed text-[var(--text-secondary)]">
+          {t.featured.description}
+        </p>
+
+        <ul class="mt-6 space-y-2.5">
+          {t.featured.highlights.map((item) => (
+            <li class="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]">
+              <span
+                class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-gradient-to-tr from-purple-500 to-fuchsia-400"
+                aria-hidden="true"
+              ></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a
+            href={orbitPath}
+            data-magnetic
+            class="magnetic-btn btn-primary rounded-xl px-4 py-2.5 text-sm font-semibold"
+          >
+            <span>{t.featured.internalCta}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href={SOCIAL_LINKS.orbitWebsite}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-magnetic
+            class="magnetic-btn btn-secondary rounded-xl px-4 py-2.5 text-sm font-semibold"
+          >
+            <span>{t.featured.externalCta}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            href={SOCIAL_LINKS.orbitRepo}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] px-4 py-2.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+          >
+            <span>{t.featured.githubCta}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <a
+          href={orbitPath}
+          class="group relative block overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-code)] p-2 shadow-2xl transition-transform duration-300 hover:scale-[1.01]"
+        >
+          <Image
+            src={dropdownImg}
+            alt={t.featured.imageAlt}
+            widths={[480, 760]}
+            sizes="(max-width: 1024px) 100vw, 520px"
+            class="max-h-[460px] w-full rounded-xl object-cover object-top"
+          />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS CATALOG -->
+<section id="projects" class="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="projects-heading">
+  <div data-reveal class="max-w-2xl">
+    <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)]">
+      {t.projects.eyebrow}
+    </p>
+    <h2 id="projects-heading" class="mt-2 font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
+      {t.projects.title}
+    </h2>
+    <p class="mt-3 text-base text-[var(--text-secondary)]">
+      {t.projects.subtitle}
+    </p>
+  </div>
+
+  <div class="mt-10 grid gap-6 md:grid-cols-3">
+    {otherProjects.map((project, idx) => (
+      <article
+        data-reveal
+        data-reveal-delay={String(idx * 80)}
+        data-glow-card
+        data-tilt-card
+        data-tilt-max="6"
+        class="glass-card glow-card tilt-card flex flex-col justify-between rounded-2xl p-6"
+      >
+        <div class="tilt-glare" aria-hidden="true"></div>
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-full border border-[var(--border-subtle)] bg-purple-500/10 px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-text)]">
+              {project.status[lang]}
+            </span>
+            {project.license && (
+              <span class="font-mono text-xs text-[var(--text-muted)]">{project.license}</span>
+            )}
+          </div>
+
+          <h3 class="mt-4 font-display text-xl font-bold text-[var(--text-primary)]">
+            {project.name}
+          </h3>
+          <p class="mt-1 text-sm font-medium text-[var(--accent-text)]">
+            {project.tagline[lang]}
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+            {project.description[lang]}
+          </p>
+        </div>
+
+        <div class="mt-6">
+          <div class="flex flex-wrap gap-1.5">
+            {project.tags.map((tag) => (
+              <span class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-xs text-[var(--text-secondary)]">
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <div class="mt-5 flex flex-wrap gap-3 border-t border-[var(--border-subtle)] pt-4">
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-text)] transition-colors hover:underline"
+            >
+              <span>{t.projects.viewRepo}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    ))}
+
+    <!-- More on GitHub card -->
+    <article
+      data-reveal
+      data-reveal-delay="160"
+      data-glow-card
+      data-tilt-card
+      data-tilt-max="6"
+      class="glass-card glow-card tilt-card flex flex-col justify-between rounded-2xl border-dashed p-6"
+    >
+      <div class="tilt-glare" aria-hidden="true"></div>
+      <div>
+        <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-purple-500/15 text-[var(--accent-text)]">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+            ></path>
+          </svg>
+        </div>
+
+        <h3 class="mt-4 font-display text-xl font-bold text-[var(--text-primary)]">
+          {t.projects.moreOnGithubTitle}
+        </h3>
+        <p class="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+          {t.projects.moreOnGithubDesc}
+        </p>
+      </div>
+
+      <div class="mt-6 border-t border-[var(--border-subtle)] pt-4">
+        <a
+          href={SOCIAL_LINKS.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-magnetic
+          class="magnetic-btn btn-secondary w-full rounded-xl px-4 py-2.5 text-sm font-semibold"
+        >
+          <span>{t.projects.moreOnGithubCta}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ABOUT & TECH STACK -->
+<section id="about" class="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="about-heading">
+  <div class="grid gap-10 lg:grid-cols-12">
+    <div data-reveal class="lg:col-span-6">
+      <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)]">
+        {t.about.eyebrow}
+      </p>
+      <h2 id="about-heading" class="mt-2 font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
+        {t.about.title}
+      </h2>
+
+      <div class="mt-6 space-y-4 text-base leading-relaxed text-[var(--text-secondary)]">
+        {t.about.paragraphs.map((p) => (
+          <p>{p}</p>
+        ))}
+      </div>
+
+      <h3 class="mt-8 font-display text-lg font-bold text-[var(--text-primary)]">
+        {t.about.principlesTitle}
+      </h3>
+      <div class="mt-4 space-y-3">
+        {t.about.principles.map((item) => (
+          <div class="glass-card glow-card rounded-2xl p-4" data-glow-card>
+            <h4 class="text-sm font-bold text-[var(--text-primary)]">{item.title}</h4>
+            <p class="mt-1 text-sm text-[var(--text-secondary)]">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div data-reveal data-reveal-delay="120" class="lg:col-span-6">
+      <div class="glass-card glow-card flex h-full flex-col rounded-3xl p-6 sm:p-8" data-glow-card>
+        <h3 class="font-display text-xl font-bold text-[var(--text-primary)]">
+          {t.about.stackTitle}
+        </h3>
+
+        <div class="mt-6 space-y-7">
+          {t.about.stackCategories.map((cat) => (
+            <div>
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                {cat.name}
+              </h4>
+              <div class="mt-3 flex flex-wrap gap-2.5">
+                {cat.items.map((tech) => (
+                  <span class="tech-pill cursor-default rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2 font-mono text-xs font-medium text-[var(--text-primary)]">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-auto pt-8">
+          <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-code)] p-4 font-mono text-xs leading-relaxed text-[var(--text-secondary)]">
+          <div class="flex items-center gap-2 text-[var(--text-muted)]">
+            <span class="h-2.5 w-2.5 rounded-full bg-purple-500/70" aria-hidden="true"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-fuchsia-400/70" aria-hidden="true"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-indigo-400/70" aria-hidden="true"></span>
+            <span class="ml-1">dhanzs.dev — profile.toml</span>
+          </div>
+          <pre class="mt-3 overflow-x-auto text-[var(--accent-text)]"><code>{`[developer]
+name = "Hánzs Dániel"
+handle = "danielhanzs"
+focus = ["COSMIC Desktop", "Rust", "TypeScript"]
+flagship = "https://orbit.dhanzs.dev/"`}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPONSOR HUB -->
+<section id="sponsor" class="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="sponsor-heading">
+  <div
+    data-reveal
+    data-glow-card
+    class="glass-card glow-card rounded-3xl p-6 sm:p-10"
+  >
+    <div class="max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)]">
+        {t.sponsor.eyebrow}
+      </p>
+      <h2 id="sponsor-heading" class="mt-2 font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
+        {t.sponsor.title}
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
+        {t.sponsor.description}
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      <div
+        data-glow-card
+        data-tilt-card
+        data-tilt-max="5"
+        class="glass-card glow-card tilt-card flex flex-col justify-between rounded-2xl p-6"
+      >
+        <div class="tilt-glare" aria-hidden="true"></div>
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-fuchsia-500/15 px-3 py-1 text-xs font-semibold text-[var(--accent-text)]">
+            ♥ GitHub Sponsors
+          </span>
+          <h3 class="mt-4 font-display text-xl font-bold text-[var(--text-primary)]">
+            {t.sponsor.githubSponsorsTitle}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+            {t.sponsor.githubSponsorsDesc}
+          </p>
+        </div>
+        <div class="mt-6">
+          <a
+            href={SOCIAL_LINKS.githubSponsors}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-magnetic
+            class="magnetic-btn btn-primary w-full rounded-xl px-4 py-3 text-sm font-semibold sm:w-auto"
+          >
+            <span>{t.sponsor.githubSponsorsCta}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div
+        data-glow-card
+        data-tilt-card
+        data-tilt-max="5"
+        class="glass-card glow-card tilt-card flex flex-col justify-between rounded-2xl p-6"
+      >
+        <div class="tilt-glare" aria-hidden="true"></div>
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-purple-500/15 px-3 py-1 text-xs font-semibold text-[var(--accent-text)]">
+            ☕ Ko-fi
+          </span>
+          <h3 class="mt-4 font-display text-xl font-bold text-[var(--text-primary)]">
+            {t.sponsor.kofiTitle}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+            {t.sponsor.kofiDesc}
+          </p>
+        </div>
+        <div class="mt-6">
+          <a
+            href={SOCIAL_LINKS.kofi}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-magnetic
+            class="magnetic-btn btn-secondary w-full rounded-xl px-4 py-3 text-sm font-semibold sm:w-auto"
+          >
+            <span>{t.sponsor.kofiCta}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

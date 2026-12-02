@@ -1,0 +1,192 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import type { Lang } from '../i18n/translations';
+import { getAlternateUrl, getTranslations } from '../i18n/utils';
+import { SOCIAL_LINKS } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  currentPath: string;
+  ogImage?: string;
+  pageType?: 'home' | 'orbit' | 'notFound';
+}
+
+const {
+  lang,
+  title,
+  description,
+  currentPath,
+  ogImage = '/og-default.png',
+  pageType = 'home',
+} = Astro.props;
+
+const t = getTranslations(lang);
+const siteUrl = 'https://dhanzs.dev';
+const canonicalUrl = new URL(currentPath, siteUrl).toString();
+const enUrl = new URL(getAlternateUrl(currentPath, 'en'), siteUrl).toString();
+const huUrl = new URL(getAlternateUrl(currentPath, 'hu'), siteUrl).toString();
+const ogImageUrl = new URL(ogImage, siteUrl).toString();
+
+const jsonLd =
+  pageType === 'orbit'
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'SoftwareApplication',
+          name: 'Orbit (cosmic-ext-applet-orbit)',
+          applicationCategory: 'UtilitiesApplication',
+          operatingSystem: 'Linux (COSMIC Desktop)',
+          url: SOCIAL_LINKS.orbitWebsite,
+          codeRepository: SOCIAL_LINKS.orbitRepo,
+          license: 'https://www.gnu.org/licenses/gpl-3.0.html',
+          description,
+          image: new URL('/images/orbit/social.png', siteUrl).toString(),
+          author: {
+            '@type': 'Person',
+            name: 'Hánzs Dániel',
+            alternateName: 'danielhanzs',
+            url: siteUrl,
+          },
+          offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'USD',
+          },
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: 'dhanzs.dev',
+              item: lang === 'hu' ? huUrl.replace(/\/orbit\/?$/, '/') : `${siteUrl}/`,
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Orbit',
+              item: canonicalUrl,
+            },
+          ],
+        },
+      ]
+    : [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Person',
+          name: 'Hánzs Dániel',
+          alternateName: 'danielhanzs',
+          url: siteUrl,
+          jobTitle: 'Open Source Developer',
+          sameAs: [
+            SOCIAL_LINKS.github,
+            SOCIAL_LINKS.githubSponsors,
+            SOCIAL_LINKS.kofi,
+            SOCIAL_LINKS.orbitWebsite,
+          ],
+          knowsAbout: ['Rust', 'COSMIC Desktop', 'Linux', 'Wayland', 'Flatpak', 'TypeScript', 'Web Development'],
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: 'dhanzs.dev',
+          url: siteUrl,
+          inLanguage: ['en', 'hu'],
+          author: {
+            '@type': 'Person',
+            name: 'Hánzs Dániel',
+          },
+        },
+      ];
+---
+
+<!doctype html>
+<html lang={lang} data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Hánzs Dániel (danielhanzs)" />
+    <meta name="theme-color" content="#7e22ce" />
+
+    {pageType !== 'notFound' && (
+      <>
+        <link rel="canonical" href={canonicalUrl} />
+        <link rel="alternate" hreflang="en" href={enUrl} />
+        <link rel="alternate" hreflang="hu" href={huUrl} />
+        <link rel="alternate" hreflang="x-default" href={enUrl} />
+      </>
+    )}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t.meta.siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content={lang === 'hu' ? 'hu_HU' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'hu' ? 'en_US' : 'hu_HU'} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme FOUC before paint -->
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('dhanzs-theme');
+          var theme = saved === 'light' || saved === 'dark'
+            ? saved
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+
+    {pageType !== 'notFound' && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
+  </head>
+  <body class="cosmic-backdrop relative selection:bg-purple-500/30 selection:text-purple-100">
+    <a href="#main-content" class="skip-link">{t.a11y.skipToContent}</a>
+    <div class="cursor-aura" aria-hidden="true"></div>
+
+    <div class="relative z-10 flex min-h-screen flex-col">
+      <Header lang={lang} currentPath={currentPath} />
+
+      <main id="main-content" tabindex="-1" class="flex-1 outline-none">
+        <slot />
+      </main>
+
+      <Footer lang={lang} currentPath={currentPath} />
+    </div>
+
+    <script>
+      import '../scripts/interactions';
+    </script>
+  </body>
+</html>

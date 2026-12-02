@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import OrbitPage from '../../components/OrbitPage.astro';
+import { getTranslations } from '../../i18n/utils';
+
+const lang = 'hu';
+const t = getTranslations(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.meta.orbitTitle}
+  description={t.meta.orbitDescription}
+  currentPath="/hu/orbit"
+  ogImage="/images/orbit/social.png"
+  pageType="orbit"
+>
+  <OrbitPage lang={lang} />
+</BaseLayout>

@@ -1,0 +1,116 @@
+---
+import type { Lang } from '../i18n/translations';
+import { getAlternateUrl, getLocalizedPath, getTranslations } from '../i18n/utils';
+import { SOCIAL_LINKS } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+  currentPath: string;
+}
+
+const { lang, currentPath } = Astro.props;
+const t = getTranslations(lang);
+const homeHref = getLocalizedPath('/', lang);
+const orbitHref = getLocalizedPath('/orbit', lang);
+const otherLang: Lang = lang === 'en' ? 'hu' : 'en';
+const otherLangHref = getAlternateUrl(currentPath, otherLang);
+---
+
+<footer class="mt-20 border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/80 backdrop-blur-md">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <a href={homeHref} class="inline-flex items-center gap-2 font-display text-lg font-bold text-[var(--text-primary)]">
+          <span>dhanzs<span class="text-[var(--accent-text)]">.dev</span></span>
+        </a>
+        <p class="mt-3 max-w-sm text-sm leading-relaxed text-[var(--text-secondary)]">
+          {t.footer.tagline}
+        </p>
+        <p class="mt-3 text-xs text-[var(--text-muted)]">
+          {t.footer.builtWith}
+        </p>
+      </div>
+
+      <div class="md:col-span-3">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+          {t.footer.linksTitle}
+        </h2>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li>
+            <a href={`${homeHref}#projects`} class="text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-text)]">
+              {t.nav.projects}
+            </a>
+          </li>
+          <li>
+            <a href={orbitHref} class="text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-text)]">
+              {t.nav.orbit} (/orbit)
+            </a>
+          </li>
+          <li>
+            <a href={`${homeHref}#about`} class="text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-text)]">
+              {t.nav.about}
+            </a>
+          </li>
+          <li>
+            <a href={otherLangHref} hreflang={otherLang} class="text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-text)]">
+              {otherLang === 'hu' ? 'Magyar verzió (HU)' : 'English version (EN)'}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-4">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+          {t.footer.supportTitle}
+        </h2>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li>
+            <a
+              href={SOCIAL_LINKS.orbitWebsite}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-text)]"
+            >
+              orbit.dhanzs.dev ↗
+            </a>
+          </li>
+          <li>
+            <a
+              href={SOCIAL_LINKS.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-text)]"
+            >
+              GitHub (@danielhanzs) ↗
+            </a>
+          </li>
+          <li>
+            <a
+              href={SOCIAL_LINKS.githubSponsors}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-text)]"
+            >
+              GitHub Sponsors ↗
+            </a>
+          </li>
+          <li>
+            <a
+              href={SOCIAL_LINKS.kofi}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-text)]"
+            >
+              Ko-fi ↗
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center">
+      <p>{t.footer.copyright}</p>
+      <p class="font-mono">github.com/danielhanzs</p>
+    </div>
+  </div>
+</footer>
