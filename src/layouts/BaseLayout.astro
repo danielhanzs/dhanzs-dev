@@ -12,7 +12,7 @@ interface Props {
   description: string;
   currentPath: string;
   ogImage?: string;
-  pageType?: 'home' | 'orbit' | 'notFound';
+  pageType?: 'home' | 'orbit' | 'koller' | 'notFound';
 }
 
 const {
@@ -76,7 +76,45 @@ const jsonLd =
           ],
         },
       ]
-    : [
+    : pageType === 'koller'
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'CreativeWork',
+            name: 'kolleraggregat.hu',
+            url: SOCIAL_LINKS.kollerWebsite,
+            sameAs: [SOCIAL_LINKS.kollerRepo],
+            description,
+            image: new URL('/images/koller/hero.jpg', siteUrl).toString(),
+            inLanguage: 'hu',
+            isAccessibleForFree: true,
+            author: {
+              '@type': 'Person',
+              name: 'Hánzs Dániel',
+              alternateName: 'danielhanzs',
+              url: siteUrl,
+            },
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              {
+                '@type': 'ListItem',
+                position: 1,
+                name: 'dhanzs.dev',
+                item: lang === 'hu' ? huUrl.replace(/\/kolleraggregat\/?$/, '/') : `${siteUrl}/`,
+              },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: 'kolleraggregat.hu',
+                item: canonicalUrl,
+              },
+            ],
+          },
+        ]
+      : [
         {
           '@context': 'https://schema.org',
           '@type': 'Person',

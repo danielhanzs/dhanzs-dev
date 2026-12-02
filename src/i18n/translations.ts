@@ -11,6 +11,8 @@ export interface TranslationSchema {
     homeDescription: string;
     orbitTitle: string;
     orbitDescription: string;
+    kollerTitle: string;
+    kollerDescription: string;
   };
   a11y: {
     skipToContent: string;
@@ -65,6 +67,7 @@ export interface TranslationSchema {
     viewRepo: string;
     detailsPage: string;
     officialSite: string;
+    liveSite: string;
     moreOnGithubTitle: string;
     moreOnGithubDesc: string;
     moreOnGithubCta: string;
@@ -159,6 +162,43 @@ export interface TranslationSchema {
       kofiCta: string;
     };
   };
+  kollerPage: {
+    breadcrumbHome: string;
+    breadcrumbCurrent: string;
+    eyebrow: string;
+    title: string;
+    tagline: string;
+    hobbyNotice: string;
+    primaryWebsiteCta: string;
+    githubCta: string;
+    backProjectsCta: string;
+    badges: string[];
+    imageAlt: string;
+    architecture: {
+      title: string;
+      items: {
+        label: string;
+        value: string;
+      }[];
+    };
+    highlights: {
+      eyebrow: string;
+      title: string;
+      subtitle: string;
+      cards: {
+        tag: string;
+        title: string;
+        description: string;
+        bullets: string[];
+      }[];
+    };
+    bottomBanner: {
+      title: string;
+      description: string;
+      websiteCta: string;
+      githubCta: string;
+    };
+  };
   footer: {
     tagline: string;
     builtWith: string;
@@ -187,6 +227,9 @@ export const translations: Record<Lang, TranslationSchema> = {
       orbitTitle: 'Orbit for COSMIC Desktop — Project Deep Dive · dhanzs.dev',
       orbitDescription:
         'Detailed overview of Orbit (cosmic-ext-applet-orbit): a native Rust quick settings, control center, calendar, weather, and developer applet for the COSMIC desktop.',
+      kollerTitle: 'kolleraggregat.hu — Pro Bono Hobby Web Project · dhanzs.dev',
+      kollerDescription:
+        'Case study of kolleraggregat.hu: a zero-framework static website built free of charge as a hobby project for a Hungarian soundproof power generator rental & electrical service.',
     },
     a11y: {
       skipToContent: 'Skip to main content',
@@ -251,6 +294,7 @@ export const translations: Record<Lang, TranslationSchema> = {
       viewRepo: 'GitHub Repo',
       detailsPage: 'Project Details',
       officialSite: 'orbit.dhanzs.dev',
+      liveSite: 'Live Site',
       moreOnGithubTitle: 'More experiments on GitHub',
       moreOnGithubDesc:
         'Follow ongoing commits, Flatpak packaging updates, COSMIC community work, and upcoming open-source releases.',
@@ -449,6 +493,92 @@ export const translations: Record<Lang, TranslationSchema> = {
         kofiCta: 'Ko-fi',
       },
     },
+    kollerPage: {
+      breadcrumbHome: 'dhanzs.dev',
+      breadcrumbCurrent: 'kolleraggregat.hu',
+      eyebrow: 'Free Hobby Project · Web Engineering',
+      title: 'kolleraggregat.hu — Power Generator Rental & Electrical Site',
+      tagline:
+        'A lightweight, zero-framework static website built completely free as a hobby project for a Hungarian soundproof diesel generator rental and electrical installation service (5–200 kVA).',
+      hobbyNotice:
+        'Built pro bono as a hobby web-engineering project for a real local business in Baranya / Pécs with nationwide dispatch — combining pure static speed with thorough Local SEO.',
+      primaryWebsiteCta: 'Visit kolleraggregat.hu',
+      githubCta: 'Source on GitHub',
+      backProjectsCta: 'All Projects',
+      badges: ['HTML5', 'Zero-Framework', 'Local SEO', 'JSON-LD', 'Pro Bono'],
+      imageAlt:
+        'Soundproof diesel power generator installed outdoors with electrical distribution cabinet and grounding for kolleraggregat.hu',
+      architecture: {
+        title: 'Technical Footprint',
+        items: [
+          { label: 'Stack', value: 'Vanilla HTML5, CSS & JS' },
+          { label: 'SEO & Schema', value: 'JSON-LD (LocalBusiness + Electrician)' },
+          { label: 'Media Strategy', value: 'Responsive srcset (400w–1200w)' },
+          { label: 'Icons & PWA', value: 'SVG, ICO, Apple Touch, Manifest' },
+          { label: 'Project Model', value: 'Free Hobby / Pro Bono' },
+          { label: 'Live URL', value: 'kolleraggregat.hu' },
+        ],
+      },
+      highlights: {
+        eyebrow: 'Engineering Highlights',
+        title: 'Clean Static Craft Built for Real-World Speed',
+        subtitle:
+          'Even for a small local service business, treating performance, structured search data, and accessibility seriously makes a measurable difference.',
+        cards: [
+          {
+            tag: 'Performance',
+            title: 'Zero-Dependency Static Architecture',
+            description:
+              'Hand-crafted HTML, CSS, and minimal JavaScript with no bloated runtime frameworks or heavy third-party bundles.',
+            bullets: [
+              'Instant first paint on mobile field connections across rural job sites',
+              'Preloaded hero image with fetchpriority="high" for fast Largest Contentful Paint',
+              'Clean .htaccess and .nojekyll configuration for predictable static hosting',
+            ],
+          },
+          {
+            tag: 'Local SEO',
+            title: 'Rich Schema.org & Geo Metadata',
+            description:
+              'Structured JSON-LD graph tailored for Hungarian search discovery in Pécs, Baranya county, and nationwide queries.',
+            bullets: [
+              'Combined WebSite, Electrician, and LocalBusiness Schema.org entities',
+              'Explicit geo.region (HU-BA), coordinates, service area, and direct contact links',
+              'Canonical, hreflang="hu-HU", sitemap.xml, and robots.txt configured from day one',
+            ],
+          },
+          {
+            tag: 'Responsive Media',
+            title: 'Multi-Breakpoint Asset Pipeline',
+            description:
+              'Real equipment photography (Atlas Copco QAS 40, Zordan 80 kVA, 200 kVA units) delivered at exact viewport resolutions.',
+            bullets: [
+              'Tailored 400w / 480w / 720w / 800w / 1080w / 1200w srcset breakpoints',
+              'Open Graph and Twitter Card previews sized cleanly at 1200×670',
+              'Semantic alt texts describing field electrical installations accurately',
+            ],
+          },
+          {
+            tag: 'Polish & Open Source',
+            title: 'Complete Icon Suite & Public Source',
+            description:
+              'Full cross-platform favicon and web manifest coverage, published openly on GitHub as a reference static site.',
+            bullets: [
+              'SVG, multi-size PNG (16/32/96px), ICO, Apple Touch Icon, and 192/512px manifest icons',
+              'Built pro bono purely out of enthusiasm for clean, useful local web craftsmanship',
+              'Full source code available for inspection in danielhanzs/kolleraggregat-hu',
+            ],
+          },
+        ],
+      },
+      bottomBanner: {
+        title: 'Explore the live site or inspect the source code',
+        description:
+          'Visit kolleraggregat.hu in production or check out the repository on GitHub.',
+        websiteCta: 'kolleraggregat.hu',
+        githubCta: 'GitHub Repo',
+      },
+    },
     footer: {
       tagline:
         'Open-source Linux desktop applets, Rust tooling, and interactive TypeScript web engineering.',
@@ -477,6 +607,9 @@ export const translations: Record<Lang, TranslationSchema> = {
       orbitTitle: 'Orbit a COSMIC asztali környezethez — Részletes bemutató · dhanzs.dev',
       orbitDescription:
         'Az Orbit (cosmic-ext-applet-orbit) részletes bemutatója: natív Rust gyorsbeállítási és vezérlőközpont applet naptárral, időjárással és fejlesztői kártyákkal.',
+      kollerTitle: 'kolleraggregat.hu — Ingyenes hobbi webprojekt · dhanzs.dev',
+      kollerDescription:
+        'A kolleraggregat.hu bemutatója: keretrendszer nélküli, ingyenes hobbi projektként készült statikus weboldal hangszigetelt aggregátor-bérbeadáshoz és villanyszerelői telepítéshez.',
     },
     a11y: {
       skipToContent: 'Ugrás a fő tartalomhoz',
@@ -541,6 +674,7 @@ export const translations: Record<Lang, TranslationSchema> = {
       viewRepo: 'GitHub Repó',
       detailsPage: 'Részletes aloldal',
       officialSite: 'orbit.dhanzs.dev',
+      liveSite: 'Élő oldal',
       moreOnGithubTitle: 'További munkák GitHubon',
       moreOnGithubDesc:
         'Kövesd az aktív fejlesztéseket, a Flatpak frissítéseket, a COSMIC közösségi projekteket és az új kiadásokat.',
@@ -737,6 +871,92 @@ export const translations: Record<Lang, TranslationSchema> = {
         websiteCta: 'orbit.dhanzs.dev',
         sponsorsCta: 'GitHub Sponsors',
         kofiCta: 'Ko-fi',
+      },
+    },
+    kollerPage: {
+      breadcrumbHome: 'dhanzs.dev',
+      breadcrumbCurrent: 'kolleraggregat.hu',
+      eyebrow: 'Ingyenes Hobbi Projekt · Webfejlesztés',
+      title: 'kolleraggregat.hu — Aggregátor Bérlés & Villanyszerelés',
+      tagline:
+        'Villámgyors, keretrendszer nélküli statikus weboldal, amelyet teljesen ingyenesen, hobbi projektként készítettem egy magyar hangszigetelt dízel aggregátor-bérbeadással és villamos telepítéssel foglalkozó vállalkozásnak (5–200 kVA).',
+      hobbyNotice:
+        'Szívességből / pro bono hobbi projektként készült egy valódi Baranya megyei (Pécs és országos kiszállás) vállalkozás számára — a tiszta statikus sebességet alapos lokális SEO-val ötvözve.',
+      primaryWebsiteCta: 'Megnyitás: kolleraggregat.hu',
+      githubCta: 'Forráskód (GitHub)',
+      backProjectsCta: 'Összes projekt',
+      badges: ['HTML5', 'Keretrendszer nélkül', 'Lokális SEO', 'JSON-LD', 'Ingyenes Hobbi'],
+      imageAlt:
+        'Hangszigetelt dízel aggregátor szakszerű kültéri elosztószekrénnyel és földeléssel telepítve a kolleraggregat.hu oldalon',
+      architecture: {
+        title: 'Technikai Adatok',
+        items: [
+          { label: 'Technológia', value: 'Tiszta HTML5, CSS & JS' },
+          { label: 'SEO & Séma', value: 'JSON-LD (LocalBusiness + Electrician)' },
+          { label: 'Képoptimalizálás', value: 'Reszponzív srcset (400w–1200w)' },
+          { label: 'Ikonok & PWA', value: 'SVG, ICO, Apple Touch, Manifest' },
+          { label: 'Modell', value: 'Ingyenes hobbi projekt' },
+          { label: 'Élő oldal', value: 'kolleraggregat.hu' },
+        ],
+      },
+      highlights: {
+        eyebrow: 'Fejlesztési Részletek',
+        title: 'Tiszta statikus kivitelezés valódi sebességre hangolva',
+        subtitle:
+          'Egy helyi szolgáltató oldalánál is sokat számít a gyors betöltés, a pontos strukturált keresőadat és a letisztult mobilhasználhatóság.',
+        cards: [
+          {
+            tag: 'Sebesség',
+            title: 'Függőségmentes statikus felépítés',
+            description:
+              'Kézzel írt HTML, CSS és minimális JavaScript felesleges futásidejű keretrendszerek és nehéz külső csomagok nélkül.',
+            bullets: [
+              'Azonnali első megjelenítés gyengébb mobilnetes terepi körülmények között is',
+              'Előtöltött hero kép fetchpriority="high" attribútummal a gyors LCP érdekében',
+              'Letisztult .htaccess és .nojekyll konfiguráció a stabil statikus kiszolgáláshoz',
+            ],
+          },
+          {
+            tag: 'Lokális SEO',
+            title: 'Részletes Schema.org és Geo metaadatok',
+            description:
+              'Pécsre, Baranya vármegyére és országos keresésekre optimalizált strukturált JSON-LD gráf.',
+            bullets: [
+              'Kombinált WebSite, Electrician és LocalBusiness Schema.org entitások',
+              'Pontos geo.region (HU-BA), koordináták, kiszállási terület és elérhetőségek',
+              'Canonical, hreflang="hu-HU", sitemap.xml és robots.txt az első naptól kezdve',
+            ],
+          },
+          {
+            tag: 'Reszponzív Média',
+            title: 'Többméretű képkezelés és Core Web Vitals',
+            description:
+              'Valódi munkagépek és telepítések fotói (Atlas Copco QAS 40, Zordan 80 kVA, 200 kVA) a képernyőhöz igazított felbontásban.',
+            bullets: [
+              'Optimalizált 400w / 480w / 720w / 800w / 1080w / 1200w srcset töréspontok',
+              '1200×670 méretű Open Graph és Twitter megosztási előnézeti kártyák',
+              'Pontos, szakmai magyar alt leírások minden képen',
+            ],
+          },
+          {
+            tag: 'Finomhangolás & Nyílt Kód',
+            title: 'Teljes ikoncsomag és publikus forráskód',
+            description:
+              'Minden platformra kiterjedő favicon és web manifest támogatás, nyíltan elérhető GitHub repóval.',
+            bullets: [
+              'SVG, többféle PNG (16/32/96px), ICO, Apple Touch Icon és 192/512px manifest ikonok',
+              'Önkéntes, ingyenes hobbi munkaként készült a tiszta webfejlesztés öröméért',
+              'A teljes forráskód megtekinthető a danielhanzs/kolleraggregat-hu repóban',
+            ],
+          },
+        ],
+      },
+      bottomBanner: {
+        title: 'Nézd meg az élő oldalt vagy a forráskódot',
+        description:
+          'Látogasd meg a kolleraggregat.hu éles weboldalát, vagy böngéssz bele a GitHub repozitóriumba.',
+        websiteCta: 'kolleraggregat.hu',
+        githubCta: 'GitHub Repó',
       },
     },
     footer: {

@@ -20,6 +20,8 @@ export const SOCIAL_LINKS = {
   kofi: 'https://ko-fi.com/danielhanzs',
   orbitWebsite: 'https://orbit.dhanzs.dev/',
   orbitRepo: 'https://github.com/danielhanzs/cosmic-ext-applet-orbit',
+  kollerWebsite: 'https://www.kolleraggregat.hu/',
+  kollerRepo: 'https://github.com/danielhanzs/kolleraggregat-hu',
 } as const;
 
 export const PROJECTS: ProjectItem[] = [
@@ -43,6 +45,26 @@ export const PROJECTS: ProjectItem[] = [
     status: {
       en: 'Active Flagship',
       hu: 'Aktív Főprojekt',
+    },
+  },
+  {
+    id: 'kolleraggregat',
+    name: 'kolleraggregat.hu',
+    tagline: {
+      en: 'Pro bono static website & Local SEO engineering',
+      hu: 'Ingyenes hobbi projekt · Webfejlesztés & Lokális SEO',
+    },
+    description: {
+      en: 'Zero-framework, high-speed static website built free of charge as a hobby project for a Hungarian soundproof power generator rental & electrical service (5–200 kVA), featuring rich Schema.org JSON-LD and responsive media.',
+      hu: 'Keretrendszer nélküli, villámgyors statikus weboldal, amelyet ingyenes hobbi projektként készítettem egy magyar hangszigetelt aggregátor-bérbeadással és villamos telepítéssel foglalkozó vállalkozásnak (5–200 kVA), teljes lokális SEO-val és JSON-LD sémával.',
+    },
+    repoUrl: 'https://github.com/danielhanzs/kolleraggregat-hu',
+    websiteUrl: 'https://www.kolleraggregat.hu/',
+    internalPath: '/kolleraggregat',
+    tags: ['HTML5', 'CSS', 'Local SEO', 'JSON-LD', 'Static'],
+    status: {
+      en: 'Free Hobby Project',
+      hu: 'Ingyenes Hobbi Projekt',
     },
   },
   {

@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import KollerPage from '../components/KollerPage.astro';
+import { getTranslations } from '../i18n/utils';
+
+const lang = 'en';
+const t = getTranslations(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.meta.kollerTitle}
+  description={t.meta.kollerDescription}
+  currentPath="/kolleraggregat"
+  ogImage="/images/koller/hero.jpg"
+  pageType="koller"
+>
+  <KollerPage lang={lang} />
+</BaseLayout>

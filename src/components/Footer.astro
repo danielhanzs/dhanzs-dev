@@ -12,6 +12,7 @@ const { lang, currentPath } = Astro.props;
 const t = getTranslations(lang);
 const homeHref = getLocalizedPath('/', lang);
 const orbitHref = getLocalizedPath('/orbit', lang);
+const kollerHref = getLocalizedPath('/kolleraggregat', lang);
 const otherLang: Lang = lang === 'en' ? 'hu' : 'en';
 const otherLangHref = getAlternateUrl(currentPath, otherLang);
 ---
@@ -44,6 +45,11 @@ const otherLangHref = getAlternateUrl(currentPath, otherLang);
           <li>
             <a href={orbitHref} class="text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-text)]">
               {t.nav.orbit} (/orbit)
+            </a>
+          </li>
+          <li>
+            <a href={kollerHref} class="text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-text)]">
+              kolleraggregat.hu
             </a>
           </li>
           <li>
