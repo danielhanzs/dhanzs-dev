@@ -228,9 +228,9 @@ export const translations: Record<Lang, TranslationSchema> = {
       siteName: 'dhanzs.dev',
       author: 'Hánzs Dániel',
       handle: 'danielhanzs',
-      homeTitle: 'dhanzs.dev — Hánzs Dániel · Open Source Developer',
+      homeTitle: 'dhanzs.dev — Hánzs Dániel · Full-Stack Web & Native Developer',
       homeDescription:
-        'Personal portfolio and open-source hub of Hánzs Dániel (danielhanzs). Creator of Orbit for the COSMIC desktop, Linux tooling, Rust, and TypeScript projects.',
+        'Portfolio and open-source hub of Hánzs Dániel (danielhanzs) — full-stack web and native software developer building end-to-end web apps, backend systems, and COSMIC desktop tools like Orbit.',
       orbitTitle: 'Orbit for COSMIC Desktop — Project Deep Dive · dhanzs.dev',
       orbitDescription:
         'Detailed overview of Orbit (cosmic-ext-applet-orbit): a native Rust quick settings, control center, calendar, weather, and developer applet for the COSMIC desktop.',
@@ -262,18 +262,18 @@ export const translations: Record<Lang, TranslationSchema> = {
       github: 'GitHub',
     },
     hero: {
-      badge: 'Open Source Developer · Linux & Web',
+      badge: 'Full-Stack Web & Native Developer · Open Source',
       titlePrefix: 'Building tactile tools for ',
       titleHighlight: 'modern desktops & the web',
       subtitle:
-        "I'm Hánzs Dániel (danielhanzs) — an open-source developer crafting native Rust desktop applets for the COSMIC environment, Flatpak packaging, and TypeScript libraries.",
+        "I'm Hánzs Dániel (danielhanzs) — a full-stack web and native software developer building complete digital products from architecture and backend APIs to interactive frontends, Linux desktop apps, and production deployment.",
       ctaOrbit: 'Explore Orbit',
       ctaProjects: 'View Projects',
       ctaSponsor: 'Support My Work',
       stats: [
-        { label: 'Flagship Applet', value: 'Orbit (COSMIC)' },
-        { label: 'Core Languages', value: 'Rust · TypeScript' },
-        { label: 'License Ethos', value: 'Open Source (GPL-3.0)' },
+        { label: 'Focus', value: 'Full-Stack Web & Native' },
+        { label: 'Flagship OSS', value: 'Orbit v2.0.0 (COSMIC)' },
+        { label: 'Delivery', value: 'Concept → Production' },
       ],
     },
     featured: {
@@ -309,9 +309,9 @@ export const translations: Record<Lang, TranslationSchema> = {
     },
     about: {
       eyebrow: 'About',
-      title: 'Full-stack developer, end to end.',
+      title: 'Full-stack web & native developer — from first sketch to production.',
       summary:
-        'From Linux desktop apps and backend architecture to frontend interfaces and deployment — I build complete products from idea to production.',
+        'I design and engineer end-to-end software across the entire stack: fast, accessible web applications, reliable backend services, native Linux desktop software, and automated CI/CD & cloud infrastructure. Whether shipping a web platform or an open-source desktop tool, I focus on clean architecture, responsive interfaces, and long-term maintainability.',
     },
     sponsor: {
       eyebrow: 'Sponsor Hub',
@@ -706,7 +706,7 @@ export const translations: Record<Lang, TranslationSchema> = {
     },
     footer: {
       tagline:
-        'Open-source Linux desktop applets, Rust tooling, and interactive TypeScript web engineering.',
+        'Full-stack web engineering, native Linux desktop software, and open-source craft.',
       builtWith: 'Built with Astro, Tailwind CSS & accessible motion.',
       linksTitle: 'Navigation',
       supportTitle: 'Connect & Support',
@@ -726,9 +726,9 @@ export const translations: Record<Lang, TranslationSchema> = {
       siteName: 'dhanzs.dev',
       author: 'Hánzs Dániel',
       handle: 'danielhanzs',
-      homeTitle: 'dhanzs.dev — Hánzs Dániel · Open Source Fejlesztő',
+      homeTitle: 'dhanzs.dev — Hánzs Dániel · Full-Stack Web & Natív Fejlesztő',
       homeDescription:
-        'Hánzs Dániel (danielhanzs) személyes fejlesztői portfóliója és open-source központja. Az Orbit COSMIC applet, Rust, TypeScript és Linux eszközök alkotója.',
+        'Hánzs Dániel (danielhanzs) portfóliója és open-source központja — full-stack web- és natív szoftverfejlesztő, teljes körű webalkalmazások, backend rendszerek és az Orbit COSMIC applet alkotója.',
       orbitTitle: 'Orbit a COSMIC asztali környezethez — Részletes bemutató · dhanzs.dev',
       orbitDescription:
         'Az Orbit (cosmic-ext-applet-orbit) részletes bemutatója: natív Rust gyorsbeállítási és vezérlőközpont applet naptárral, időjárással és fejlesztői kártyákkal.',
@@ -760,18 +760,18 @@ export const translations: Record<Lang, TranslationSchema> = {
       github: 'GitHub',
     },
     hero: {
-      badge: 'Open Source Fejlesztő · Linux & Web',
+      badge: 'Full-Stack Web & Natív Fejlesztő · Open Source',
       titlePrefix: 'Reszponzív eszközök ',
       titleHighlight: 'modern asztalra és webre',
       subtitle:
-        'Hánzs Dániel (danielhanzs) vagyok — open-source fejlesztőként natív Rust asztali appleteket építek a COSMIC környezethez, Flatpak csomagokat tartok karban és TypeScript eszközöket készítek.',
+        'Hánzs Dániel (danielhanzs) vagyok — full-stack web- és natív szoftverfejlesztő, aki a rendszertervezéstől és backendtől az interaktív frontendeken és Linuxos asztali alkalmazásokon át a teljes éles üzemeltetésig épít kész termékeket.',
       ctaOrbit: 'Orbit megismerése',
       ctaProjects: 'Projektek',
       ctaSponsor: 'Támogass',
       stats: [
-        { label: 'Kiemelt Applet', value: 'Orbit (COSMIC)' },
-        { label: 'Fő Nyelvek', value: 'Rust · TypeScript' },
-        { label: 'Licenc', value: 'Open Source (GPL-3.0)' },
+        { label: 'Fókusz', value: 'Full-Stack Web & Natív' },
+        { label: 'Kiemelt OSS', value: 'Orbit v2.0.0 (COSMIC)' },
+        { label: 'Szemlélet', value: 'Ötlettől az éles üzemig' },
       ],
     },
     featured: {
@@ -807,9 +807,9 @@ export const translations: Record<Lang, TranslationSchema> = {
     },
     about: {
       eyebrow: 'Rólam',
-      title: 'Full stack fejlesztő, az elejétől a végéig.',
+      title: 'Full-stack web- és natív fejlesztő — az első vázlattól az éles üzemig.',
       summary:
-        'Az ötlettől a kész, éles rendszerig — backend, frontend, asztali alkalmazások és üzemeltetés egy kézben.',
+        'Teljes életciklusú szoftvereket tervezek és fejlesztek a teljes stacken: gyors, akadálymentes webalkalmazásokat, stabil backend rendszereket, natív Linux asztali szoftvereket, valamint automatizált CI/CD és felhős infrastruktúrát. Legyen szó éles webes platformról vagy nyílt forráskódú asztali eszközről, a tiszta architektúra, a reszponzív felület és a hosszú távú karbantarthatóság a legfontosabb.',
     },
     sponsor: {
       eyebrow: 'Támogatói Hub',
@@ -1204,7 +1204,7 @@ export const translations: Record<Lang, TranslationSchema> = {
     },
     footer: {
       tagline:
-        'Nyílt forráskódú Linux asztali appletek, Rust eszközök és interaktív TypeScript webfejlesztés.',
+        'Full-stack webfejlesztés, natív Linux asztali szoftverek és nyílt forráskódú projektek.',
       builtWith: 'Készült Astro, Tailwind CSS és akadálymentes animációk segítségével.',
       linksTitle: 'Navigáció',
       supportTitle: 'Kapcsolat & Támogatás',
