@@ -33,8 +33,8 @@ export const PROJECTS: ProjectItem[] = [
       hu: 'Gyorsbeállítási és vezérlőközpont applet COSMIC™-hoz',
     },
     description: {
-      en: 'Native Rust applet unifying system toggles, sliders, synced calendars, weather alerts, KDE Connect, notifications, Docker/SSH/VM monitors, and AI usage cards.',
-      hu: 'Natív Rust applet, amely egyesíti a rendszerkapcsolókat, csúszkákat, naptárat, időjárást, KDE Connectet, értesítéseket, Docker/SSH/VM és AI használati kártyákat.',
+      en: 'Native Rust applet (v2.0.0) unifying system toggles, sliders, desktop widget stacks, synced calendars, weather alerts, KDE Connect, notifications, Docker/SSH/VM monitors, and AI usage cards.',
+      hu: 'Natív Rust applet (v2.0.0), amely egyesíti a rendszerkapcsolókat, csúszkákat, asztali widget stacket, naptárat, időjárást, KDE Connectet, értesítéseket, Docker/SSH/VM és AI használati kártyákat.',
     },
     repoUrl: 'https://github.com/danielhanzs/cosmic-ext-applet-orbit',
     websiteUrl: 'https://orbit.dhanzs.dev/',
@@ -43,8 +43,8 @@ export const PROJECTS: ProjectItem[] = [
     license: 'GPL-3.0',
     featured: true,
     status: {
-      en: 'Active Flagship',
-      hu: 'Aktív Főprojekt',
+      en: 'v2.0.0 · Flagship',
+      hu: 'v2.0.0 · Főprojekt',
     },
   },
   {

@@ -710,6 +710,40 @@ function initLightbox() {
   });
 }
 
+// 11. Animated demo category filter
+function initDemoFilters() {
+  const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-demo-filter]'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-demo-card]'));
+  if (!filterBtns.length || !cards.length) return;
+
+  const setCategory = (category: string) => {
+    filterBtns.forEach((btn) => {
+      const active = btn.dataset.demoFilter === category;
+      btn.setAttribute('aria-pressed', String(active));
+      btn.classList.toggle('bg-[var(--accent-solid)]', active);
+      btn.classList.toggle('text-white', active);
+      btn.classList.toggle('border-transparent', active);
+      btn.classList.toggle('bg-[var(--bg-elevated)]', !active);
+      btn.classList.toggle('text-[var(--text-secondary)]', !active);
+      btn.classList.toggle('border-[var(--border-subtle)]', !active);
+    });
+
+    cards.forEach((card) => {
+      const match = category === 'all' || card.dataset.demoCategory === category;
+      card.classList.toggle('hidden', !match);
+    });
+  };
+
+  filterBtns.forEach((btn) => {
+    const onClick = () => {
+      const cat = btn.dataset.demoFilter || 'all';
+      setCategory(cat);
+    };
+    btn.addEventListener('click', onClick);
+    activeCleanups.push(() => btn.removeEventListener('click', onClick));
+  });
+}
+
 function boot() {
   cleanupAll();
   initThemeToggle();
@@ -722,6 +756,7 @@ function boot() {
   initOrbitalCanvas();
   initCopyButtons();
   initLightbox();
+  initDemoFilters();
 }
 
 if (document.readyState === 'loading') {

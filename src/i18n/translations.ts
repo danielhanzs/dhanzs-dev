@@ -106,9 +106,26 @@ export interface TranslationSchema {
       subtitle: string;
       zoomHint: string;
       items: {
-        id: 'dropdown' | 'islands' | 'settings' | 'columns';
+        id: 'dropdown' | 'islands' | 'settings' | 'desktop-settings' | 'columns';
         title: string;
         caption: string;
+        alt: string;
+      }[];
+    };
+    demos: {
+      eyebrow: string;
+      title: string;
+      subtitle: string;
+      zoomHint: string;
+      categories: {
+        id: 'all' | 'core' | 'productivity' | 'dev';
+        label: string;
+      }[];
+      items: {
+        id: string;
+        category: 'core' | 'productivity' | 'dev';
+        title: string;
+        description: string;
         alt: string;
       }[];
     };
@@ -260,15 +277,15 @@ export const translations: Record<Lang, TranslationSchema> = {
       ],
     },
     featured: {
-      eyebrow: 'Flagship Open Source Project',
+      eyebrow: 'Flagship Open Source Project · v2.0.0',
       title: 'Orbit — Control Center for COSMIC™',
       description:
-        'A comprehensive quick settings and control center applet built natively for the COSMIC desktop. Combines system toggles, hardware sliders, calendar sync, weather alerts, KDE Connect, and live developer telemetry in one theme-aware popup.',
+        'A comprehensive quick settings and control center applet built natively for the COSMIC desktop. Combines system toggles, hardware sliders, pin-to-desktop widget stacks, entrance animations, calendar sync, weather alerts, KDE Connect, and live developer telemetry.',
       highlights: [
-        'Quick tiles, scenes & automated rules (time, camera, meeting, low battery)',
+        'New in v2.0.0: Desktop widget stacks (Masonry layout editor, Background/Top/Overlay layers)',
+        'Quick tiles, automated scenes, card entrance animations & instant search/math',
         'Dropdown, side panel, fullscreen, 1–3 columns, or modular islands',
         'Docker, Systemd, SSH, VMs, Open Ports & AI usage cards (Claude, Codex, Antigravity)',
-        'Native Rust & libcosmic performance — follows your COSMIC theme automatically',
       ],
       internalCta: 'Read Project Deep Dive',
       externalCta: 'Visit orbit.dhanzs.dev',
@@ -324,7 +341,7 @@ export const translations: Record<Lang, TranslationSchema> = {
       primaryWebsiteCta: 'Open orbit.dhanzs.dev',
       githubCta: 'View on GitHub',
       sponsorCta: 'Sponsor Orbit',
-      badges: ['Rust', 'COSMIC 1.11+', 'Wayland', 'Flatpak', 'GPL-3.0'],
+      badges: ['v2.0.0', 'Rust', 'COSMIC 1.11+', 'Wayland', 'Flatpak', 'GPL-3.0'],
       gallery: {
         eyebrow: 'Visual Tour',
         title: 'Interface & Layout Modes',
@@ -348,10 +365,17 @@ export const translations: Record<Lang, TranslationSchema> = {
           },
           {
             id: 'settings',
-            title: 'Live Settings Window',
+            title: 'Live Settings & Animations',
             caption:
-              'Configure popup layout, animations, sounds, spacing, columns, tiles, and exportable profiles.',
-            alt: "Orbit's settings window: popup opening behavior, animations, sounds, spacing, columns and islands",
+              'Configure popup opening modes, card entrance animations (rising, diagonal, bounce), sounds, spacing, and profiles.',
+            alt: "Orbit's settings window: how the popup opens, its animations, and the ways its cards come in",
+          },
+          {
+            id: 'desktop-settings',
+            title: 'Desktop Widget Stacks (v2.0.0)',
+            caption:
+              'Pin cards onto your COSMIC desktop with an interactive drag-and-drop layout editor, Background/Top/Overlay layers, and click-through.',
+            alt: "Orbit's desktop widget stack settings: interactive layout editor, overlap layers, spacing, and Desktop-only toggles",
           },
           {
             id: 'columns',
@@ -362,21 +386,159 @@ export const translations: Record<Lang, TranslationSchema> = {
           },
         ],
       },
+      demos: {
+        eyebrow: 'Live Card Animations · v2.0.0',
+        title: 'See Every Card in Motion',
+        subtitle:
+          'Interactive animated WebP captures straight from Orbit on COSMIC. Filter by category or click any card to inspect full-size.',
+        zoomHint: 'Inspect animation',
+        categories: [
+          { id: 'all', label: 'All Cards (16)' },
+          { id: 'core', label: 'Core & Media' },
+          { id: 'productivity', label: 'Productivity' },
+          { id: 'dev', label: 'Dev & System' },
+        ],
+        items: [
+          {
+            id: 'controls',
+            category: 'core',
+            title: 'Quick Tiles & Sliders',
+            description: 'Tile ripple waves, hardware sliders, and expandable sub-pages.',
+            alt: 'Animated demo of Orbit quick tiles, ripple waves, sliders, and sub-pages',
+          },
+          {
+            id: 'island',
+            category: 'core',
+            title: 'Dynamic Island',
+            description: 'Live media playback controls, artwork, audio switch & next meeting.',
+            alt: 'Animated demo of Orbit dynamic island media controls and upcoming meeting',
+          },
+          {
+            id: 'audio',
+            category: 'core',
+            title: 'Sound & Mixer',
+            description: 'Audio outputs, inputs, and per-application volume sliders.',
+            alt: 'Animated demo of Orbit sound outputs, inputs, and per-app mixer sliders',
+          },
+          {
+            id: 'notifications',
+            category: 'core',
+            title: 'Notifications',
+            description: 'Persistent grouped notification history, snooze & inline actions.',
+            alt: 'Animated demo of Orbit grouped notification center with snooze and actions',
+          },
+          {
+            id: 'phone',
+            category: 'core',
+            title: 'Phone (KDE Connect)',
+            description: 'Live phone battery level, ring/ping button & clipboard share.',
+            alt: 'Animated demo of Orbit KDE Connect phone battery and ping controls',
+          },
+          {
+            id: 'calendar',
+            category: 'productivity',
+            title: 'Calendar & Sky',
+            description: 'Seasonal sky backdrop, expanding month grid, holidays & agenda.',
+            alt: 'Animated demo of Orbit calendar card with seasonal sky and synced agenda',
+          },
+          {
+            id: 'weather',
+            category: 'productivity',
+            title: 'Weather & Air Quality',
+            description: 'Animated sky conditions, hourly bars, pollen & rain alerts.',
+            alt: 'Animated demo of Orbit weather card with sky animations and forecast bars',
+          },
+          {
+            id: 'tasks',
+            category: 'productivity',
+            title: 'Tasks & Checklists',
+            description: 'Check-off animations synced with Evolution Data Server task lists.',
+            alt: 'Animated demo of Orbit tasks card with check-off animations',
+          },
+          {
+            id: 'clocks',
+            category: 'productivity',
+            title: 'Clocks, Timers & Alarms',
+            description: 'World clocks, live named timers, and recurring alarm switches.',
+            alt: 'Animated demo of Orbit world clocks, live timers, and alarms',
+          },
+          {
+            id: 'notes',
+            category: 'productivity',
+            title: 'Quick Note',
+            description: 'Always-saved scratchpad with interactive markdown checklists.',
+            alt: 'Animated demo of Orbit quick note scratchpad and checklists',
+          },
+          {
+            id: 'system',
+            category: 'dev',
+            title: 'System Monitor',
+            description: 'Live CPU & network curves, GPU sensors, temperatures & disks.',
+            alt: 'Animated demo of Orbit system monitor with live CPU, network, and GPU graphs',
+          },
+          {
+            id: 'usage',
+            category: 'dev',
+            title: 'AI Assistant Usage',
+            description: 'Session & weekly meters, pace marker & 24h curve (Claude, Codex, Antigravity).',
+            alt: 'Animated demo of Orbit AI assistant usage meters and 24-hour curve',
+          },
+          {
+            id: 'docker',
+            category: 'dev',
+            title: 'Docker Compose',
+            description: 'Running Compose stacks and one-click container start/stop controls.',
+            alt: 'Animated demo of Orbit Docker Compose stack management card',
+          },
+          {
+            id: 'services',
+            category: 'dev',
+            title: 'systemd Services',
+            description: 'Live unit status, start/stop/restart actions & quick log preview.',
+            alt: 'Animated demo of Orbit systemd services status and controls',
+          },
+          {
+            id: 'ssh',
+            category: 'dev',
+            title: 'SSH Hosts',
+            description: 'Saved SSH hosts with one-click terminal session launch.',
+            alt: 'Animated demo of Orbit SSH hosts quick launcher card',
+          },
+          {
+            id: 'ports',
+            category: 'dev',
+            title: 'Open Ports',
+            description: 'Listening TCP/UDP sockets and owning processes in real time.',
+            alt: 'Animated demo of Orbit open ports and process inspector card',
+          },
+        ],
+      },
       features: {
         eyebrow: 'Capabilities',
-        title: 'Everything on Your Panel, Without Clutter',
+        title: 'Everything on Your Panel & Desktop, Without Clutter',
         subtitle:
-          'Designed to match COSMIC natively while giving power users deep control over hardware, schedules, and dev environments.',
+          'Designed to match COSMIC natively while giving power users deep control over hardware, desktop widgets, schedules, and dev environments.',
         cards: [
           {
-            tag: 'Panel & Controls',
-            title: 'Smart Panel Indicators & Sliders',
+            tag: 'New in v2.0.0 · Desktop Widgets',
+            title: 'Pin-to-Desktop Masonry Stacks & Layout Editor',
             description:
-              'Network, Bluetooth, volume, battery, weather, pomodoro, AI usage, and upcoming meetings right on the panel.',
+              'Pin any built-in or script card directly onto your COSMIC desktop via Settings → Desktop or cosmic-ext-applet-orbit --widgets --edit.',
             bullets: [
-              'Scroll over the panel button for volume; middle-click to mute',
+              'GPU-rendered drag-and-drop Layout Editor with edge & neighbor snapping and width resizing',
+              'Choose Background, Top, or Overlay layers with optional Click-through behavior',
+              'Set cards to Desktop only or Desktop + Popup while panel popup always stays reachable above',
+            ],
+          },
+          {
+            tag: 'Panel, Animations & Search',
+            title: 'Entrance Animations, Smart Indicators & Sliders',
+            description:
+              'Customize how cards enter (rising, side, diagonal, staggered columns, bounce) alongside panel indicators and instant search.',
+            bullets: [
+              'Scroll the panel button for volume, middle-click to mute; transient icons never shift pinned ones',
+              'Type anywhere in the popup to filter tiles/cards or evaluate math & unit conversions ("5 km mi")',
               'Sliders for audio, screen brightness, ddcutil external monitors & keyboard backlight',
-              'Transient icons anchor before permanent ones so panel icons never jump',
             ],
           },
           {
@@ -438,6 +600,7 @@ export const translations: Record<Lang, TranslationSchema> = {
       architecture: {
         title: 'Technical Footprint',
         items: [
+          { label: 'Latest Release', value: 'v2.0.0' },
           { label: 'Language', value: 'Rust (1.93+)' },
           { label: 'Toolkit', value: 'COSMIC / libcosmic (Wayland)' },
           { label: 'Localization', value: 'Project Fluent (.ftl)' },
@@ -612,15 +775,15 @@ export const translations: Record<Lang, TranslationSchema> = {
       ],
     },
     featured: {
-      eyebrow: 'Kiemelt Open Source Projekt',
+      eyebrow: 'Kiemelt Open Source Projekt · v2.0.0',
       title: 'Orbit — Vezérlőközpont COSMIC™-hoz',
       description:
-        'Teljes értékű gyorsbeállítási és vezérlőközpont applet natívan a COSMIC asztali környezethez. Egyetlen, a témádhoz igazodó felületen egyesíti a gyorskapcsolókat, csúszkákat, a naptárat, az időjárás-riasztásokat, a KDE Connectet és a fejlesztői telemetriát.',
+        'Teljes értékű gyorsbeállítási és vezérlőközpont applet natívan a COSMIC asztali környezethez. Egyesíti a gyorskapcsolókat, csúszkákat, asztalra rögzíthető widget stackeket, belépő animációkat, a naptárat, az időjárást, a KDE Connectet és a fejlesztői telemetriát.',
       highlights: [
-        'Gyors-csempék, profilok (Scenes) és automatikus szabályok (idő, kamera, meeting, akku)',
+        'v2.0.0 újdonság: Asztali widget stackek (GPU Layout Editor, Background/Top/Overlay rétegek)',
+        'Gyors-csempék, automatikus profilok (Scenes), kártya-animációk és beépített számológép',
         'Legördülő, oldalsó panel, teljes képernyő, 1–3 oszlop vagy lebegő szigetek',
         'Docker, Systemd, SSH, VM-ek, nyitott portok és AI limit-kártyák (Claude, Codex, Antigravity)',
-        'Natív Rust & libcosmic sebesség — automatikusan követi a COSMIC témádat',
       ],
       internalCta: 'Részletes belső bemutató',
       externalCta: 'Ugrás: orbit.dhanzs.dev',
@@ -676,7 +839,7 @@ export const translations: Record<Lang, TranslationSchema> = {
       primaryWebsiteCta: 'Megnyitás: orbit.dhanzs.dev',
       githubCta: 'Megtekintés GitHubon',
       sponsorCta: 'Orbit támogatása',
-      badges: ['Rust', 'COSMIC 1.11+', 'Wayland', 'Flatpak', 'GPL-3.0'],
+      badges: ['v2.0.0', 'Rust', 'COSMIC 1.11+', 'Wayland', 'Flatpak', 'GPL-3.0'],
       gallery: {
         eyebrow: 'Vizuális Túra',
         title: 'Felületek és Elrendezési Módok',
@@ -700,10 +863,17 @@ export const translations: Record<Lang, TranslationSchema> = {
           },
           {
             id: 'settings',
-            title: 'Élő Beállítások Ablak',
+            title: 'Élő Beállítások & Animációk',
             caption:
-              'Elrendezés, animációk, hangok, térközök, oszlopok és csempék testreszabása, konfiguráció exportálással.',
-            alt: 'Az Orbit beállításai: megnyitási mód, animációk, hangok, térközök, oszlopok és szigetek',
+              'Megnyitási mód, kártya-belépő animációk (felemelkedő, átlós, pattanó), hangok, térközök és exportálható profilok.',
+            alt: 'Az Orbit beállításai: megnyitási mód, animációk és kártya-megjelenítési módok',
+          },
+          {
+            id: 'desktop-settings',
+            title: 'Asztali Widget Stackek (v2.0.0)',
+            caption:
+              'Rögzíts kártyákat közvetlenül a COSMIC asztalra drag-and-drop Layout Editorral, Background/Top/Overlay rétegekkel és átkattintással.',
+            alt: 'Az Orbit asztali widget stack beállításai: interaktív elrendezés-szerkesztő, átfedési rétegek és Desktop-only kapcsolók',
           },
           {
             id: 'columns',
@@ -714,21 +884,159 @@ export const translations: Record<Lang, TranslationSchema> = {
           },
         ],
       },
+      demos: {
+        eyebrow: 'Élő Kártya Animációk · v2.0.0',
+        title: 'Minden Kártya Mozgás Közben',
+        subtitle:
+          'Valódi animált WebP demók közvetlenül a COSMIC alól. Szűrj kategória szerint, vagy kattints bármelyikre a nagyításhoz.',
+        zoomHint: 'Animáció nagyítása',
+        categories: [
+          { id: 'all', label: 'Összes kártya (16)' },
+          { id: 'core', label: 'Alap & Média' },
+          { id: 'productivity', label: 'Produktivitás' },
+          { id: 'dev', label: 'Fejlesztői & Rendszer' },
+        ],
+        items: [
+          {
+            id: 'controls',
+            category: 'core',
+            title: 'Gyors-csempék & Csúszkák',
+            description: 'Hullám-effektes csempék, hardvercsúszkák és aloldalak.',
+            alt: 'Az Orbit gyors-csempék és csúszkák animált bemutatója',
+          },
+          {
+            id: 'island',
+            category: 'core',
+            title: 'Dinamikus Sziget',
+            description: 'Élő médialejátszó vezérlők, borítókép, kimenetváltó és következő meeting.',
+            alt: 'Az Orbit dinamikus sziget médialejátszó animált bemutatója',
+          },
+          {
+            id: 'audio',
+            category: 'core',
+            title: 'Hang & Keverő',
+            description: 'Kimenetek, bemenetek és alkalmazásonkénti hangerő-csúszkák.',
+            alt: 'Az Orbit hangkimenetek és app-szintű keverő animált bemutatója',
+          },
+          {
+            id: 'notifications',
+            category: 'core',
+            title: 'Értesítések',
+            description: 'Appok szerint csoportosított előzmények, szundi és beágyazott gombok.',
+            alt: 'Az Orbit értesítési központ animált bemutatója',
+          },
+          {
+            id: 'phone',
+            category: 'core',
+            title: 'Telefon (KDE Connect)',
+            description: 'Élő akkumulátor-szint, csörgetés gomb és vágólap-megosztás.',
+            alt: 'Az Orbit KDE Connect telefon kártya animált bemutatója',
+          },
+          {
+            id: 'calendar',
+            category: 'productivity',
+            title: 'Naptár & Égbolt',
+            description: 'Évszakos háttér, lenyíló havi nézet, ünnepnapok és napirend.',
+            alt: 'Az Orbit naptár kártya animált bemutatója',
+          },
+          {
+            id: 'weather',
+            category: 'productivity',
+            title: 'Időjárás & Levegőminőség',
+            description: 'Animált időjárási körülmények, óránkénti sávok, pollen és esőriasztás.',
+            alt: 'Az Orbit időjárás kártya animált bemutatója',
+          },
+          {
+            id: 'tasks',
+            category: 'productivity',
+            title: 'Feladatok & Listák',
+            description: 'Kipipálási animációk Evolution Data Server szinkronnal.',
+            alt: 'Az Orbit feladatlista kártya animált bemutatója',
+          },
+          {
+            id: 'clocks',
+            category: 'productivity',
+            title: 'Órák, Időzítők & Ébresztők',
+            description: 'Világórák, élő nevesített időzítők és ismétlődő ébresztők.',
+            alt: 'Az Orbit órák és időzítők kártya animált bemutatója',
+          },
+          {
+            id: 'notes',
+            category: 'productivity',
+            title: 'Gyorsjegyzet',
+            description: 'Automatikusan mentett jegyzettömb interaktív markdown listákkal.',
+            alt: 'Az Orbit gyorsjegyzet kártya animált bemutatója',
+          },
+          {
+            id: 'system',
+            category: 'dev',
+            title: 'Rendszermonitor',
+            description: 'Élő CPU- és hálózati görbék, GPU szenzorok, hőmérsékletek és lemezek.',
+            alt: 'Az Orbit rendszermonitor kártya animált bemutatója',
+          },
+          {
+            id: 'usage',
+            category: 'dev',
+            title: 'AI Asszisztens Használat',
+            description: 'Munkamenet és heti limitek, tempójelző és 24 órás görbe (Claude, Codex, Antigravity).',
+            alt: 'Az Orbit AI asszisztens használati kártya animált bemutatója',
+          },
+          {
+            id: 'docker',
+            category: 'dev',
+            title: 'Docker Compose',
+            description: 'Futó Compose stackek és egykattintásos konténer indítás/leállítás.',
+            alt: 'Az Orbit Docker Compose kártya animált bemutatója',
+          },
+          {
+            id: 'services',
+            category: 'dev',
+            title: 'systemd Szolgáltatások',
+            description: 'Élő állapot, start/stop/restart vezérlők és gyors naplónézet.',
+            alt: 'Az Orbit systemd szolgáltatáskezelő animált bemutatója',
+          },
+          {
+            id: 'ssh',
+            category: 'dev',
+            title: 'SSH Hosztok',
+            description: 'Mentett SSH célpontok egykattintásos terminál-indítással.',
+            alt: 'Az Orbit SSH hosztok kártya animált bemutatója',
+          },
+          {
+            id: 'ports',
+            category: 'dev',
+            title: 'Nyitott Portok',
+            description: 'Figyelő TCP/UDP portok és a hozzájuk tartozó folyamatok élőben.',
+            alt: 'Az Orbit nyitott portok kártya animált bemutatója',
+          },
+        ],
+      },
       features: {
         eyebrow: 'Képességek',
-        title: 'Minden a panelen, zsúfoltság nélkül',
+        title: 'Minden a panelen és az asztalon, zsúfoltság nélkül',
         subtitle:
-          'Natívan illeszkedik a COSMIC dizájnnyelvébe, miközben mély kontrollt ad a hardver, az időbeosztás és a fejlesztői környezet felett.',
+          'Natívan illeszkedik a COSMIC dizájnnyelvébe, miközben mély kontrollt ad a hardver, az asztali widgetek, az időbeosztás és a fejlesztői környezet felett.',
         cards: [
           {
-            tag: 'Panel & Vezérlők',
-            title: 'Okos panel-jelzők és csúszkák',
+            tag: 'v2.0.0 Újdonság · Asztali Widgetek',
+            title: 'Asztalra Rögzíthető Stackek & Layout Editor',
             description:
-              'Hálózat, Bluetooth, hangerő, akkumulátor, időjárás, pomodoro, AI limit és a következő meeting közvetlenül a panelen.',
+              'Rögzíts bármilyen beépített vagy script kártyát a COSMIC asztalra a Settings → Desktop menüben vagy a cosmic-ext-applet-orbit --widgets --edit paranccsal.',
             bullets: [
-              'Görgess a panelgombon a hangerőhöz; középső kattintással némítás',
+              'GPU-gyorsított drag-and-drop Layout Editor szomszéd- és él-igazítással, szélesség-állítással',
+              'Választható Background, Top vagy Overlay réteg opcionális átkattintás (Click-through) móddal',
+              'Desktop only vagy Desktop + Popup mód — a panel felugró ablaka mindig az asztali stackek fölött marad',
+            ],
+          },
+          {
+            tag: 'Panel, Animációk & Keresés',
+            title: 'Belépő animációk, okos jelzők és csúszkák',
+            description:
+              'Testreszabható kártya-animációk (felemelkedő, oldalsó, átlós, oszloponkénti, pattanó) panel-jelzőkkel és azonnali keresővel.',
+            bullets: [
+              'Görgess a panelgombon a hangerőhöz, középső kattintással némítás — a dinamikus ikonok nem tolják el az állandókat',
+              'Gépelj bárhol a felugróban csempék/kártyák kereséséhez vagy mértékegység-átváltáshoz ("5 km mi")',
               'Hang, képernyőfényerő, ddcutil külső monitor és billentyűzet-háttérvilágítás csúszkák',
-              'Az időszakos ikonok az állandók előtt jelennek meg, így semmi nem ugrál el',
             ],
           },
           {
@@ -790,6 +1098,7 @@ export const translations: Record<Lang, TranslationSchema> = {
       architecture: {
         title: 'Technikai Adatok',
         items: [
+          { label: 'Legújabb kiadás', value: 'v2.0.0' },
           { label: 'Nyelv', value: 'Rust (1.93+)' },
           { label: 'Környezet', value: 'COSMIC / libcosmic (Wayland)' },
           { label: 'Honosítás', value: 'Project Fluent (.ftl)' },

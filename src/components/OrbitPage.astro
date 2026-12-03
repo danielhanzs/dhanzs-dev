@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import dropdownImg from '../assets/orbit/dropdown.png';
 import islandsImg from '../assets/orbit/islands.png';
 import settingsImg from '../assets/orbit/settings.png';
+import desktopSettingsImg from '../assets/orbit/desktop-settings.png';
 import columnsImg from '../assets/orbit/columns.png';
 import type { Lang } from '../i18n/translations';
 import { getLocalizedPath, getTranslations } from '../i18n/utils';
@@ -20,6 +21,7 @@ const imageMap = {
   dropdown: dropdownImg,
   islands: islandsImg,
   settings: settingsImg,
+  'desktop-settings': desktopSettingsImg,
   columns: columnsImg,
 } as const;
 
@@ -189,14 +191,18 @@ cd cosmic-ext-applet-orbit
   <div class="mt-10 grid gap-6 md:grid-cols-2">
     {t.orbitPage.gallery.items.map((item, idx) => {
       const img = imageMap[item.id];
+      const isWide = item.id === 'columns';
       return (
         <figure
           data-reveal
-          data-reveal-delay={String(idx * 70)}
+          data-reveal-delay={String(idx * 60)}
           data-glow-card
           data-tilt-card
           data-tilt-max="4"
-          class="glass-card glow-card tilt-card flex flex-col justify-between rounded-2xl p-4 sm:p-5"
+          class:list={[
+            'glass-card glow-card tilt-card flex flex-col justify-between rounded-2xl p-4 sm:p-5',
+            isWide && 'md:col-span-2',
+          ]}
         >
           <div class="tilt-glare" aria-hidden="true"></div>
           <button
@@ -211,9 +217,12 @@ cd cosmic-ext-applet-orbit
             <Image
               src={img}
               alt={item.alt}
-              widths={[480, 800]}
-              sizes="(max-width: 768px) 100vw, 540px"
-              class="h-64 w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] sm:h-72"
+              widths={isWide ? [640, 1100] : [480, 800]}
+              sizes={isWide ? '(max-width: 768px) 100vw, 1080px' : '(max-width: 768px) 100vw, 540px'}
+              class:list={[
+                'w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]',
+                isWide ? 'h-64 sm:h-80' : 'h-64 sm:h-72',
+              ]}
             />
             <span class="absolute right-3 bottom-3 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface-solid)]/90 px-2.5 py-1 text-xs font-semibold text-[var(--text-primary)] opacity-90 backdrop-blur-md transition-opacity group-hover:opacity-100">
               {t.orbitPage.gallery.zoomHint}
@@ -227,6 +236,82 @@ cd cosmic-ext-applet-orbit
         </figure>
       );
     })}
+  </div>
+</section>
+
+<!-- LIVE CARD ANIMATIONS (WEBP DEMOS) -->
+<section id="demos" class="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="demos-heading">
+  <div data-reveal class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+    <div class="max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)]">
+        {t.orbitPage.demos.eyebrow}
+      </p>
+      <h2 id="demos-heading" class="mt-2 font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
+        {t.orbitPage.demos.title}
+      </h2>
+      <p class="mt-3 text-base text-[var(--text-secondary)]">
+        {t.orbitPage.demos.subtitle}
+      </p>
+    </div>
+
+    <!-- Category filters -->
+    <div class="flex flex-wrap gap-2" role="group" aria-label={t.orbitPage.demos.title}>
+      {t.orbitPage.demos.categories.map((cat, idx) => (
+        <button
+          type="button"
+          data-demo-filter={cat.id}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+          class:list={[
+            'rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors',
+            idx === 0
+              ? 'border-transparent bg-[var(--accent-solid)] text-white shadow-sm'
+              : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]',
+          ]}
+        >
+          {cat.label}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {t.orbitPage.demos.items.map((demo) => (
+      <article
+        data-demo-card
+        data-demo-category={demo.category}
+        data-glow-card
+        data-tilt-card
+        data-tilt-max="4"
+        class="glass-card glow-card tilt-card flex flex-col justify-between rounded-2xl p-4"
+      >
+        <div class="tilt-glare" aria-hidden="true"></div>
+        <button
+          type="button"
+          data-lightbox-trigger
+          data-src={`/images/orbit/demos/${demo.id}.webp`}
+          data-alt={demo.alt}
+          data-caption={`${demo.title} — ${demo.description}`}
+          aria-label={`${demo.title}: ${t.orbitPage.demos.zoomHint}`}
+          class="group relative block w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-code)] text-left"
+        >
+          <img
+            src={`/images/orbit/demos/${demo.id}.webp`}
+            alt={demo.alt}
+            loading="lazy"
+            decoding="async"
+            class="h-56 w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+          />
+          <span class="absolute right-2.5 bottom-2.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface-solid)]/90 px-2 py-1 text-[11px] font-semibold text-[var(--text-primary)] opacity-90 backdrop-blur-md transition-opacity group-hover:opacity-100">
+            {t.orbitPage.demos.zoomHint}
+          </span>
+        </button>
+
+        <div class="mt-3.5">
+          <h3 class="font-display text-base font-bold text-[var(--text-primary)]">{demo.title}</h3>
+          <p class="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">{demo.description}</p>
+        </div>
+      </article>
+    ))}
   </div>
 </section>
 
@@ -248,11 +333,14 @@ cd cosmic-ext-applet-orbit
     {t.orbitPage.features.cards.map((card, idx) => (
       <article
         data-reveal
-        data-reveal-delay={String(idx * 70)}
+        data-reveal-delay={String(idx * 60)}
         data-glow-card
         data-tilt-card
         data-tilt-max="4"
-        class="glass-card glow-card tilt-card rounded-2xl p-6 sm:p-7"
+        class:list={[
+          'glass-card glow-card tilt-card rounded-2xl p-6 sm:p-7',
+          idx === 0 && 'md:col-span-2',
+        ]}
       >
         <div class="tilt-glare" aria-hidden="true"></div>
         <span class="rounded-full border border-[var(--border-subtle)] bg-purple-500/10 px-3 py-1 text-xs font-semibold text-[var(--accent-text)]">
