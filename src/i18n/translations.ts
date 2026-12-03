@@ -29,6 +29,10 @@ export interface TranslationSchema {
     lightboxClose: string;
     lightboxPrev: string;
     lightboxNext: string;
+    carouselPause: string;
+    carouselPlay: string;
+    carouselPrev: string;
+    carouselNext: string;
   };
   nav: {
     projects: string;
@@ -253,6 +257,10 @@ export const translations: Record<Lang, TranslationSchema> = {
       lightboxClose: 'Close viewer',
       lightboxPrev: 'Previous screenshot',
       lightboxNext: 'Next screenshot',
+      carouselPause: 'Pause carousel',
+      carouselPlay: 'Play carousel',
+      carouselPrev: 'Previous slide',
+      carouselNext: 'Next slide',
     },
     nav: {
       projects: 'Projects',
@@ -751,6 +759,10 @@ export const translations: Record<Lang, TranslationSchema> = {
       lightboxClose: 'Nézegető bezárása',
       lightboxPrev: 'Előző képernyőkép',
       lightboxNext: 'Következő képernyőkép',
+      carouselPause: 'Körhinta szüneteltetése',
+      carouselPlay: 'Körhinta indítása',
+      carouselPrev: 'Előző nézet',
+      carouselNext: 'Következő nézet',
     },
     nav: {
       projects: 'Projektek',

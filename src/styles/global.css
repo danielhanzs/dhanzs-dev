@@ -317,6 +317,38 @@ html.js-ready [data-reveal].is-visible {
   box-shadow: 0 8px 20px -10px var(--accent-glow);
 }
 
+/* Infinite horizontal screenshot carousel */
+@keyframes orbit-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.orbit-carousel-viewport {
+  position: relative;
+  overflow: hidden;
+  padding-block: 0.5rem;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 3.5%, #000 96.5%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 3.5%, #000 96.5%, transparent);
+}
+
+.orbit-carousel-track {
+  display: flex;
+  gap: 1.25rem;
+  width: max-content;
+  will-change: transform;
+  animation: orbit-marquee 38s linear infinite;
+}
+
+.orbit-carousel-viewport:hover .orbit-carousel-track,
+.orbit-carousel-viewport:focus-within .orbit-carousel-track,
+.orbit-carousel-track[data-carousel-paused="true"] {
+  animation-play-state: paused;
+}
+
 /* Reduced motion & accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -327,6 +359,21 @@ html.js-ready [data-reveal].is-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .orbit-carousel-viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .orbit-carousel-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .orbit-carousel-clone {
+    display: none !important;
   }
 
   [data-reveal] {

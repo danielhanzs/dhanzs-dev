@@ -744,6 +744,77 @@ function initDemoFilters() {
   });
 }
 
+// 12. Infinite screenshot carousel controls & lightbox clone proxy
+function initGalleryCarousel() {
+  const viewport = document.querySelector<HTMLElement>('[data-carousel-viewport]');
+  const track = document.querySelector<HTMLElement>('[data-carousel-track]');
+  const toggleBtn = document.querySelector<HTMLButtonElement>('[data-carousel-toggle]');
+  const prevBtn = document.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+  const nextBtn = document.querySelector<HTMLButtonElement>('[data-carousel-next]');
+  if (!viewport || !track) return;
+
+  const pauseIcon = toggleBtn?.querySelector<HTMLElement>('[data-carousel-icon-pause]');
+  const playIcon = toggleBtn?.querySelector<HTMLElement>('[data-carousel-icon-play]');
+
+  const setPaused = (paused: boolean) => {
+    track.dataset.carouselPaused = String(paused);
+    if (toggleBtn) {
+      toggleBtn.setAttribute('aria-pressed', String(paused));
+      const label = paused
+        ? toggleBtn.dataset.labelPlay || 'Play carousel'
+        : toggleBtn.dataset.labelPause || 'Pause carousel';
+      toggleBtn.setAttribute('aria-label', label);
+    }
+    pauseIcon?.classList.toggle('hidden', paused);
+    playIcon?.classList.toggle('hidden', !paused);
+  };
+
+  const onToggle = () => {
+    const isPaused = track.dataset.carouselPaused === 'true';
+    setPaused(!isPaused);
+  };
+
+  const stepCarousel = (dir: 1 | -1) => {
+    const anim = track.getAnimations?.()[0];
+    if (anim && typeof anim.currentTime === 'number') {
+      const duration = 38000;
+      const step = duration / 5;
+      const nextTime = ((anim.currentTime + dir * step) % duration + duration) % duration;
+      anim.currentTime = nextTime;
+    } else {
+      viewport.scrollBy({ left: dir * 390, behavior: 'smooth' });
+    }
+  };
+
+  const onPrev = () => stepCarousel(-1);
+  const onNext = () => stepCarousel(1);
+
+  toggleBtn?.addEventListener('click', onToggle);
+  prevBtn?.addEventListener('click', onPrev);
+  nextBtn?.addEventListener('click', onNext);
+
+  const primaryTriggers = Array.from(
+    track.querySelectorAll<HTMLButtonElement>('[data-lightbox-trigger]')
+  );
+  const proxyButtons = Array.from(
+    track.querySelectorAll<HTMLButtonElement>('[data-lightbox-proxy]')
+  );
+  proxyButtons.forEach((btn) => {
+    const onProxyClick = () => {
+      const idx = Number(btn.dataset.lightboxProxy || 0);
+      primaryTriggers[idx]?.click();
+    };
+    btn.addEventListener('click', onProxyClick);
+    activeCleanups.push(() => btn.removeEventListener('click', onProxyClick));
+  });
+
+  activeCleanups.push(() => {
+    toggleBtn?.removeEventListener('click', onToggle);
+    prevBtn?.removeEventListener('click', onPrev);
+    nextBtn?.removeEventListener('click', onNext);
+  });
+}
+
 function boot() {
   cleanupAll();
   initThemeToggle();
@@ -757,6 +828,7 @@ function boot() {
   initCopyButtons();
   initLightbox();
   initDemoFilters();
+  initGalleryCarousel();
 }
 
 if (document.readyState === 'loading') {
