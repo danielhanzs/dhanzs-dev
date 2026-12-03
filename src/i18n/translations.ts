@@ -272,17 +272,17 @@ export const translations: Record<Lang, TranslationSchema> = {
       ctaSponsor: 'Support My Work',
       stats: [
         { label: 'Focus', value: 'Web · Hybrid Mobile · Native' },
-        { label: 'Flagship OSS', value: 'Orbit v2.0.0 (COSMIC)' },
+        { label: 'Flagship OSS', value: 'Orbit v2.0.1 (COSMIC)' },
         { label: 'Delivery', value: 'Concept → Production' },
       ],
     },
     featured: {
-      eyebrow: 'Flagship Open Source Project · v2.0.0',
+      eyebrow: 'Flagship Open Source Project · v2.0.1',
       title: 'Orbit — Control Center for COSMIC™',
       description:
         'A comprehensive quick settings and control center applet built natively for the COSMIC desktop. Combines system toggles, hardware sliders, pin-to-desktop widget stacks, entrance animations, calendar sync, weather alerts, KDE Connect, and live developer telemetry.',
       highlights: [
-        'New in v2.0.0: Desktop widget stacks (Masonry layout editor, Background/Top/Overlay layers)',
+        'New in v2.0.1: Desktop widget stacks (Masonry layout editor, Background/Top/Overlay layers)',
         'Quick tiles, automated scenes, card entrance animations & instant search/math',
         'Dropdown, side panel, fullscreen, 1–3 columns, or modular islands',
         'Docker, Systemd, SSH, VMs, Open Ports & AI usage cards (Claude, Codex, Antigravity)',
@@ -341,7 +341,7 @@ export const translations: Record<Lang, TranslationSchema> = {
       primaryWebsiteCta: 'Open orbit.dhanzs.dev',
       githubCta: 'View on GitHub',
       sponsorCta: 'Sponsor Orbit',
-      badges: ['v2.0.0', 'Rust', 'COSMIC 1.11+', 'Wayland', 'Flatpak', 'GPL-3.0'],
+      badges: ['v2.0.1', 'Rust', 'COSMIC 1.11+', 'Wayland', 'Flatpak', 'GPL-3.0'],
       gallery: {
         eyebrow: 'Visual Tour',
         title: 'Interface & Layout Modes',
@@ -372,7 +372,7 @@ export const translations: Record<Lang, TranslationSchema> = {
           },
           {
             id: 'desktop-settings',
-            title: 'Desktop Widget Stacks (v2.0.0)',
+            title: 'Desktop Widget Stacks (v2.0.1)',
             caption:
               'Pin cards onto your COSMIC desktop with an interactive drag-and-drop layout editor, Background/Top/Overlay layers, and click-through.',
             alt: "Orbit's desktop widget stack settings: interactive layout editor, overlap layers, spacing, and Desktop-only toggles",
@@ -387,7 +387,7 @@ export const translations: Record<Lang, TranslationSchema> = {
         ],
       },
       demos: {
-        eyebrow: 'Live Card Animations · v2.0.0',
+        eyebrow: 'Live Card Animations · v2.0.1',
         title: 'See Every Card in Motion',
         subtitle:
           'Interactive animated WebP captures straight from Orbit on COSMIC. Filter by category or click any card to inspect full-size.',
@@ -520,7 +520,7 @@ export const translations: Record<Lang, TranslationSchema> = {
           'Designed to match COSMIC natively while giving power users deep control over hardware, desktop widgets, schedules, and dev environments.',
         cards: [
           {
-            tag: 'New in v2.0.0 · Desktop Widgets',
+            tag: 'New in v2.0.1 · Desktop Widgets',
             title: 'Pin-to-Desktop Masonry Stacks & Layout Editor',
             description:
               'Pin any built-in or script card directly onto your COSMIC desktop via Settings → Desktop or cosmic-ext-applet-orbit --widgets --edit.',
@@ -600,7 +600,7 @@ export const translations: Record<Lang, TranslationSchema> = {
       architecture: {
         title: 'Technical Footprint',
         items: [
-          { label: 'Latest Release', value: 'v2.0.0' },
+          { label: 'Latest Release', value: 'v2.0.1' },
           { label: 'Language', value: 'Rust (1.93+)' },
           { label: 'Toolkit', value: 'COSMIC / libcosmic (Wayland)' },
           { label: 'Localization', value: 'Project Fluent (.ftl)' },
@@ -770,17 +770,17 @@ export const translations: Record<Lang, TranslationSchema> = {
       ctaSponsor: 'Támogass',
       stats: [
         { label: 'Fókusz', value: 'Web · Hibrid Mobil · Natív' },
-        { label: 'Kiemelt OSS', value: 'Orbit v2.0.0 (COSMIC)' },
+        { label: 'Kiemelt OSS', value: 'Orbit v2.0.1 (COSMIC)' },
         { label: 'Szemlélet', value: 'Ötlettől az éles üzemig' },
       ],
     },
     featured: {
-      eyebrow: 'Kiemelt Open Source Projekt · v2.0.0',
+      eyebrow: 'Kiemelt Open Source Projekt · v2.0.1',
       title: 'Orbit — Vezérlőközpont COSMIC™-hoz',
       description:
         'Teljes értékű gyorsbeállítási és vezérlőközpont applet natívan a COSMIC asztali környezethez. Egyesíti a gyorskapcsolókat, csúszkákat, asztalra rögzíthető widget stackeket, belépő animációkat, a naptárat, az időjárást, a KDE Connectet és a fejlesztői telemetriát.',
       highlights: [
-        'v2.0.0 újdonság: Asztali widget stackek (GPU Layout Editor, Background/Top/Overlay rétegek)',
+        'v2.0.1 újdonság: Asztali widget stackek (GPU Layout Editor, Background/Top/Overlay rétegek)',
         'Gyors-csempék, automatikus profilok (Scenes), kártya-animációk és beépített számológép',
         'Legördülő, oldalsó panel, teljes képernyő, 1–3 oszlop vagy lebegő szigetek',
         'Docker, Systemd, SSH, VM-ek, nyitott portok és AI limit-kártyák (Claude, Codex, Antigravity)',
@@ -839,7 +839,7 @@ export const translations: Record<Lang, TranslationSchema> = {
       primaryWebsiteCta: 'Megnyitás: orbit.dhanzs.dev',
       githubCta: 'Megtekintés GitHubon',
       sponsorCta: 'Orbit támogatása',
-      badges: ['v2.0.0', 'Rust', 'COSMIC 1.11+', 'Wayland', 'Flatpak', 'GPL-3.0'],
+      badges: ['v2.0.1', 'Rust', 'COSMIC 1.11+', 'Wayland', 'Flatpak', 'GPL-3.0'],
       gallery: {
         eyebrow: 'Vizuális Túra',
         title: 'Felületek és Elrendezési Módok',
@@ -870,7 +870,7 @@ export const translations: Record<Lang, TranslationSchema> = {
           },
           {
             id: 'desktop-settings',
-            title: 'Asztali Widget Stackek (v2.0.0)',
+            title: 'Asztali Widget Stackek (v2.0.1)',
             caption:
               'Rögzíts kártyákat közvetlenül a COSMIC asztalra drag-and-drop Layout Editorral, Background/Top/Overlay rétegekkel és átkattintással.',
             alt: 'Az Orbit asztali widget stack beállításai: interaktív elrendezés-szerkesztő, átfedési rétegek és Desktop-only kapcsolók',
@@ -885,7 +885,7 @@ export const translations: Record<Lang, TranslationSchema> = {
         ],
       },
       demos: {
-        eyebrow: 'Élő Kártya Animációk · v2.0.0',
+        eyebrow: 'Élő Kártya Animációk · v2.0.1',
         title: 'Minden Kártya Mozgás Közben',
         subtitle:
           'Valódi animált WebP demók közvetlenül a COSMIC alól. Szűrj kategória szerint, vagy kattints bármelyikre a nagyításhoz.',
@@ -1018,7 +1018,7 @@ export const translations: Record<Lang, TranslationSchema> = {
           'Natívan illeszkedik a COSMIC dizájnnyelvébe, miközben mély kontrollt ad a hardver, az asztali widgetek, az időbeosztás és a fejlesztői környezet felett.',
         cards: [
           {
-            tag: 'v2.0.0 Újdonság · Asztali Widgetek',
+            tag: 'v2.0.1 Újdonság · Asztali Widgetek',
             title: 'Asztalra Rögzíthető Stackek & Layout Editor',
             description:
               'Rögzíts bármilyen beépített vagy script kártyát a COSMIC asztalra a Settings → Desktop menüben vagy a cosmic-ext-applet-orbit --widgets --edit paranccsal.',
@@ -1098,7 +1098,7 @@ export const translations: Record<Lang, TranslationSchema> = {
       architecture: {
         title: 'Technikai Adatok',
         items: [
-          { label: 'Legújabb kiadás', value: 'v2.0.0' },
+          { label: 'Legújabb kiadás', value: 'v2.0.1' },
           { label: 'Nyelv', value: 'Rust (1.93+)' },
           { label: 'Környezet', value: 'COSMIC / libcosmic (Wayland)' },
           { label: 'Honosítás', value: 'Project Fluent (.ftl)' },
