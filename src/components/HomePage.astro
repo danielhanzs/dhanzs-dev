@@ -134,7 +134,7 @@ const otherProjects = PROJECTS.filter((p) => !p.featured);
             class="h-12 w-12 rounded-xl border border-[var(--border-subtle)] bg-purple-950/40 p-1.5"
           />
           <div class="flex flex-wrap gap-2">
-            {['v2.2.0', 'Rust', 'COSMIC', 'Wayland', 'GPL-3.0'].map((badge) => (
+            {['v2.4.0', 'Rust', 'COSMIC', 'Wayland', 'GPL-3.0'].map((badge) => (
               <span class="rounded-full border border-[var(--border-subtle)] bg-purple-500/10 px-2.5 py-0.5 font-mono text-xs font-medium text-[var(--accent-text)]">
                 {badge}
               </span>
@@ -367,6 +367,30 @@ const otherProjects = PROJECTS.filter((p) => !p.featured);
 </section>
 
 <!-- SPONSOR HUB -->
+<!-- QUESTIONS AND ANSWERS (also as FAQPage structured data, in the layout) -->
+<section id="faq" class="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="home-faq-heading">
+  <div data-reveal class="max-w-2xl">
+    <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)]">
+      {t.homeFaq.eyebrow}
+    </p>
+    <h2 id="home-faq-heading" class="mt-2 font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
+      {t.homeFaq.title}
+    </h2>
+  </div>
+
+  <div class="mt-8 max-w-3xl space-y-3">
+    {t.homeFaq.items.map((item, idx) => (
+      <details open={idx === 0} class="glass-card group rounded-2xl px-5 py-4">
+        <summary class="cursor-pointer list-none font-display text-base font-bold text-[var(--text-primary)] marker:hidden">
+          <span class="mr-2 inline-block text-[var(--accent-text)] transition-transform group-open:rotate-90" aria-hidden="true">›</span>
+          {item.q}
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">{item.a}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
 <section id="sponsor" class="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="sponsor-heading">
   <div
     data-reveal

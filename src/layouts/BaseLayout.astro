@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import type { Lang } from '../i18n/translations';
 import { getAlternateUrl, getTranslations } from '../i18n/utils';
-import { SOCIAL_LINKS } from '../data/projects';
+import { ORBIT_RELEASE, PROJECTS, SOCIAL_LINKS } from '../data/projects';
 
 interface Props {
   lang: Lang;
@@ -13,6 +13,8 @@ interface Props {
   currentPath: string;
   ogImage?: string;
   pageType?: 'home' | 'orbit' | 'koller' | 'notFound';
+  /** The page's questions and answers, as it shows them: also given as FAQPage structured data. */
+  faq?: { q: string; a: string }[];
 }
 
 const {
@@ -22,6 +24,7 @@ const {
   currentPath,
   ogImage = '/og-default.png',
   pageType = 'home',
+  faq = [],
 } = Astro.props;
 
 const t = getTranslations(lang);
@@ -31,55 +34,111 @@ const enUrl = new URL(getAlternateUrl(currentPath, 'en'), siteUrl).toString();
 const huUrl = new URL(getAlternateUrl(currentPath, 'hu'), siteUrl).toString();
 const ogImageUrl = new URL(ogImage, siteUrl).toString();
 
-const jsonLd =
+// Structured data as one graph: who made it, the site, and the page's own
+// thing (the app, the profile, the case study), each named by an @id so the
+// others point at it instead of repeating it.
+const personId = `${siteUrl}/#person`;
+const websiteId = `${siteUrl}/#website`;
+const today = new Date().toISOString().slice(0, 10);
+
+const person = {
+  '@type': 'Person',
+  '@id': personId,
+  name: 'Hánzs Dániel',
+  givenName: 'Dániel',
+  familyName: 'Hánzs',
+  alternateName: ['Dániel Hánzs', 'danielhanzs'],
+  url: `${siteUrl}/`,
+  image: `${siteUrl}/android-chrome-512x512.png`,
+  description: t.meta.homeDescription,
+  jobTitle: 'Full-Stack Web, Hybrid Mobile & Native Developer',
+  sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.githubSponsors, SOCIAL_LINKS.kofi, SOCIAL_LINKS.orbitWebsite],
+  knowsAbout: ['Rust', 'COSMIC Desktop', 'Linux', 'Wayland', 'Flatpak', 'TypeScript', 'Web Development', 'Hybrid Mobile Development'],
+};
+
+const website = {
+  '@type': 'WebSite',
+  '@id': websiteId,
+  name: 'dhanzs.dev',
+  url: `${siteUrl}/`,
+  inLanguage: ['en', 'hu'],
+  author: { '@id': personId },
+  publisher: { '@id': personId },
+};
+
+const breadcrumb = (name: string, homeUrl: string) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'dhanzs.dev', item: homeUrl },
+    { '@type': 'ListItem', position: 2, name, item: canonicalUrl },
+  ],
+});
+const homeUrl = lang === 'hu' ? `${siteUrl}/hu/` : `${siteUrl}/`;
+
+const faqPage = faq.length
+  ? [
+      {
+        '@type': 'FAQPage',
+        '@id': `${canonicalUrl}#faq`,
+        inLanguage: lang,
+        mainEntity: faq.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: { '@type': 'Answer', text: item.a },
+        })),
+      },
+    ]
+  : [];
+
+const pageGraph =
   pageType === 'orbit'
     ? [
         {
-          '@context': 'https://schema.org',
           '@type': 'SoftwareApplication',
-          name: 'Orbit (cosmic-ext-applet-orbit)',
+          '@id': `${SOCIAL_LINKS.orbitWebsite}#software`,
+          name: 'Orbit',
+          alternateName: ['cosmic-ext-applet-orbit', 'Orbit for COSMIC'],
           applicationCategory: 'UtilitiesApplication',
-          operatingSystem: 'Linux (COSMIC Desktop)',
+          applicationSubCategory: 'Desktop applet',
+          operatingSystem: 'Linux with the COSMIC desktop 1.11 or newer',
+          softwareRequirements: 'COSMIC desktop 1.11 or newer (Wayland)',
+          softwareVersion: ORBIT_RELEASE.version,
+          dateModified: ORBIT_RELEASE.date,
+          releaseNotes: SOCIAL_LINKS.orbitChangelog,
+          downloadUrl: SOCIAL_LINKS.orbitReleases,
+          installUrl: `${SOCIAL_LINKS.orbitWebsite}#install`,
           url: SOCIAL_LINKS.orbitWebsite,
-          codeRepository: SOCIAL_LINKS.orbitRepo,
+          sameAs: [SOCIAL_LINKS.orbitRepo],
           license: 'https://www.gnu.org/licenses/gpl-3.0.html',
+          isAccessibleForFree: true,
           description,
           image: new URL('/images/orbit/social.png', siteUrl).toString(),
-          author: {
-            '@type': 'Person',
-            name: 'Hánzs Dániel',
-            alternateName: 'danielhanzs',
-            url: siteUrl,
-          },
-          offers: {
-            '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'USD',
-          },
+          screenshot: t.orbitPage.whatsNew.items.map((item) =>
+            new URL(`/images/orbit/demos/${item.id}.webp`, siteUrl).toString()
+          ),
+          featureList: [
+            ...t.orbitPage.whatsNew.items.map((item) => item.title),
+            ...t.orbitPage.features.cards.map((card) => card.title),
+          ],
+          author: { '@id': personId },
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         },
         {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'dhanzs.dev',
-              item: lang === 'hu' ? huUrl.replace(/\/orbit\/?$/, '/') : `${siteUrl}/`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Orbit',
-              item: canonicalUrl,
-            },
-          ],
+          '@type': 'WebPage',
+          '@id': canonicalUrl,
+          url: canonicalUrl,
+          name: title,
+          description,
+          inLanguage: lang,
+          isPartOf: { '@id': websiteId },
+          about: { '@id': `${SOCIAL_LINKS.orbitWebsite}#software` },
+          dateModified: ORBIT_RELEASE.date,
         },
+        breadcrumb('Orbit', homeUrl),
       ]
     : pageType === 'koller'
       ? [
           {
-            '@context': 'https://schema.org',
             '@type': 'CreativeWork',
             name: 'kolleraggregat.hu',
             url: SOCIAL_LINKS.kollerWebsite,
@@ -88,60 +147,47 @@ const jsonLd =
             image: new URL('/images/koller/hero.jpg', siteUrl).toString(),
             inLanguage: 'hu',
             isAccessibleForFree: true,
-            author: {
-              '@type': 'Person',
-              name: 'Hánzs Dániel',
-              alternateName: 'danielhanzs',
-              url: siteUrl,
-            },
+            author: { '@id': personId },
           },
-          {
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              {
-                '@type': 'ListItem',
-                position: 1,
-                name: 'dhanzs.dev',
-                item: lang === 'hu' ? huUrl.replace(/\/kolleraggregat\/?$/, '/') : `${siteUrl}/`,
-              },
-              {
-                '@type': 'ListItem',
-                position: 2,
-                name: 'kolleraggregat.hu',
-                item: canonicalUrl,
-              },
-            ],
-          },
+          breadcrumb('kolleraggregat.hu', homeUrl),
         ]
       : [
-        {
-          '@context': 'https://schema.org',
-          '@type': 'Person',
-          name: 'Hánzs Dániel',
-          alternateName: 'danielhanzs',
-          url: siteUrl,
-          jobTitle: 'Full-Stack Web, Hybrid Mobile & Native Developer',
-          sameAs: [
-            SOCIAL_LINKS.github,
-            SOCIAL_LINKS.githubSponsors,
-            SOCIAL_LINKS.kofi,
-            SOCIAL_LINKS.orbitWebsite,
-          ],
-          knowsAbout: ['Rust', 'COSMIC Desktop', 'Linux', 'Wayland', 'Flatpak', 'TypeScript', 'Web Development', 'Hybrid Mobile Development'],
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'WebSite',
-          name: 'dhanzs.dev',
-          url: siteUrl,
-          inLanguage: ['en', 'hu'],
-          author: {
-            '@type': 'Person',
-            name: 'Hánzs Dániel',
+          {
+            '@type': 'ProfilePage',
+            '@id': canonicalUrl,
+            url: canonicalUrl,
+            name: title,
+            description,
+            inLanguage: lang,
+            isPartOf: { '@id': websiteId },
+            mainEntity: { '@id': personId },
+            dateModified: today,
           },
-        },
-      ];
+          {
+            '@type': 'ItemList',
+            name: t.projects.title,
+            itemListElement: PROJECTS.map((project, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              item: {
+                '@type': 'SoftwareSourceCode',
+                name: project.name,
+                description: project.description[lang],
+                codeRepository: project.repoUrl,
+                url: project.internalPath
+                  ? new URL(lang === 'hu' ? `/hu${project.internalPath}` : project.internalPath, siteUrl).toString()
+                  : project.repoUrl,
+                keywords: project.tags.join(', '),
+                author: { '@id': personId },
+              },
+            })),
+          },
+        ];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [person, website, ...pageGraph, ...faqPage],
+};
 ---
 
 <!doctype html>
@@ -153,6 +199,9 @@ const jsonLd =
     <meta name="description" content={description} />
     <meta name="author" content="Hánzs Dániel (danielhanzs)" />
     <meta name="theme-color" content="#7e22ce" />
+    {pageType !== 'notFound' && (
+      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    )}
 
     {pageType !== 'notFound' && (
       <>
@@ -171,6 +220,7 @@ const jsonLd =
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="dhanzs.dev: a summary for language models" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />

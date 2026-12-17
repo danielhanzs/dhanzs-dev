@@ -13,6 +13,8 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      // Built on a change, so the build's day is the pages' last change.
+      lastmod: new Date(),
       i18n: {
         defaultLocale: 'en',
         locales: {

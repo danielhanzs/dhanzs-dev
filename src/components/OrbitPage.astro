@@ -27,6 +27,14 @@ const imageMap = {
   columns: columnsImg,
 } as const;
 
+// The release clips' own sizes: room kept for them before they load.
+const newClipSizes = {
+  'new-panel-settings': [754, 594],
+  'new-icon-popup': [760, 597],
+  'new-tasks-tree': [372, 413],
+  'new-panel-always': [760, 48],
+} as const;
+
 const sourceInstallSnippet = `sudo apt install build-essential pkg-config libxkbcommon-dev libwayland-dev \\
     pulseaudio-utils curl git
 
@@ -173,6 +181,92 @@ cd cosmic-ext-applet-orbit
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- WHAT'S NEW IN THE LATEST RELEASE -->
+<section id="whats-new" class="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="whats-new-heading">
+  <div data-reveal class="max-w-3xl">
+    <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)]">
+      {t.orbitPage.whatsNew.eyebrow}
+    </p>
+    <h2 id="whats-new-heading" class="mt-2 font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
+      {t.orbitPage.whatsNew.title}
+    </h2>
+    <p class="mt-3 text-base text-[var(--text-secondary)]">
+      {t.orbitPage.whatsNew.subtitle}
+    </p>
+  </div>
+
+  <div class="mt-10 grid gap-5 md:grid-cols-2">
+    {t.orbitPage.whatsNew.items.map((item) => (
+      <article
+        data-glow-card
+        class="glass-card glow-card flex flex-col justify-between rounded-2xl p-4"
+      >
+        <button
+          type="button"
+          data-lightbox-trigger
+          data-src={`/images/orbit/demos/${item.id}.webp`}
+          data-alt={item.alt}
+          data-caption={`${item.title} — ${item.description}`}
+          aria-label={`${item.title}: ${t.orbitPage.whatsNew.zoomHint}`}
+          class="group relative block w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[#1c1c1c] text-left"
+        >
+          <img
+            src={`/images/orbit/demos/${item.id}.webp`}
+            alt={item.alt}
+            width={newClipSizes[item.id][0]}
+            height={newClipSizes[item.id][1]}
+            loading="lazy"
+            decoding="async"
+            class="h-72 w-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02]"
+          />
+          <span class="absolute right-2.5 bottom-2.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface-solid)]/90 px-2 py-1 text-[11px] font-semibold text-[var(--text-primary)] opacity-90 backdrop-blur-md transition-opacity group-hover:opacity-100">
+            {t.orbitPage.whatsNew.zoomHint}
+          </span>
+        </button>
+
+        <div class="mt-3.5">
+          <h3 class="font-display text-lg font-bold text-[var(--text-primary)]">{item.title}</h3>
+          <p class="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">{item.description}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div data-reveal data-glow-card class="glass-card glow-card mt-6 rounded-2xl p-6 sm:p-7">
+    <h3 class="font-display text-xl font-bold text-[var(--text-primary)]">
+      {t.orbitPage.whatsNew.moreTitle}
+    </h3>
+    <ul class="mt-4 space-y-2">
+      {t.orbitPage.whatsNew.more.map((line) => (
+        <li class="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-fuchsia-400" aria-hidden="true"></span>
+          <span>{line}</span>
+        </li>
+      ))}
+    </ul>
+    <h3 class="mt-7 border-t border-[var(--border-subtle)] pt-6 font-display text-xl font-bold text-[var(--text-primary)]">
+      {t.orbitPage.whatsNew.previousTitle}
+    </h3>
+    <ul class="mt-4 space-y-2">
+      {t.orbitPage.whatsNew.previous.map((line) => (
+        <li class="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-purple-400" aria-hidden="true"></span>
+          <span>{line}</span>
+        </li>
+      ))}
+    </ul>
+    <a
+      href={SOCIAL_LINKS.orbitChangelog}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-text)] hover:underline"
+    >
+      <span>{t.orbitPage.whatsNew.changelogCta}</span>
+      <span aria-hidden="true">↗</span>
+    </a>
   </div>
 </section>
 
@@ -504,6 +598,33 @@ cd cosmic-ext-applet-orbit
         </a>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- QUESTIONS AND ANSWERS (also as FAQPage structured data, in the layout) -->
+<section id="faq" class="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="orbit-faq-heading">
+  <div data-reveal class="max-w-2xl">
+    <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)]">
+      {t.orbitPage.faq.eyebrow}
+    </p>
+    <h2 id="orbit-faq-heading" class="mt-2 font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
+      {t.orbitPage.faq.title}
+    </h2>
+    <p class="mt-3 text-base text-[var(--text-secondary)]">
+      {t.orbitPage.faq.subtitle}
+    </p>
+  </div>
+
+  <div class="mt-8 max-w-3xl space-y-3">
+    {t.orbitPage.faq.items.map((item, idx) => (
+      <details open={idx === 0} class="glass-card group rounded-2xl px-5 py-4">
+        <summary class="cursor-pointer list-none font-display text-base font-bold text-[var(--text-primary)] marker:hidden">
+          <span class="mr-2 inline-block text-[var(--accent-text)] transition-transform group-open:rotate-90" aria-hidden="true">›</span>
+          {item.q}
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">{item.a}</p>
+      </details>
+    ))}
   </div>
 </section>
 

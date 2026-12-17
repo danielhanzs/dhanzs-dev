@@ -133,6 +133,29 @@ export interface TranslationSchema {
         alt: string;
       }[];
     };
+    whatsNew: {
+      eyebrow: string;
+      title: string;
+      subtitle: string;
+      zoomHint: string;
+      items: {
+        id: 'new-panel-settings' | 'new-icon-popup' | 'new-tasks-tree' | 'new-panel-always';
+        title: string;
+        description: string;
+        alt: string;
+      }[];
+      moreTitle: string;
+      more: string[];
+      previousTitle: string;
+      previous: string[];
+      changelogCta: string;
+    };
+    faq: {
+      eyebrow: string;
+      title: string;
+      subtitle: string;
+      items: { q: string; a: string }[];
+    };
     features: {
       eyebrow: string;
       title: string;
@@ -210,6 +233,11 @@ export interface TranslationSchema {
       githubCta: string;
     };
   };
+  homeFaq: {
+    eyebrow: string;
+    title: string;
+    items: { q: string; a: string }[];
+  };
   footer: {
     tagline: string;
     builtWith: string;
@@ -234,10 +262,10 @@ export const translations: Record<Lang, TranslationSchema> = {
       handle: 'danielhanzs',
       homeTitle: 'dhanzs.dev — Hánzs Dániel · Full-Stack Web, Mobile & Native Developer',
       homeDescription:
-        'Portfolio and open-source hub of Hánzs Dániel (danielhanzs) — full-stack web, hybrid mobile, and native software developer building end-to-end web apps, mobile apps, backend systems, and COSMIC desktop tools like Orbit.',
-      orbitTitle: 'Orbit for COSMIC Desktop — Project Deep Dive · dhanzs.dev',
+        'Portfolio of Hánzs Dániel (danielhanzs): full-stack web, hybrid mobile and native developer, and author of Orbit, the quick settings applet for COSMIC.',
+      orbitTitle: 'Orbit for COSMIC Desktop — Quick Settings Applet (v2.4.0) · dhanzs.dev',
       orbitDescription:
-        'Detailed overview of Orbit (cosmic-ext-applet-orbit): a native Rust quick settings, control center, calendar, weather, and developer applet for the COSMIC desktop.',
+        'Orbit is a free, open-source quick settings applet for the COSMIC desktop, written in Rust. What is new in v2.4.0, clips of every card, install steps and FAQ.',
       kollerTitle: 'kolleraggregat.hu — Pro Bono Hobby Web Project · dhanzs.dev',
       kollerDescription:
         'Case study of kolleraggregat.hu: a zero-framework static website built free of charge as a hobby project for a Hungarian soundproof power generator rental & electrical service.',
@@ -280,17 +308,17 @@ export const translations: Record<Lang, TranslationSchema> = {
       ctaSponsor: 'Support My Work',
       stats: [
         { label: 'Focus', value: 'Web · Hybrid Mobile · Native' },
-        { label: 'Flagship OSS', value: 'Orbit v2.2.0 (COSMIC)' },
+        { label: 'Flagship OSS', value: 'Orbit v2.4.0 (COSMIC)' },
         { label: 'Delivery', value: 'Concept → Production' },
       ],
     },
     featured: {
-      eyebrow: 'Flagship Open Source Project · v2.2.0',
+      eyebrow: 'Flagship Open Source Project · v2.4.0',
       title: 'Orbit — Control Center for COSMIC™',
       description:
         'A comprehensive quick settings, launcher, and control center applet built natively for the COSMIC desktop. Combines system toggles, hardware sliders, starter layout Profiles, desktop widget stacks, live open windows, Wayland clipboard history, Recent files, Home Assistant, and live developer telemetry.',
       highlights: [
-        'v2.2.0: Unified Profiles (Minimal, Everyday, Focus, Dashboard), offline Recent files & card-first settings',
+        'v2.4.0: every panel icon set on its own & ordered by drag, right-click icon popups, to-dos as a drag-and-drop tree',
         'Start Menu launcher search, Open windows live thumbnails (1–5/row), Wayland text/image clipboard & Screen OCR',
         'Desktop widget stacks (Masonry editor, Background/Top/Overlay layers), auto-scenes & entrance animations',
         '25+ cards: Calendar, Weather alerts, Habits, Home Assistant, Tailscale, Git, Uptime, Backups, Docker & AI usage',
@@ -349,7 +377,7 @@ export const translations: Record<Lang, TranslationSchema> = {
       primaryWebsiteCta: 'Open orbit.dhanzs.dev',
       githubCta: 'View on GitHub',
       sponsorCta: 'Sponsor Orbit',
-      badges: ['v2.2.0', 'Rust', 'COSMIC 1.11+', 'Wayland', 'Flatpak', 'GPL-3.0'],
+      badges: ['v2.4.0', 'Rust', 'COSMIC 1.11+', 'Wayland', 'Flatpak', 'GPL-3.0'],
       gallery: {
         eyebrow: 'Visual Tour',
         title: 'Interface & Layout Modes',
@@ -387,7 +415,7 @@ export const translations: Record<Lang, TranslationSchema> = {
           },
           {
             id: 'profiles-settings',
-            title: 'Starter Layouts & Profiles (v2.2.0)',
+            title: 'Starter Layouts & Profiles',
             caption:
               'Four built-in starter layouts (Minimal, Everyday, Focus, Dashboard) plus saved Popup and Desktop profiles with one-click restore.',
             alt: "Orbit's Profiles page: built-in Minimal, Everyday, Focus and Dashboard starter layouts plus saved Popup and Desktop profiles",
@@ -402,7 +430,7 @@ export const translations: Record<Lang, TranslationSchema> = {
         ],
       },
       demos: {
-        eyebrow: 'Live Card Animations · v2.2.0',
+        eyebrow: 'Live Card Animations · v2.4.0',
         title: 'See Every Card in Motion',
         subtitle:
           '25 interactive animated WebP captures straight from Orbit on COSMIC. Filter by category or click any card to inspect full-size.',
@@ -591,6 +619,98 @@ export const translations: Record<Lang, TranslationSchema> = {
           },
         ],
       },
+      whatsNew: {
+        eyebrow: 'What\'s New · v2.4.0 · 17 December 2026',
+        title: 'Your Panel, Icon by Icon',
+        subtitle: 'Version 2.4.0 lets you decide what stands on the panel one icon at a time, opens each icon\'s own popup on a right click, and turns the tasks card into a drag-and-drop tree.',
+        zoomHint: 'Inspect animation',
+        items: [
+          {
+            id: 'new-panel-settings',
+            title: 'Every panel icon, set on its own',
+            description: 'Off, when active, or always shown — for each indicator and each tile\'s icon, whether or not its card is in use. Drag the icons into order right on the settings preview.',
+            alt: 'Animated demo of Orbit\'s panel settings: the clock dragged to the front on the panel preview, notifications and the camera turned off, the microphone set to always show',
+          },
+          {
+            id: 'new-icon-popup',
+            title: 'Right-click an icon for just its card',
+            description: 'Bluetooth, sound, AI usage, the pomodoro: the one thing you came for, closed by a click outside. On a screenshot, color picker or OCR icon, a right click runs it at once.',
+            alt: 'Animated demo of a right click on the headphones, volume, AI usage and pomodoro icons on the COSMIC panel, each opening only its own Orbit page or card',
+          },
+          {
+            id: 'new-tasks-tree',
+            title: 'To-dos as a tree',
+            description: 'Make groups, drag to-dos into them and under each other, fold a group with a click. Google and Nextcloud task lists show up as groups by themselves.',
+            alt: 'Animated demo of the Orbit tasks card: a group created, to-dos dragged into it and nested, a second group, and a group folded',
+          },
+          {
+            id: 'new-panel-always',
+            title: 'Always there, faint while idle',
+            description: 'An icon set to always show keeps its place and dims while there is nothing to it, so the panel stops shifting as icons come and go.',
+            alt: 'Animated demo of the Orbit panel button: icons as they come and go, then with camera, microphone, pomodoro and tiles set to always show, faint while idle',
+          },
+        ],
+        moreTitle: 'Also in 2.4.0',
+        more: [
+          'The tasks card scrolls after as many rows as you set (3–30) and sorts by due date, newest, oldest or name.',
+          'Tile icons can stand on the panel even when the tile is not on the controls card; AI usage can show without its card.',
+          'The fullscreen layout keeps clear of a top panel when a dock is present.',
+          'A shorter Panel settings page, with what shows on the panel on a page of its own.',
+          'All new strings translated into all 76 languages; libcosmic and iced updated.',
+        ],
+        previousTitle: 'Just before, in 2.3.0 · 14 December 2026',
+        previous: [
+          'Fullscreen runs on a direct GPU layer-shell surface: it opens faster, and with the Super key it is ready to type in at once.',
+          'Fullscreen opens on the monitor the panel is set to.',
+          'Volume up to 150% (overamplification) for the output and the microphone, in step with COSMIC Settings.',
+          'Search results are walked with all four arrow keys: left and right too, and up and down along the grid.',
+          'Typing to search works straight after a click on the panel button; fullscreen drops its dark backdrop for per-card frosting.',
+        ],
+        changelogCta: 'Full changelog on GitHub',
+      },
+      faq: {
+        eyebrow: 'FAQ',
+        title: 'Orbit: Questions and Answers',
+        subtitle: 'The short version of what Orbit is, where it runs, and how to get it.',
+        items: [
+          {
+            q: 'What is Orbit?',
+            a: 'Orbit (cosmic-ext-applet-orbit) is a free, open-source quick settings and control center applet for the COSMIC desktop on Linux. One popup on the panel holds quick toggles, volume and brightness sliders, a calendar, the weather, notifications, media controls, to-dos and developer cards, and you choose which of them show and in what order.',
+          },
+          {
+            q: 'Who makes Orbit?',
+            a: 'Orbit is written by Hánzs Dániel (danielhanzs), a full-stack web, hybrid mobile and native developer. It is an unofficial community project: COSMIC is a trademark of System76, and Orbit is not made or endorsed by System76.',
+          },
+          {
+            q: 'Is Orbit free?',
+            a: 'Yes. Orbit is free and open source under the GNU GPL-3.0 license, with no account, ads or paid tier. Development is supported through GitHub Sponsors and Ko-fi.',
+          },
+          {
+            q: 'Which desktops and distributions does Orbit run on?',
+            a: 'Orbit needs the COSMIC desktop 1.11 or newer on Wayland: Pop!_OS, or any other Linux distribution with COSMIC installed. It is a COSMIC panel applet, so it does not run on GNOME or KDE Plasma.',
+          },
+          {
+            q: 'How do I install Orbit?',
+            a: 'Open the COSMIC Store, search for Orbit under Applets and click Install, then add it in COSMIC Settings → Desktop → Panel → Applets → Add applet → Orbit. It can also be built from source with Rust 1.93 or newer by running ./install.sh in the repository.',
+          },
+          {
+            q: 'What is new in Orbit 2.4.0?',
+            a: 'Released on 17 December 2026, version 2.4.0 adds per-icon panel visibility (off, when active, always shown) with drag-to-order on the settings preview, a right-click popup for each panel icon, to-dos in groups and as a drag-and-drop tree with task lists as groups, a scrollable and sortable tasks card, and a fix for the fullscreen layout with a top panel and a dock.',
+          },
+          {
+            q: 'What does Orbit send over the internet?',
+            a: 'Only the weather goes online: Open-Meteo gets the places you picked, for their forecast and air quality, with no account. Notifications, notes, alarms, tiles and scripts stay on your computer.',
+          },
+          {
+            q: 'Does Orbit work with Google or Nextcloud calendars and to-dos?',
+            a: 'Yes. Calendars and task lists come through Evolution Data Server and GNOME Online Accounts, so accounts set up there show in the calendar and tasks cards, and ticking a to-do off writes back to the account.',
+          },
+          {
+            q: 'Which languages is Orbit available in?',
+            a: 'Orbit is translated into 76 languages using Project Fluent, with dates and numbers in the region\'s format.',
+          },
+        ],
+      },
       features: {
         eyebrow: 'Capabilities',
         title: 'Everything on Your Panel & Desktop, Without Clutter',
@@ -598,7 +718,7 @@ export const translations: Record<Lang, TranslationSchema> = {
           'Designed to match COSMIC natively while giving power users deep control over profiles, desktop widgets, launchers, hardware, and dev environments.',
         cards: [
           {
-            tag: 'New in v2.2.0 · Profiles & Starter Layouts',
+            tag: 'Profiles & Starter Layouts',
             title: 'Unified Profiles, Card-First Settings & Recent Files',
             description:
               'Switch full Popup and Desktop setups in one click with 4 built-in starter layouts (Minimal, Everyday, Focus, Dashboard) or your own saved profiles.',
@@ -689,7 +809,7 @@ export const translations: Record<Lang, TranslationSchema> = {
       architecture: {
         title: 'Technical Footprint',
         items: [
-          { label: 'Latest Release', value: 'v2.2.0' },
+          { label: 'Latest Release', value: 'v2.4.0 · 2026-12-17' },
           { label: 'Language', value: 'Rust (1.93+)' },
           { label: 'Toolkit', value: 'COSMIC / libcosmic (Wayland)' },
           { label: 'Localization', value: 'Project Fluent (.ftl)' },
@@ -793,6 +913,32 @@ export const translations: Record<Lang, TranslationSchema> = {
         githubCta: 'GitHub Repo',
       },
     },
+    homeFaq: {
+      eyebrow: 'FAQ',
+      title: 'Quick Answers',
+      items: [
+        {
+          q: 'Who is Hánzs Dániel?',
+          a: 'Hánzs Dániel (danielhanzs on GitHub) is a full-stack web, hybrid mobile and native software developer who builds complete products end to end: backend APIs, web frontends, cross-platform mobile apps and Linux desktop software. He is the author of Orbit, an open-source quick settings applet for the COSMIC desktop.',
+        },
+        {
+          q: 'What is dhanzs.dev?',
+          a: 'dhanzs.dev is Hánzs Dániel\'s portfolio and open-source hub. It presents his projects — Orbit, kolleraggregat.hu, cosmic-flatpak and ts-required-decorator — with links to their source code, and ways to sponsor the work.',
+        },
+        {
+          q: 'What is Orbit?',
+          a: 'Orbit (cosmic-ext-applet-orbit) is a free, GPL-3.0 licensed quick settings and control center applet for the COSMIC desktop, written in Rust. One panel popup holds tiles, sliders, a calendar, the weather, notifications, to-dos and developer cards. The latest version is 2.4.0, and its own site is orbit.dhanzs.dev.',
+        },
+        {
+          q: 'Which technologies does he work with?',
+          a: 'Rust and libcosmic for native Linux and Wayland software, Flatpak packaging, TypeScript and modern web stacks for frontends and backends, hybrid mobile development, and CI/CD automation.',
+        },
+        {
+          q: 'How can I support the open-source work?',
+          a: 'Through GitHub Sponsors (monthly or one-time) or Ko-fi. Starring the repositories and reporting issues on GitHub helps as well.',
+        },
+      ],
+    },
     footer: {
       tagline:
         'Full-stack web, hybrid mobile, and native Linux desktop software engineering.',
@@ -817,10 +963,10 @@ export const translations: Record<Lang, TranslationSchema> = {
       handle: 'danielhanzs',
       homeTitle: 'dhanzs.dev — Hánzs Dániel · Full-Stack Web, Mobil & Natív Fejlesztő',
       homeDescription:
-        'Hánzs Dániel (danielhanzs) portfóliója és open-source központja — full-stack web-, hibrid mobil- és natív szoftverfejlesztő, webalkalmazások, mobilappok, backend rendszerek és az Orbit COSMIC applet alkotója.',
-      orbitTitle: 'Orbit a COSMIC asztali környezethez — Részletes bemutató · dhanzs.dev',
+        'Hánzs Dániel (danielhanzs) portfóliója: full-stack web-, hibrid mobil- és natív fejlesztő, az Orbit COSMIC gyorsbeállítási applet szerzője.',
+      orbitTitle: 'Orbit a COSMIC asztali környezethez — Gyorsbeállítás applet (v2.4.0) · dhanzs.dev',
       orbitDescription:
-        'Az Orbit (cosmic-ext-applet-orbit) részletes bemutatója: natív Rust gyorsbeállítási és vezérlőközpont applet naptárral, időjárással és fejlesztői kártyákkal.',
+        'Az Orbit ingyenes, nyílt forráskódú gyorsbeállítási applet a COSMIC asztalhoz, Rustban. A v2.4.0 újdonságai, animációk minden kártyáról, telepítés és GYIK.',
       kollerTitle: 'kolleraggregat.hu — Ingyenes hobbi webprojekt · dhanzs.dev',
       kollerDescription:
         'A kolleraggregat.hu bemutatója: keretrendszer nélküli, ingyenes hobbi projektként készült statikus weboldal hangszigetelt aggregátor-bérbeadáshoz és villanyszerelői telepítéshez.',
@@ -863,17 +1009,17 @@ export const translations: Record<Lang, TranslationSchema> = {
       ctaSponsor: 'Támogass',
       stats: [
         { label: 'Fókusz', value: 'Web · Hibrid Mobil · Natív' },
-        { label: 'Kiemelt OSS', value: 'Orbit v2.2.0 (COSMIC)' },
+        { label: 'Kiemelt OSS', value: 'Orbit v2.4.0 (COSMIC)' },
         { label: 'Szemlélet', value: 'Ötlettől az éles üzemig' },
       ],
     },
     featured: {
-      eyebrow: 'Kiemelt Open Source Projekt · v2.2.0',
+      eyebrow: 'Kiemelt Open Source Projekt · v2.4.0',
       title: 'Orbit — Vezérlőközpont COSMIC™-hoz',
       description:
         'Teljes értékű gyorsbeállítási, alkalmazásindító és vezérlőközpont applet natívan a COSMIC asztali környezethez. Egyesíti a gyorskapcsolókat, csúszkákat, a kezdő elrendezési Profilokat, asztali widget stackeket, élő nyitott ablakokat, Wayland vágólapot, Legutóbbi fájlokat, Home Assistantot és fejlesztői telemetriát.',
       highlights: [
-        'v2.2.0: Egységes Profilok (Minimal, Everyday, Focus, Dashboard), offline Legutóbbi fájlok és kártya-központú beállítások',
+        'v2.4.0: minden panel ikon külön állítható és húzással rendezhető, jobb klikkes ikon-popupok, feladatok húzható fa szerkezetben',
         'Start Menü indító-kereső, élő ablak-előnézetek (1–5/sor), Wayland szöveg/kép vágólap és Képernyő OCR',
         'Asztali widget stackek (GPU Layout Editor, Background/Top/Overlay rétegek), auto-profilok és belépő animációk',
         '25+ kártya: Naptár, Időjárás, Szokások, Home Assistant, Tailscale, Git, Uptime, Mentések, Docker és AI limit',
@@ -932,7 +1078,7 @@ export const translations: Record<Lang, TranslationSchema> = {
       primaryWebsiteCta: 'Megnyitás: orbit.dhanzs.dev',
       githubCta: 'Megtekintés GitHubon',
       sponsorCta: 'Orbit támogatása',
-      badges: ['v2.2.0', 'Rust', 'COSMIC 1.11+', 'Wayland', 'Flatpak', 'GPL-3.0'],
+      badges: ['v2.4.0', 'Rust', 'COSMIC 1.11+', 'Wayland', 'Flatpak', 'GPL-3.0'],
       gallery: {
         eyebrow: 'Vizuális Túra',
         title: 'Felületek és Elrendezési Módok',
@@ -970,7 +1116,7 @@ export const translations: Record<Lang, TranslationSchema> = {
           },
           {
             id: 'profiles-settings',
-            title: 'Kezdő Elrendezések & Profilok (v2.2.0)',
+            title: 'Kezdő Elrendezések & Profilok',
             caption:
               'Négy beépített kezdő elrendezés (Minimal, Everyday, Focus, Dashboard), plusz mentett Popup és Desktop profilok egykattintásos visszaállítással.',
             alt: 'Az Orbit Profilok oldala: beépített Minimal, Everyday, Focus és Dashboard kezdő elrendezések, valamint mentett Popup és Desktop profilok',
@@ -985,7 +1131,7 @@ export const translations: Record<Lang, TranslationSchema> = {
         ],
       },
       demos: {
-        eyebrow: 'Élő Kártya Animációk · v2.2.0',
+        eyebrow: 'Élő Kártya Animációk · v2.4.0',
         title: 'Minden Kártya Mozgás Közben',
         subtitle:
           '25 valódi animált WebP demó közvetlenül a COSMIC alól. Szűrj kategória szerint, vagy kattints bármelyikre a nagyításhoz.',
@@ -1174,6 +1320,98 @@ export const translations: Record<Lang, TranslationSchema> = {
           },
         ],
       },
+      whatsNew: {
+        eyebrow: 'Újdonságok · v2.4.0 · 2026. december 17.',
+        title: 'A paneled, ikonról ikonra',
+        subtitle: 'A 2.4.0 verzióban ikononként döntheted el, mi álljon a panelen, jobb klikkre minden ikon a saját popupját nyitja, a feladat kártya pedig húzható fa szerkezetet kapott.',
+        zoomHint: 'Animáció nagyítása',
+        items: [
+          {
+            id: 'new-panel-settings',
+            title: 'Minden panel ikon külön állítható',
+            description: 'Ki, ha aktív, vagy mindig látszik — minden jelzőre és minden csempe ikonjára, akkor is, ha a kártyája nincs használatban. A sorrendet a beállítások előképén, húzással adod meg.',
+            alt: 'Animált demó az Orbit panel beállításairól: az óra előre húzva a panel előképén, az értesítések és a kamera kikapcsolva, a mikrofon mindig látszik',
+          },
+          {
+            id: 'new-icon-popup',
+            title: 'Jobb klikk az ikonra: csak az ő kártyája',
+            description: 'Bluetooth, hang, AI használat, pomodoro: csak az, amiért jöttél, és mellékattintásra bezárul. Képernyőkép, színválasztó vagy OCR ikonon a jobb klikk azonnal el is indítja.',
+            alt: 'Animált demó: jobb klikk a fejhallgató, a hangerő, az AI használat és a pomodoro ikonra a COSMIC panelen, mindegyik csak a saját Orbit oldalát vagy kártyáját nyitja',
+          },
+          {
+            id: 'new-tasks-tree',
+            title: 'Feladatok fa szerkezetben',
+            description: 'Hozz létre csoportokat, húzd beléjük és egymás alá a feladatokat, egy kattintással csukd össze őket. A Google és Nextcloud feladatlisták maguktól csoportként jelennek meg.',
+            alt: 'Animált demó az Orbit feladat kártyájáról: csoport létrehozása, feladatok behúzása és egymás alá rendezése, második csoport, összecsukás',
+          },
+          {
+            id: 'new-panel-always',
+            title: 'Mindig ott van, halványan, ha épp nincs mit mutatni',
+            description: 'A „mindig látszik” ikon megtartja a helyét, és elhalványul, amíg nincs mögötte esemény, így a panel nem ugrál, ahogy az ikonok jönnek-mennek.',
+            alt: 'Animált demó az Orbit panel gombjáról: az ikonok alapállapotban, majd a kamera, mikrofon, pomodoro és néhány csempe mindig látszó, halvány ikonnal',
+          },
+        ],
+        moreTitle: 'Még a 2.4.0-ban',
+        more: [
+          'A feladat kártya a beállított sorszám (3–30) után görget, és határidő, legújabb, legrégebbi vagy név szerint rendez.',
+          'Csempe ikon akkor is állhat a panelen, ha a csempe nincs a vezérlők kártyán; az AI használat a kártyája nélkül is megjelenhet.',
+          'A teljes képernyős elrendezés nem lóg bele a felső panelbe, ha dokk is van.',
+          'Rövidebb Panel beállítóoldal; az, hogy mi látszik a panelen, külön oldalt kapott.',
+          'Minden új felirat lefordítva mind a 76 nyelvre; frissített libcosmic és iced.',
+        ],
+        previousTitle: 'Közvetlenül előtte, a 2.3.0-ban · 2026. december 14.',
+        previous: [
+          'A teljes képernyős nézet közvetlen GPU-s layer-shell felületen fut: gyorsabban nyílik, és Super billentyűvel megnyitva azonnal gépelhetsz bele.',
+          'A teljes képernyős nézet azon a monitoron nyílik, amelyre a panel be van állítva.',
+          'Hangerő 150%-ig (túlerősítés) a kimenetre és a mikrofonra, a COSMIC Beállításokkal összhangban.',
+          'A keresési találatok mind a négy nyílbillentyűvel bejárhatók: balra-jobbra is, fel-le pedig a rács mentén.',
+          'A panel gombra kattintás után rögtön működik a gépeléses keresés; a teljes képernyő sötét háttere helyett kártyánkénti mattítás.',
+        ],
+        changelogCta: 'Teljes változásnapló a GitHubon',
+      },
+      faq: {
+        eyebrow: 'GYIK',
+        title: 'Orbit: kérdések és válaszok',
+        subtitle: 'Röviden: mi az Orbit, hol fut, és hogyan telepítheted.',
+        items: [
+          {
+            q: 'Mi az Orbit?',
+            a: 'Az Orbit (cosmic-ext-applet-orbit) ingyenes, nyílt forráskódú gyorsbeállítási és vezérlőközpont applet a COSMIC asztali környezethez Linuxon. Egyetlen panel-popupban adja a gyorskapcsolókat, a hangerő- és fényerő-csúszkákat, a naptárat, az időjárást, az értesítéseket, a médiavezérlést, a feladatokat és a fejlesztői kártyákat — te döntöd el, mi látszik és milyen sorrendben.',
+          },
+          {
+            q: 'Ki készíti az Orbitot?',
+            a: 'Az Orbitot Hánzs Dániel (danielhanzs) írja, aki full-stack web-, hibrid mobil- és natív fejlesztő. Nem hivatalos közösségi projekt: a COSMIC a System76 védjegye, az Orbitot nem a System76 készíti és nem is támogatja.',
+          },
+          {
+            q: 'Ingyenes az Orbit?',
+            a: 'Igen. Az Orbit ingyenes és nyílt forráskódú, GNU GPL-3.0 licenc alatt, fiók, reklám és fizetős csomag nélkül. A fejlesztést GitHub Sponsors és Ko-fi támogatások segítik.',
+          },
+          {
+            q: 'Milyen asztali környezeten és disztribúción fut?',
+            a: 'Az Orbithoz COSMIC 1.11 vagy újabb kell Wayland alatt: Pop!_OS, vagy bármely más Linux disztribúció, amelyre a COSMIC telepítve van. COSMIC panel applet, ezért GNOME-on és KDE Plasmán nem fut.',
+          },
+          {
+            q: 'Hogyan telepíthetem az Orbitot?',
+            a: 'Nyisd meg a COSMIC Store-t, keress rá az Orbitra az Applets alatt, és kattints a Telepítésre, majd add hozzá a panelhez: COSMIC Settings → Desktop → Panel → Applets → Add applet → Orbit. Forrásból is fordítható Rust 1.93 vagy újabb verzióval, a tárolóban lévő ./install.sh futtatásával.',
+          },
+          {
+            q: 'Mi az újdonság az Orbit 2.4.0-ban?',
+            a: 'A 2026. december 17-én megjelent 2.4.0 ikononként állítható panel láthatóságot hoz (ki, ha aktív, mindig látszik) húzással rendezhető előképpel, jobb klikkes saját popupot minden panel ikonhoz, csoportokat és húzható fa szerkezetet a feladatoknak (a feladatlisták csoportként jelennek meg), görgethető és rendezhető feladat kártyát, valamint javítást a teljes képernyős elrendezéshez felső panel és dokk mellett.',
+          },
+          {
+            q: 'Mit küld az Orbit az internetre?',
+            a: 'Csak az időjárás megy ki a hálózatra: az Open-Meteo megkapja a kiválasztott helyeket az előrejelzéshez és a levegőminőséghez, fiók nélkül. Az értesítések, jegyzetek, ébresztők, csempék és szkriptek a gépeden maradnak.',
+          },
+          {
+            q: 'Működik Google vagy Nextcloud naptárral és feladatokkal?',
+            a: 'Igen. A naptárak és feladatlisták az Evolution Data Serveren és a GNOME Online Accounts-on keresztül érkeznek, így az ott beállított fiókok megjelennek a naptár és a feladat kártyán, a kipipált feladat pedig visszaíródik a fiókba.',
+          },
+          {
+            q: 'Hány nyelven érhető el az Orbit?',
+            a: 'Az Orbit 76 nyelvre van lefordítva Project Fluenttel, a dátumok és számok a régió formátumában jelennek meg.',
+          },
+        ],
+      },
       features: {
         eyebrow: 'Képességek',
         title: 'Minden a panelen és az asztalon, zsúfoltság nélkül',
@@ -1181,7 +1419,7 @@ export const translations: Record<Lang, TranslationSchema> = {
           'Natívan illeszkedik a COSMIC dizájnnyelvébe, miközben mély kontrollt ad a profilok, az asztali widgetek, az alkalmazásindító, a hardver és a fejlesztői környezet felett.',
         cards: [
           {
-            tag: 'v2.2.0 Újdonság · Profilok & Elrendezések',
+            tag: 'Profilok & Elrendezések',
             title: 'Egységes Profilok, Kártyaközpontú Beállítások & Legutóbbi Fájlok',
             description:
               'Válts teljes Popup és Desktop összeállítást egy kattintással a 4 beépített kezdő elrendezéssel (Minimal, Everyday, Focus, Dashboard) vagy saját mentett profilokkal.',
@@ -1272,7 +1510,7 @@ export const translations: Record<Lang, TranslationSchema> = {
       architecture: {
         title: 'Technikai Adatok',
         items: [
-          { label: 'Legújabb kiadás', value: 'v2.2.0' },
+          { label: 'Legújabb kiadás', value: 'v2.4.0 · 2026-12-17' },
           { label: 'Nyelv', value: 'Rust (1.93+)' },
           { label: 'Környezet', value: 'COSMIC / libcosmic (Wayland)' },
           { label: 'Honosítás', value: 'Project Fluent (.ftl)' },
@@ -1375,6 +1613,32 @@ export const translations: Record<Lang, TranslationSchema> = {
         websiteCta: 'kolleraggregat.hu',
         githubCta: 'GitHub Repó',
       },
+    },
+    homeFaq: {
+      eyebrow: 'GYIK',
+      title: 'Gyors válaszok',
+      items: [
+        {
+          q: 'Ki az a Hánzs Dániel?',
+          a: 'Hánzs Dániel (GitHubon danielhanzs) full-stack web-, hibrid mobil- és natív szoftverfejlesztő, aki teljes termékeket épít az elejétől a végéig: backend API-kat, webes felületeket, többplatformos mobilappokat és Linux asztali szoftvereket. Ő az Orbit, a COSMIC asztalhoz készült nyílt forráskódú gyorsbeállítási applet szerzője.',
+        },
+        {
+          q: 'Mi a dhanzs.dev?',
+          a: 'A dhanzs.dev Hánzs Dániel portfóliója és open-source központja. Bemutatja a projektjeit — Orbit, kolleraggregat.hu, cosmic-flatpak és ts-required-decorator — a forráskódjukra mutató linkekkel, és a munka támogatásának módjaival.',
+        },
+        {
+          q: 'Mi az Orbit?',
+          a: 'Az Orbit (cosmic-ext-applet-orbit) ingyenes, GPL-3.0 licencű gyorsbeállítási és vezérlőközpont applet a COSMIC asztalhoz, Rustban írva. Egyetlen panel-popupban adja a csempéket, csúszkákat, a naptárat, az időjárást, az értesítéseket, a feladatokat és a fejlesztői kártyákat. A legújabb verzió a 2.4.0, saját oldala az orbit.dhanzs.dev.',
+        },
+        {
+          q: 'Milyen technológiákkal dolgozik?',
+          a: 'Rust és libcosmic natív Linux és Wayland szoftverekhez, Flatpak csomagolás, TypeScript és modern webes eszközök frontendhez és backendhez, hibrid mobilfejlesztés és CI/CD automatizálás.',
+        },
+        {
+          q: 'Hogyan támogathatom a nyílt forráskódú munkát?',
+          a: 'GitHub Sponsors-on (havi vagy egyszeri) vagy Ko-fin. Az is segít, ha csillagozod a tárolókat és hibát jelentesz GitHubon.',
+        },
+      ],
     },
     footer: {
       tagline:

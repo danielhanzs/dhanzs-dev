@@ -1,0 +1,47 @@
+# dhanzs.dev
+
+> dhanzs.dev is the portfolio and open-source hub of Hánzs Dániel (GitHub: danielhanzs), a full-stack web, hybrid mobile and native software developer. He builds complete products end to end — backend APIs, web frontends, cross-platform mobile apps and Linux desktop software — and is the author of Orbit, a free quick settings applet for the COSMIC desktop. The site is in English and Hungarian.
+
+## About
+
+- Name: Hánzs Dániel (Hungarian name order; in English: Dániel Hánzs); handle: danielhanzs
+- Work: full-stack web, hybrid mobile and native (Linux desktop) development, from concept to production
+- Technologies: Rust, libcosmic, Wayland, Flatpak, TypeScript, modern web stacks, CI/CD
+- Open source: all projects below are public on GitHub
+- Support: GitHub Sponsors and Ko-fi
+
+## Projects
+
+- [Orbit (cosmic-ext-applet-orbit)](https://dhanzs.dev/orbit): free, GPL-3.0 quick settings and control center applet for the COSMIC desktop, written in Rust. Tiles, sliders, calendar, weather, notifications, to-dos and developer cards in one panel popup. Latest version 2.4.0 (2026-12-17). Own site: https://orbit.dhanzs.dev/
+- [kolleraggregat.hu](https://dhanzs.dev/kolleraggregat): a zero-framework static website with local SEO and Schema.org data, built free of charge as a hobby project for a Hungarian soundproof power generator rental and electrical service
+- [cosmic-flatpak](https://github.com/danielhanzs/cosmic-flatpak): Flatpak packaging work for COSMIC desktop applets
+- [ts-required-decorator](https://github.com/danielhanzs/ts-required-decorator): a small TypeScript decorator for required properties and parameters
+
+## Orbit in short
+
+- What: a COSMIC panel applet; one popup with quick toggles, sliders and cards you choose and order yourself
+- Runs on: Linux with the COSMIC desktop 1.11 or newer (Pop!_OS and others), Wayland
+- Install: COSMIC Store → Applets → Orbit, then COSMIC Settings → Desktop → Panel → Applets → Add applet → Orbit; or build from source with `./install.sh`
+- New in 2.4.0: every panel icon set on its own (off, when active, always shown) and ordered by dragging on the settings preview; a right click on a panel icon opens only its card; to-dos in groups and as a drag-and-drop tree; a scrollable, sortable tasks card
+- New in 2.3.0 (2026-12-14): fullscreen on a direct GPU layer-shell surface, ready to type in when opened with the Super key; volume up to 150% in step with COSMIC Settings; search results walked with all four arrow keys
+- Privacy: only the weather goes online (Open-Meteo); everything else stays on the computer
+- Translations: 76 languages
+- Unofficial community project, not made or endorsed by System76
+
+## Pages
+
+- [Home](https://dhanzs.dev/): profile, projects, sponsor links, quick answers
+- [Orbit deep dive](https://dhanzs.dev/orbit): what is new, screenshots, clips of every card, features, install, FAQ
+- [kolleraggregat.hu case study](https://dhanzs.dev/kolleraggregat)
+- [Magyar változat](https://dhanzs.dev/hu/): the same pages in Hungarian
+
+## Links
+
+- [GitHub profile](https://github.com/danielhanzs)
+- [Orbit's site](https://orbit.dhanzs.dev/) and its [summary for language models](https://orbit.dhanzs.dev/llms.txt)
+- [Orbit source](https://github.com/danielhanzs/cosmic-ext-applet-orbit) and [changelog](https://github.com/danielhanzs/cosmic-ext-applet-orbit/blob/main/CHANGELOG.md)
+
+## Optional
+
+- [GitHub Sponsors](https://github.com/sponsors/danielhanzs)
+- [Ko-fi](https://ko-fi.com/danielhanzs)
