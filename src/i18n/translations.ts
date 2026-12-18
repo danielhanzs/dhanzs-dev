@@ -9,8 +9,8 @@ export interface TranslationSchema {
     handle: string;
     homeTitle: string;
     homeDescription: string;
-    orbitTitle: string;
-    orbitDescription: string;
+    ctrlSpaceTitle: string;
+    ctrlSpaceDescription: string;
     kollerTitle: string;
     kollerDescription: string;
   };
@@ -36,7 +36,7 @@ export interface TranslationSchema {
   };
   nav: {
     projects: string;
-    orbit: string;
+    ctrlSpace: string;
     about: string;
     sponsor: string;
     github: string;
@@ -46,7 +46,7 @@ export interface TranslationSchema {
     titlePrefix: string;
     titleHighlight: string;
     subtitle: string;
-    ctaOrbit: string;
+    ctaCtrlSpace: string;
     ctaProjects: string;
     ctaSponsor: string;
     stats: {
@@ -92,7 +92,7 @@ export interface TranslationSchema {
     kofiDesc: string;
     kofiCta: string;
   };
-  orbitPage: {
+  ctrlSpacePage: {
     breadcrumbHome: string;
     breadcrumbCurrent: string;
     eyebrow: string;
@@ -250,7 +250,7 @@ export interface TranslationSchema {
     title: string;
     description: string;
     backHome: string;
-    exploreOrbit: string;
+    exploreCtrlSpace: string;
   };
 }
 
@@ -262,10 +262,10 @@ export const translations: Record<Lang, TranslationSchema> = {
       handle: 'danielhanzs',
       homeTitle: 'dhanzs.dev — Hánzs Dániel · Full-Stack Web, Mobile & Native Developer',
       homeDescription:
-        'Portfolio of Hánzs Dániel (danielhanzs): full-stack web, hybrid mobile and native developer, and author of Orbit, the quick settings applet for COSMIC.',
-      orbitTitle: 'Orbit for COSMIC Desktop — Quick Settings Applet (v2.4.0) · dhanzs.dev',
-      orbitDescription:
-        'Orbit is a free, open-source quick settings applet for the COSMIC desktop, written in Rust. What is new in v2.4.0, clips of every card, install steps and FAQ.',
+        'Portfolio of Hánzs Dániel (danielhanzs): full-stack web, hybrid mobile and native developer, and author of Ctrl Space, the quick settings applet for COSMIC.',
+      ctrlSpaceTitle: 'Ctrl Space for COSMIC Desktop — Quick Settings Applet (v2.4.1) · dhanzs.dev',
+      ctrlSpaceDescription:
+        'Ctrl Space (formerly Orbit) is a free, open-source quick settings applet for the COSMIC desktop, written in Rust, opened with Ctrl+Space. What is new, clips of every card, install steps and FAQ.',
       kollerTitle: 'kolleraggregat.hu — Pro Bono Hobby Web Project · dhanzs.dev',
       kollerDescription:
         'Case study of kolleraggregat.hu: a zero-framework static website built free of charge as a hobby project for a Hungarian soundproof power generator rental & electrical service.',
@@ -292,7 +292,7 @@ export const translations: Record<Lang, TranslationSchema> = {
     },
     nav: {
       projects: 'Projects',
-      orbit: 'Orbit',
+      ctrlSpace: 'Ctrl Space',
       about: 'About',
       sponsor: 'Sponsor',
       github: 'GitHub',
@@ -303,31 +303,31 @@ export const translations: Record<Lang, TranslationSchema> = {
       titleHighlight: 'modern desktops & the web',
       subtitle:
         "I'm Hánzs Dániel (danielhanzs) — a full-stack web, hybrid mobile, and native software developer building complete digital products from architecture and backend APIs to interactive web frontends, cross-platform mobile apps, Linux desktop software, and production deployment.",
-      ctaOrbit: 'Explore Orbit',
+      ctaCtrlSpace: 'Explore Ctrl Space',
       ctaProjects: 'View Projects',
       ctaSponsor: 'Support My Work',
       stats: [
         { label: 'Focus', value: 'Web · Hybrid Mobile · Native' },
-        { label: 'Flagship OSS', value: 'Orbit v2.4.0 (COSMIC)' },
+        { label: 'Flagship OSS', value: 'Ctrl Space v2.4.1 (COSMIC)' },
         { label: 'Delivery', value: 'Concept → Production' },
       ],
     },
     featured: {
-      eyebrow: 'Flagship Open Source Project · v2.4.0',
-      title: 'Orbit — Control Center for COSMIC™',
+      eyebrow: 'Flagship Open Source Project · v2.4.1',
+      title: 'Ctrl Space — Control Center for COSMIC™',
       description:
         'A comprehensive quick settings, launcher, and control center applet built natively for the COSMIC desktop. Combines system toggles, hardware sliders, starter layout Profiles, desktop widget stacks, live open windows, Wayland clipboard history, Recent files, Home Assistant, and live developer telemetry.',
       highlights: [
-        'v2.4.0: every panel icon set on its own & ordered by drag, right-click icon popups, to-dos as a drag-and-drop tree',
+        'v2.4.1: now Ctrl Space, opened with Ctrl+Space from any app; every panel icon set on its own, right-click icon popups, to-dos as a tree',
         'Start Menu launcher search, Open windows live thumbnails (1–5/row), Wayland text/image clipboard & Screen OCR',
         'Desktop widget stacks (Masonry editor, Background/Top/Overlay layers), auto-scenes & entrance animations',
         '25+ cards: Calendar, Weather alerts, Habits, Home Assistant, Tailscale, Git, Uptime, Backups, Docker & AI usage',
       ],
       internalCta: 'Read Project Deep Dive',
-      externalCta: 'Visit orbit.dhanzs.dev',
+      externalCta: 'Visit ctrlspace.dhanzs.dev',
       githubCta: 'Source on GitHub',
       imageAlt:
-        'Orbit applet popup showing quick setting tiles, volume and brightness sliders, calendar, and weather forecast',
+        'Ctrl Space applet popup showing quick setting tiles, volume and brightness sliders, calendar, and weather forecast',
     },
     projects: {
       eyebrow: 'Open Source Catalog',
@@ -336,7 +336,7 @@ export const translations: Record<Lang, TranslationSchema> = {
         'Tools, desktop extensions, packaging repositories, and developer utilities built in the open.',
       viewRepo: 'GitHub Repo',
       detailsPage: 'Project Details',
-      officialSite: 'orbit.dhanzs.dev',
+      officialSite: 'ctrlspace.dhanzs.dev',
       liveSite: 'Live Site',
       moreOnGithubTitle: 'More experiments on GitHub',
       moreOnGithubDesc:
@@ -353,7 +353,7 @@ export const translations: Record<Lang, TranslationSchema> = {
       eyebrow: 'Sponsor Hub',
       title: 'Fuel Independent Open Source',
       description:
-        'Every hour spent refining Orbit, maintaining Flatpak builds, and publishing open-source tools is community-supported. If my projects save you time on your daily Linux or web workflow, consider backing the work.',
+        'Every hour spent refining Ctrl Space, maintaining Flatpak builds, and publishing open-source tools is community-supported. If my projects save you time on your daily Linux or web workflow, consider backing the work.',
       githubSponsorsTitle: 'GitHub Sponsors',
       githubSponsorsDesc:
         'Recurring monthly backing or one-time sponsorship directly through GitHub with zero platform fees.',
@@ -363,21 +363,21 @@ export const translations: Record<Lang, TranslationSchema> = {
         'Quick one-off coffee support to keep late-night Rust builds, testing, and new applet cards moving.',
       kofiCta: 'Buy me a coffee on Ko-fi',
     },
-    orbitPage: {
+    ctrlSpacePage: {
       breadcrumbHome: 'dhanzs.dev',
-      breadcrumbCurrent: 'Orbit',
+      breadcrumbCurrent: 'Ctrl Space',
       eyebrow: 'Internal Project Showcase',
-      title: 'Orbit for COSMIC™ Desktop',
+      title: 'Ctrl Space for COSMIC™ Desktop',
       tagline:
         'Quick settings, sliders, synced calendars, weather radar, notifications, and developer cards unified in one keyboard-friendly panel applet.',
       disclaimer:
         'Unofficial community project — not made or endorsed by System76.',
       dedicatedSiteNotice:
-        'Orbit also has its own dedicated official website for docs, changelogs, and user guides at orbit.dhanzs.dev.',
-      primaryWebsiteCta: 'Open orbit.dhanzs.dev',
+        'Ctrl Space also has its own dedicated official website for docs, changelogs, and user guides at ctrlspace.dhanzs.dev.',
+      primaryWebsiteCta: 'Open ctrlspace.dhanzs.dev',
       githubCta: 'View on GitHub',
-      sponsorCta: 'Sponsor Orbit',
-      badges: ['v2.4.0', 'Rust', 'COSMIC 1.11+', 'Wayland', 'Flatpak', 'GPL-3.0'],
+      sponsorCta: 'Sponsor Ctrl Space',
+      badges: ['v2.4.1', 'Rust', 'COSMIC 1.11+', 'Wayland', 'Flatpak', 'GPL-3.0'],
       gallery: {
         eyebrow: 'Visual Tour',
         title: 'Interface & Layout Modes',
@@ -390,50 +390,50 @@ export const translations: Record<Lang, TranslationSchema> = {
             title: 'Unified Popup',
             caption:
               'Greeting header, quick setting tiles, hardware sliders, calendar, and weather with air quality.',
-            alt: "Orbit's unified popup: greeting, tiles and sliders, calendar, and weather with air quality and time to sunset",
+            alt: "Ctrl Space's unified popup: greeting, tiles and sliders, calendar, and weather with air quality and time to sunset",
           },
           {
             id: 'islands',
             title: 'Modular Islands',
             caption:
               'Render cards as separate floating islands: quick settings, calendar, AI usage, world clocks, and timers.',
-            alt: "Orbit's cards as separate islands: quick settings, calendar, AI usage, world clocks, timers and alarms",
+            alt: "Ctrl Space's cards as separate islands: quick settings, calendar, AI usage, world clocks, timers and alarms",
           },
           {
             id: 'settings',
             title: 'Popup Settings & Card Picker',
             caption:
               'Card-first Popup settings with live drag-and-drop column preview, categorized filterable card picker, animations, and per-column widths.',
-            alt: "Orbit's Popup settings: columns, islands, live drag-and-drop card layout preview and categorized card picker",
+            alt: "Ctrl Space's Popup settings: columns, islands, live drag-and-drop card layout preview and categorized card picker",
           },
           {
             id: 'desktop-settings',
             title: 'Desktop Widget Stacks',
             caption:
               'Pin cards onto your COSMIC desktop with an interactive drag-and-drop layout editor, Background/Top/Overlay layers, categorized card pinning, and switchable widget profiles.',
-            alt: "Orbit's Desktop settings: interactive layout editor, Background/Top/Overlay layers, spacing and categorized card pinning",
+            alt: "Ctrl Space's Desktop settings: interactive layout editor, Background/Top/Overlay layers, spacing and categorized card pinning",
           },
           {
             id: 'profiles-settings',
             title: 'Starter Layouts & Profiles',
             caption:
               'Four built-in starter layouts (Minimal, Everyday, Focus, Dashboard) plus saved Popup and Desktop profiles with one-click restore.',
-            alt: "Orbit's Profiles page: built-in Minimal, Everyday, Focus and Dashboard starter layouts plus saved Popup and Desktop profiles",
+            alt: "Ctrl Space's Profiles page: built-in Minimal, Everyday, Focus and Dashboard starter layouts plus saved Popup and Desktop profiles",
           },
           {
             id: 'columns',
             title: 'Three-Column Dashboard',
             caption:
               'Scale up to three columns with independently configurable 1–5 card widths, calendar, weather, clocks, tasks, notes, system telemetry, and AI usage.',
-            alt: 'Orbit in three columns: calendar, weather, clocks, tasks, note, system card with temperatures, GPU and disk, and AI usage',
+            alt: 'Ctrl Space in three columns: calendar, weather, clocks, tasks, note, system card with temperatures, GPU and disk, and AI usage',
           },
         ],
       },
       demos: {
-        eyebrow: 'Live Card Animations · v2.4.0',
+        eyebrow: 'Live Card Animations · v2.4.1',
         title: 'See Every Card in Motion',
         subtitle:
-          '25 interactive animated WebP captures straight from Orbit on COSMIC. Filter by category or click any card to inspect full-size.',
+          '25 interactive animated WebP captures straight from Ctrl Space on COSMIC. Filter by category or click any card to inspect full-size.',
         zoomHint: 'Inspect animation',
         categories: [
           { id: 'all', label: 'All Cards (25)' },
@@ -447,175 +447,175 @@ export const translations: Record<Lang, TranslationSchema> = {
             category: 'core',
             title: 'Quick Tiles & Sliders',
             description: 'Tile ripple waves, hardware sliders, and expandable sub-pages.',
-            alt: 'Animated demo of Orbit quick tiles, ripple waves, sliders, and sub-pages',
+            alt: 'Animated demo of Ctrl Space quick tiles, ripple waves, sliders, and sub-pages',
           },
           {
             id: 'island',
             category: 'core',
             title: 'Dynamic Island',
             description: 'Live media playback controls, artwork, audio switch & next meeting.',
-            alt: 'Animated demo of Orbit dynamic island media controls and upcoming meeting',
+            alt: 'Animated demo of Ctrl Space dynamic island media controls and upcoming meeting',
           },
           {
             id: 'windows',
             category: 'core',
             title: 'Open Windows',
             description: 'Live window previews in 1–5 columns per row — click to switch or close.',
-            alt: 'Animated demo of Orbit open windows card with live preview thumbnails',
+            alt: 'Animated demo of Ctrl Space open windows card with live preview thumbnails',
           },
           {
             id: 'audio',
             category: 'core',
             title: 'Sound & Mixer',
             description: 'Audio outputs, inputs, and per-application volume sliders.',
-            alt: 'Animated demo of Orbit sound outputs, inputs, and per-app mixer sliders',
+            alt: 'Animated demo of Ctrl Space sound outputs, inputs, and per-app mixer sliders',
           },
           {
             id: 'notifications',
             category: 'core',
             title: 'Notifications',
             description: 'Persistent grouped notification history, snooze & inline actions.',
-            alt: 'Animated demo of Orbit grouped notification center with snooze and actions',
+            alt: 'Animated demo of Ctrl Space grouped notification center with snooze and actions',
           },
           {
             id: 'phone',
             category: 'core',
             title: 'Phone (KDE Connect)',
             description: 'Live phone battery level, ring/ping button & clipboard share.',
-            alt: 'Animated demo of Orbit KDE Connect phone battery and ping controls',
+            alt: 'Animated demo of Ctrl Space KDE Connect phone battery and ping controls',
           },
           {
             id: 'homeassistant',
             category: 'core',
             title: 'Home Assistant',
             description: 'Local lights, switches, scenes, and sensors controlled over LAN.',
-            alt: 'Animated demo of Orbit Home Assistant card controlling lights, switches, and scenes',
+            alt: 'Animated demo of Ctrl Space Home Assistant card controlling lights, switches, and scenes',
           },
           {
             id: 'calendar',
             category: 'productivity',
             title: 'Calendar & Sky',
             description: 'Seasonal sky backdrop, stable 6-week grid, holidays & agenda.',
-            alt: 'Animated demo of Orbit calendar card with seasonal sky and synced agenda',
+            alt: 'Animated demo of Ctrl Space calendar card with seasonal sky and synced agenda',
           },
           {
             id: 'weather',
             category: 'productivity',
             title: 'Weather & Air Quality',
             description: 'Animated sky conditions, hourly bars, pollen & rain alerts.',
-            alt: 'Animated demo of Orbit weather card with sky animations and forecast bars',
+            alt: 'Animated demo of Ctrl Space weather card with sky animations and forecast bars',
           },
           {
             id: 'clipboard',
             category: 'productivity',
             title: 'Clipboard History',
             description: 'Wayland text & image grid with one-click copy-back, pinning, and search.',
-            alt: 'Animated demo of Orbit native Wayland text and image clipboard history card',
+            alt: 'Animated demo of Ctrl Space native Wayland text and image clipboard history card',
           },
           {
             id: 'recentfiles',
             category: 'productivity',
             title: 'Recent Files',
             description: 'Offline quick shelf for recent documents, downloads & screenshots.',
-            alt: 'Animated demo of Orbit offline Recent files card',
+            alt: 'Animated demo of Ctrl Space offline Recent files card',
           },
           {
             id: 'tasks',
             category: 'productivity',
             title: 'Tasks & Checklists',
             description: 'Check-off animations synced with Evolution Data Server task lists.',
-            alt: 'Animated demo of Orbit tasks card with check-off animations',
+            alt: 'Animated demo of Ctrl Space tasks card with check-off animations',
           },
           {
             id: 'habits',
             category: 'productivity',
             title: 'Habits',
             description: 'Daily checkable routines with streaks, 7-day history & quick add.',
-            alt: 'Animated demo of Orbit habits tracker card with streaks and 7-day history',
+            alt: 'Animated demo of Ctrl Space habits tracker card with streaks and 7-day history',
           },
           {
             id: 'clocks',
             category: 'productivity',
             title: 'Clocks, Timers & Alarms',
             description: 'World clocks, live named timers, and recurring alarm switches.',
-            alt: 'Animated demo of Orbit world clocks, live timers, and alarms',
+            alt: 'Animated demo of Ctrl Space world clocks, live timers, and alarms',
           },
           {
             id: 'notes',
             category: 'productivity',
             title: 'Quick Note',
             description: 'Always-saved scratchpad with interactive markdown checklists.',
-            alt: 'Animated demo of Orbit quick note scratchpad and checklists',
+            alt: 'Animated demo of Ctrl Space quick note scratchpad and checklists',
           },
           {
             id: 'system',
             category: 'dev',
             title: 'System Monitor',
             description: 'Live CPU & network curves, GPU sensors, temperatures & disks.',
-            alt: 'Animated demo of Orbit system monitor with live CPU, network, and GPU graphs',
+            alt: 'Animated demo of Ctrl Space system monitor with live CPU, network, and GPU graphs',
           },
           {
             id: 'usage',
             category: 'dev',
             title: 'AI Assistant Usage',
             description: 'Session & weekly meters, pace marker & 24h curve (Claude, Codex, Antigravity).',
-            alt: 'Animated demo of Orbit AI assistant usage meters and 24-hour curve',
+            alt: 'Animated demo of Ctrl Space AI assistant usage meters and 24-hour curve',
           },
           {
             id: 'git',
             category: 'dev',
             title: 'Git Projects',
             description: 'Branches, dirty state, and ahead/behind counts across local repos.',
-            alt: 'Animated demo of Orbit Git projects repository monitor card',
+            alt: 'Animated demo of Ctrl Space Git projects repository monitor card',
           },
           {
             id: 'uptime',
             category: 'dev',
             title: 'Uptime & Ping',
             description: 'HTTP status codes and live latency checks for your servers & sites.',
-            alt: 'Animated demo of Orbit Uptime & Ping latency monitor card',
+            alt: 'Animated demo of Ctrl Space Uptime & Ping latency monitor card',
           },
           {
             id: 'backups',
             category: 'dev',
             title: 'Backups & Snapshots',
             description: 'Timeshift, Snapper, and systemd backup timer status at a glance.',
-            alt: 'Animated demo of Orbit Backups & snapshots card',
+            alt: 'Animated demo of Ctrl Space Backups & snapshots card',
           },
           {
             id: 'tailscale',
             category: 'dev',
             title: 'Tailscale',
             description: 'Tailnet status, peer list, exit node controls, and one-click SSH.',
-            alt: 'Animated demo of Orbit Tailscale network and exit node card',
+            alt: 'Animated demo of Ctrl Space Tailscale network and exit node card',
           },
           {
             id: 'docker',
             category: 'dev',
             title: 'Docker Compose',
             description: 'Running Compose stacks and one-click container start/stop controls.',
-            alt: 'Animated demo of Orbit Docker Compose stack management card',
+            alt: 'Animated demo of Ctrl Space Docker Compose stack management card',
           },
           {
             id: 'services',
             category: 'dev',
             title: 'systemd Services',
             description: 'Live unit status, start/stop/restart actions & quick log preview.',
-            alt: 'Animated demo of Orbit systemd services status and controls',
+            alt: 'Animated demo of Ctrl Space systemd services status and controls',
           },
           {
             id: 'ssh',
             category: 'dev',
             title: 'SSH Hosts',
             description: 'Saved SSH hosts with one-click terminal session launch.',
-            alt: 'Animated demo of Orbit SSH hosts quick launcher card',
+            alt: 'Animated demo of Ctrl Space SSH hosts quick launcher card',
           },
           {
             id: 'ports',
             category: 'dev',
             title: 'Open Ports',
             description: 'Listening TCP/UDP sockets and owning processes in real time.',
-            alt: 'Animated demo of Orbit open ports and process inspector card',
+            alt: 'Animated demo of Ctrl Space open ports and process inspector card',
           },
         ],
       },
@@ -629,25 +629,25 @@ export const translations: Record<Lang, TranslationSchema> = {
             id: 'new-panel-settings',
             title: 'Every panel icon, set on its own',
             description: 'Off, when active, or always shown — for each indicator and each tile\'s icon, whether or not its card is in use. Drag the icons into order right on the settings preview.',
-            alt: 'Animated demo of Orbit\'s panel settings: the clock dragged to the front on the panel preview, notifications and the camera turned off, the microphone set to always show',
+            alt: 'Animated demo of Ctrl Space\'s panel settings: the clock dragged to the front on the panel preview, notifications and the camera turned off, the microphone set to always show',
           },
           {
             id: 'new-icon-popup',
             title: 'Right-click an icon for just its card',
             description: 'Bluetooth, sound, AI usage, the pomodoro: the one thing you came for, closed by a click outside. On a screenshot, color picker or OCR icon, a right click runs it at once.',
-            alt: 'Animated demo of a right click on the headphones, volume, AI usage and pomodoro icons on the COSMIC panel, each opening only its own Orbit page or card',
+            alt: 'Animated demo of a right click on the headphones, volume, AI usage and pomodoro icons on the COSMIC panel, each opening only its own Ctrl Space page or card',
           },
           {
             id: 'new-tasks-tree',
             title: 'To-dos as a tree',
             description: 'Make groups, drag to-dos into them and under each other, fold a group with a click. Google and Nextcloud task lists show up as groups by themselves.',
-            alt: 'Animated demo of the Orbit tasks card: a group created, to-dos dragged into it and nested, a second group, and a group folded',
+            alt: 'Animated demo of the Ctrl Space tasks card: a group created, to-dos dragged into it and nested, a second group, and a group folded',
           },
           {
             id: 'new-panel-always',
             title: 'Always there, faint while idle',
             description: 'An icon set to always show keeps its place and dims while there is nothing to it, so the panel stops shifting as icons come and go.',
-            alt: 'Animated demo of the Orbit panel button: icons as they come and go, then with camera, microphone, pomodoro and tiles set to always show, faint while idle',
+            alt: 'Animated demo of the Ctrl Space panel button: icons as they come and go, then with camera, microphone, pomodoro and tiles set to always show, faint while idle',
           },
         ],
         moreTitle: 'Also in 2.4.0',
@@ -670,44 +670,48 @@ export const translations: Record<Lang, TranslationSchema> = {
       },
       faq: {
         eyebrow: 'FAQ',
-        title: 'Orbit: Questions and Answers',
-        subtitle: 'The short version of what Orbit is, where it runs, and how to get it.',
+        title: 'Ctrl Space: Questions and Answers',
+        subtitle: 'The short version of what Ctrl Space is, where it runs, and how to get it.',
         items: [
           {
-            q: 'What is Orbit?',
-            a: 'Orbit (cosmic-ext-applet-orbit) is a free, open-source quick settings and control center applet for the COSMIC desktop on Linux. One popup on the panel holds quick toggles, volume and brightness sliders, a calendar, the weather, notifications, media controls, to-dos and developer cards, and you choose which of them show and in what order.',
+            q: 'What is Ctrl Space?',
+            a: 'Ctrl Space (cosmic-ext-applet-ctrl-space) is a free, open-source quick settings and control center applet for the COSMIC desktop on Linux. One popup on the panel holds quick toggles, volume and brightness sliders, a calendar, the weather, notifications, media controls, to-dos and developer cards, and you choose which of them show and in what order.',
           },
           {
-            q: 'Who makes Orbit?',
-            a: 'Orbit is written by Hánzs Dániel (danielhanzs), a full-stack web, hybrid mobile and native developer. It is an unofficial community project: COSMIC is a trademark of System76, and Orbit is not made or endorsed by System76.',
+            q: 'Was Ctrl Space called Orbit?',
+            a: 'Yes. Up to version 2.4 it was called Orbit (cosmic-ext-applet-orbit). Updating keeps your settings and its place on the panel, and Ctrl+Space now opens it from anywhere.',
           },
           {
-            q: 'Is Orbit free?',
-            a: 'Yes. Orbit is free and open source under the GNU GPL-3.0 license, with no account, ads or paid tier. Development is supported through GitHub Sponsors and Ko-fi.',
+            q: 'Who makes Ctrl Space?',
+            a: 'Ctrl Space is written by Hánzs Dániel (danielhanzs), a full-stack web, hybrid mobile and native developer. It is an unofficial community project: COSMIC is a trademark of System76, and Ctrl Space is not made or endorsed by System76.',
           },
           {
-            q: 'Which desktops and distributions does Orbit run on?',
-            a: 'Orbit needs the COSMIC desktop 1.11 or newer on Wayland: Pop!_OS, or any other Linux distribution with COSMIC installed. It is a COSMIC panel applet, so it does not run on GNOME or KDE Plasma.',
+            q: 'Is Ctrl Space free?',
+            a: 'Yes. Ctrl Space is free and open source under the GNU GPL-3.0 license, with no account, ads or paid tier. Development is supported through GitHub Sponsors and Ko-fi.',
           },
           {
-            q: 'How do I install Orbit?',
-            a: 'Open the COSMIC Store, search for Orbit under Applets and click Install, then add it in COSMIC Settings → Desktop → Panel → Applets → Add applet → Orbit. It can also be built from source with Rust 1.93 or newer by running ./install.sh in the repository.',
+            q: 'Which desktops and distributions does Ctrl Space run on?',
+            a: 'Ctrl Space needs the COSMIC desktop 1.11 or newer on Wayland: Pop!_OS, or any other Linux distribution with COSMIC installed. It is a COSMIC panel applet, so it does not run on GNOME or KDE Plasma.',
           },
           {
-            q: 'What is new in Orbit 2.4.0?',
+            q: 'How do I install Ctrl Space?',
+            a: 'Open the COSMIC Store, search for Ctrl Space under Applets and click Install, then add it in COSMIC Settings → Desktop → Panel → Applets → Add applet → Ctrl Space. It can also be built from source with Rust 1.93 or newer by running ./install.sh in the repository.',
+          },
+          {
+            q: 'What is new in Ctrl Space 2.4.0?',
             a: 'Released on 17 December 2026, version 2.4.0 adds per-icon panel visibility (off, when active, always shown) with drag-to-order on the settings preview, a right-click popup for each panel icon, to-dos in groups and as a drag-and-drop tree with task lists as groups, a scrollable and sortable tasks card, and a fix for the fullscreen layout with a top panel and a dock.',
           },
           {
-            q: 'What does Orbit send over the internet?',
+            q: 'What does Ctrl Space send over the internet?',
             a: 'Only the weather goes online: Open-Meteo gets the places you picked, for their forecast and air quality, with no account. Notifications, notes, alarms, tiles and scripts stay on your computer.',
           },
           {
-            q: 'Does Orbit work with Google or Nextcloud calendars and to-dos?',
+            q: 'Does Ctrl Space work with Google or Nextcloud calendars and to-dos?',
             a: 'Yes. Calendars and task lists come through Evolution Data Server and GNOME Online Accounts, so accounts set up there show in the calendar and tasks cards, and ticking a to-do off writes back to the account.',
           },
           {
-            q: 'Which languages is Orbit available in?',
-            a: 'Orbit is translated into 76 languages using Project Fluent, with dates and numbers in the region\'s format.',
+            q: 'Which languages is Ctrl Space available in?',
+            a: 'Ctrl Space is translated into 76 languages using Project Fluent, with dates and numbers in the region\'s format.',
           },
         ],
       },
@@ -732,7 +736,7 @@ export const translations: Record<Lang, TranslationSchema> = {
             tag: 'Desktop Widgets',
             title: 'Pin-to-Desktop Masonry Stacks & Layout Editor',
             description:
-              'Pin any built-in or script card directly onto your COSMIC desktop via Settings → Desktop or cosmic-ext-applet-orbit --widgets --edit.',
+              'Pin any built-in or script card directly onto your COSMIC desktop via Settings → Desktop or cosmic-ext-applet-ctrl-space --widgets --edit.',
             bullets: [
               'GPU-rendered drag-and-drop Layout Editor with edge & neighbor snapping and stack width resizing',
               'Named Widget profiles (e.g. Work vs. Home) switchable manually or automatically via Scenes',
@@ -747,7 +751,7 @@ export const translations: Record<Lang, TranslationSchema> = {
             bullets: [
               'Open windows card renders live preview thumbnails in 1–5 columns per row (click to focus or close)',
               'Native Wayland Clipboard history grids text & consecutive copied images with pinning and secret filtering',
-              'Keyboard navigation (Tab, Ctrl+N/P/J/K), optional Super key toggle & customizable entrance animations',
+              'Ctrl+Space opens it from anywhere; keyboard navigation (Tab, Ctrl+N/P/J/K) & customizable entrance animations',
             ],
           },
           {
@@ -794,9 +798,9 @@ export const translations: Record<Lang, TranslationSchema> = {
         cosmicStoreDesc:
           'Requires COSMIC 1.11 or newer. Optional packages (ddcutil, Docker, libvirt, gamemode, tesseract-ocr, tailscale, evolution-data-server) unlock extra cards.',
         cosmicStoreSteps: [
-          'Open COSMIC Store, search for "Orbit" under Applets, and click Install.',
-          'Open COSMIC Settings → Desktop → Panel → Applets → Add applet → Orbit.',
-          'Optional shortcut: bind cosmic-ext-applet-orbit --toggle to open from anywhere.',
+          'Open COSMIC Store, search for "Ctrl Space" under Applets, and click Install.',
+          'Open COSMIC Settings → Desktop → Panel → Applets → Add applet → Ctrl Space.',
+          'Ctrl+Space opens it from anywhere, set up on first start; for other keys, bind cosmic-ext-applet-ctrl-space --toggle.',
         ],
         sourceTitle: 'Build from Source',
         sourceDesc: 'Install dependencies on Debian/Ubuntu and run the local installer:',
@@ -804,25 +808,25 @@ export const translations: Record<Lang, TranslationSchema> = {
         copiedLabel: 'Copied!',
         fullDocsText:
           'Looking for troubleshooting, translations, or full release documentation?',
-        fullDocsCta: 'Continue to orbit.dhanzs.dev',
+        fullDocsCta: 'Continue to ctrlspace.dhanzs.dev',
       },
       architecture: {
         title: 'Technical Footprint',
         items: [
-          { label: 'Latest Release', value: 'v2.4.0 · 2026-12-17' },
+          { label: 'Latest Release', value: 'v2.4.1 · 2026-12-18' },
           { label: 'Language', value: 'Rust (1.93+)' },
           { label: 'Toolkit', value: 'COSMIC / libcosmic (Wayland)' },
           { label: 'Localization', value: 'Project Fluent (.ftl)' },
           { label: 'Distribution', value: 'COSMIC Store / Flatpak / Source' },
           { label: 'License', value: 'GNU GPL-3.0' },
-          { label: 'Website', value: 'orbit.dhanzs.dev' },
+          { label: 'Website', value: 'ctrlspace.dhanzs.dev' },
         ],
       },
       supportBanner: {
-        title: 'Enjoying Orbit on your COSMIC desktop?',
+        title: 'Enjoying Ctrl Space on your COSMIC desktop?',
         description:
-          'Visit the official Orbit site for updates, star the repository on GitHub, or help sustain ongoing development.',
-        websiteCta: 'orbit.dhanzs.dev',
+          'Visit the official Ctrl Space site for updates, star the repository on GitHub, or help sustain ongoing development.',
+        websiteCta: 'ctrlspace.dhanzs.dev',
         sponsorsCta: 'GitHub Sponsors',
         kofiCta: 'Ko-fi',
       },
@@ -919,15 +923,15 @@ export const translations: Record<Lang, TranslationSchema> = {
       items: [
         {
           q: 'Who is Hánzs Dániel?',
-          a: 'Hánzs Dániel (danielhanzs on GitHub) is a full-stack web, hybrid mobile and native software developer who builds complete products end to end: backend APIs, web frontends, cross-platform mobile apps and Linux desktop software. He is the author of Orbit, an open-source quick settings applet for the COSMIC desktop.',
+          a: 'Hánzs Dániel (danielhanzs on GitHub) is a full-stack web, hybrid mobile and native software developer who builds complete products end to end: backend APIs, web frontends, cross-platform mobile apps and Linux desktop software. He is the author of Ctrl Space, an open-source quick settings applet for the COSMIC desktop.',
         },
         {
           q: 'What is dhanzs.dev?',
-          a: 'dhanzs.dev is Hánzs Dániel\'s portfolio and open-source hub. It presents his projects — Orbit, kolleraggregat.hu, cosmic-flatpak and ts-required-decorator — with links to their source code, and ways to sponsor the work.',
+          a: 'dhanzs.dev is Hánzs Dániel\'s portfolio and open-source hub. It presents his projects — Ctrl Space, kolleraggregat.hu, cosmic-flatpak and ts-required-decorator — with links to their source code, and ways to sponsor the work.',
         },
         {
-          q: 'What is Orbit?',
-          a: 'Orbit (cosmic-ext-applet-orbit) is a free, GPL-3.0 licensed quick settings and control center applet for the COSMIC desktop, written in Rust. One panel popup holds tiles, sliders, a calendar, the weather, notifications, to-dos and developer cards. The latest version is 2.4.0, and its own site is orbit.dhanzs.dev.',
+          q: 'What is Ctrl Space?',
+          a: 'Ctrl Space (cosmic-ext-applet-ctrl-space) is a free, GPL-3.0 licensed quick settings and control center applet for the COSMIC desktop, written in Rust. One panel popup holds tiles, sliders, a calendar, the weather, notifications, to-dos and developer cards. The latest version is 2.4.1, and its own site is ctrlspace.dhanzs.dev.',
         },
         {
           q: 'Which technologies does he work with?',
@@ -949,11 +953,11 @@ export const translations: Record<Lang, TranslationSchema> = {
     },
     notFound: {
       code: '404',
-      title: 'Out of Orbit',
+      title: 'Out of Ctrl Space',
       description:
         'The page you are looking for has drifted off course or does not exist.',
       backHome: 'Back to dhanzs.dev',
-      exploreOrbit: 'Explore Orbit',
+      exploreCtrlSpace: 'Explore Ctrl Space',
     },
   },
   hu: {
@@ -963,10 +967,10 @@ export const translations: Record<Lang, TranslationSchema> = {
       handle: 'danielhanzs',
       homeTitle: 'dhanzs.dev — Hánzs Dániel · Full-Stack Web, Mobil & Natív Fejlesztő',
       homeDescription:
-        'Hánzs Dániel (danielhanzs) portfóliója: full-stack web-, hibrid mobil- és natív fejlesztő, az Orbit COSMIC gyorsbeállítási applet szerzője.',
-      orbitTitle: 'Orbit a COSMIC asztali környezethez — Gyorsbeállítás applet (v2.4.0) · dhanzs.dev',
-      orbitDescription:
-        'Az Orbit ingyenes, nyílt forráskódú gyorsbeállítási applet a COSMIC asztalhoz, Rustban. A v2.4.0 újdonságai, animációk minden kártyáról, telepítés és GYIK.',
+        'Hánzs Dániel (danielhanzs) portfóliója: full-stack web-, hibrid mobil- és natív fejlesztő, a Ctrl Space COSMIC gyorsbeállítási applet szerzője.',
+      ctrlSpaceTitle: 'Ctrl Space a COSMIC asztali környezethez — Gyorsbeállítás applet (v2.4.1) · dhanzs.dev',
+      ctrlSpaceDescription:
+        'A Ctrl Space (korábban Orbit) ingyenes, nyílt forráskódú gyorsbeállítási applet a COSMIC asztalhoz, Rustban; Ctrl+Space-szel nyílik. Újdonságok, animációk minden kártyáról, telepítés és GYIK.',
       kollerTitle: 'kolleraggregat.hu — Ingyenes hobbi webprojekt · dhanzs.dev',
       kollerDescription:
         'A kolleraggregat.hu bemutatója: keretrendszer nélküli, ingyenes hobbi projektként készült statikus weboldal hangszigetelt aggregátor-bérbeadáshoz és villanyszerelői telepítéshez.',
@@ -993,7 +997,7 @@ export const translations: Record<Lang, TranslationSchema> = {
     },
     nav: {
       projects: 'Projektek',
-      orbit: 'Orbit',
+      ctrlSpace: 'Ctrl Space',
       about: 'Rólam',
       sponsor: 'Támogatás',
       github: 'GitHub',
@@ -1004,31 +1008,31 @@ export const translations: Record<Lang, TranslationSchema> = {
       titleHighlight: 'modern asztalra és webre',
       subtitle:
         'Hánzs Dániel (danielhanzs) vagyok — full-stack web-, hibrid mobil- és natív szoftverfejlesztő, aki a rendszertervezéstől és backendtől az interaktív webes felületeken, hibrid mobilalkalmazásokon és Linuxos asztali szoftvereken át a teljes éles üzemeltetésig épít kész termékeket.',
-      ctaOrbit: 'Orbit megismerése',
+      ctaCtrlSpace: 'Ctrl Space megismerése',
       ctaProjects: 'Projektek',
       ctaSponsor: 'Támogass',
       stats: [
         { label: 'Fókusz', value: 'Web · Hibrid Mobil · Natív' },
-        { label: 'Kiemelt OSS', value: 'Orbit v2.4.0 (COSMIC)' },
+        { label: 'Kiemelt OSS', value: 'Ctrl Space v2.4.1 (COSMIC)' },
         { label: 'Szemlélet', value: 'Ötlettől az éles üzemig' },
       ],
     },
     featured: {
-      eyebrow: 'Kiemelt Open Source Projekt · v2.4.0',
-      title: 'Orbit — Vezérlőközpont COSMIC™-hoz',
+      eyebrow: 'Kiemelt Open Source Projekt · v2.4.1',
+      title: 'Ctrl Space — Vezérlőközpont COSMIC™-hoz',
       description:
         'Teljes értékű gyorsbeállítási, alkalmazásindító és vezérlőközpont applet natívan a COSMIC asztali környezethez. Egyesíti a gyorskapcsolókat, csúszkákat, a kezdő elrendezési Profilokat, asztali widget stackeket, élő nyitott ablakokat, Wayland vágólapot, Legutóbbi fájlokat, Home Assistantot és fejlesztői telemetriát.',
       highlights: [
-        'v2.4.0: minden panel ikon külön állítható és húzással rendezhető, jobb klikkes ikon-popupok, feladatok húzható fa szerkezetben',
+        'v2.4.1: mostantól Ctrl Space, Ctrl+Space-szel bárhonnan nyílik; ikononként állítható panel, jobb klikkes ikon-popupok, feladatok fa szerkezetben',
         'Start Menü indító-kereső, élő ablak-előnézetek (1–5/sor), Wayland szöveg/kép vágólap és Képernyő OCR',
         'Asztali widget stackek (GPU Layout Editor, Background/Top/Overlay rétegek), auto-profilok és belépő animációk',
         '25+ kártya: Naptár, Időjárás, Szokások, Home Assistant, Tailscale, Git, Uptime, Mentések, Docker és AI limit',
       ],
       internalCta: 'Részletes belső bemutató',
-      externalCta: 'Ugrás: orbit.dhanzs.dev',
+      externalCta: 'Ugrás: ctrlspace.dhanzs.dev',
       githubCta: 'Forráskód (GitHub)',
       imageAlt:
-        'Az Orbit felugró ablaka gyorsbeállítási csempékkel, hangerő- és fényerőcsúszkákkal, naptárral és időjárással',
+        'A Ctrl Space felugró ablaka gyorsbeállítási csempékkel, hangerő- és fényerőcsúszkákkal, naptárral és időjárással',
     },
     projects: {
       eyebrow: 'Open Source Katalógus',
@@ -1037,7 +1041,7 @@ export const translations: Record<Lang, TranslationSchema> = {
         'Nyílt forráskódú asztali bővítmények, csomagolási repók és fejlesztői segédeszközök.',
       viewRepo: 'GitHub Repó',
       detailsPage: 'Részletes aloldal',
-      officialSite: 'orbit.dhanzs.dev',
+      officialSite: 'ctrlspace.dhanzs.dev',
       liveSite: 'Élő oldal',
       moreOnGithubTitle: 'További munkák GitHubon',
       moreOnGithubDesc:
@@ -1054,7 +1058,7 @@ export const translations: Record<Lang, TranslationSchema> = {
       eyebrow: 'Támogatói Hub',
       title: 'Támogasd a független open source munkát',
       description:
-        'Az Orbit fejlesztése, a Flatpak karbantartása és a nyílt eszközök publikálása a közösség segítségével halad előre. Ha a projektjeim megkönnyítik a mindennapi Linuxos vagy fejlesztői munkádat, egy támogatással nagyban segíted a folytatást.',
+        'A Ctrl Space fejlesztése, a Flatpak karbantartása és a nyílt eszközök publikálása a közösség segítségével halad előre. Ha a projektjeim megkönnyítik a mindennapi Linuxos vagy fejlesztői munkádat, egy támogatással nagyban segíted a folytatást.',
       githubSponsorsTitle: 'GitHub Sponsors',
       githubSponsorsDesc:
         'Havi rendszeres vagy egyszeri támogatás közvetlenül a GitHubon keresztül, platformdíj nélkül.',
@@ -1064,21 +1068,21 @@ export const translations: Record<Lang, TranslationSchema> = {
         'Gyors egyszeri kávé-támogatás a késő esti Rust buildekhez, teszteléshez és az új kártyák fejlesztéséhez.',
       kofiCta: 'Hívj meg egy kávéra (Ko-fi)',
     },
-    orbitPage: {
+    ctrlSpacePage: {
       breadcrumbHome: 'dhanzs.dev',
-      breadcrumbCurrent: 'Orbit',
+      breadcrumbCurrent: 'Ctrl Space',
       eyebrow: 'Belső Projekt Bemutató',
-      title: 'Orbit a COSMIC™ Asztali Környezethez',
+      title: 'Ctrl Space a COSMIC™ Asztali Környezethez',
       tagline:
         'Gyorsbeállítások, csúszkák, szinkronizált naptár, időjárás-radar, értesítések és fejlesztői kártyák egyetlen billentyűzetbarát panel-appletben.',
       disclaimer:
         'Nem hivatalos közösségi projekt — nem a System76 készíti vagy támogatja.',
       dedicatedSiteNotice:
-        'Az Orbit saját dedikált weboldallal is rendelkezik a teljes dokumentációhoz és újdonságokhoz az orbit.dhanzs.dev címen.',
-      primaryWebsiteCta: 'Megnyitás: orbit.dhanzs.dev',
+        'A Ctrl Space saját dedikált weboldallal is rendelkezik a teljes dokumentációhoz és újdonságokhoz a ctrlspace.dhanzs.dev címen.',
+      primaryWebsiteCta: 'Megnyitás: ctrlspace.dhanzs.dev',
       githubCta: 'Megtekintés GitHubon',
-      sponsorCta: 'Orbit támogatása',
-      badges: ['v2.4.0', 'Rust', 'COSMIC 1.11+', 'Wayland', 'Flatpak', 'GPL-3.0'],
+      sponsorCta: 'Ctrl Space támogatása',
+      badges: ['v2.4.1', 'Rust', 'COSMIC 1.11+', 'Wayland', 'Flatpak', 'GPL-3.0'],
       gallery: {
         eyebrow: 'Vizuális Túra',
         title: 'Felületek és Elrendezési Módok',
@@ -1091,47 +1095,47 @@ export const translations: Record<Lang, TranslationSchema> = {
             title: 'Egységes Felugró Ablak',
             caption:
               'Üdvözlő fejléc, gyorsbeállítási csempék, hardvercsúszkák, naptár és időjárás levegőminőséggel.',
-            alt: 'Az Orbit egységes felugró ablaka: üdvözlés, csempék, csúszkák, naptár és időjárás levegőminőséggel',
+            alt: 'A Ctrl Space egységes felugró ablaka: üdvözlés, csempék, csúszkák, naptár és időjárás levegőminőséggel',
           },
           {
             id: 'islands',
             title: 'Moduláris Szigetek',
             caption:
               'Különálló lebegő kártyaszigetek: gyorsbeállítások, naptár, AI használat, világórák és időzítők.',
-            alt: 'Az Orbit kártyái külön szigetekként: gyorsbeállítások, naptár, AI használat, világórák, időzítők és ébresztők',
+            alt: 'A Ctrl Space kártyái külön szigetekként: gyorsbeállítások, naptár, AI használat, világórák, időzítők és ébresztők',
           },
           {
             id: 'settings',
             title: 'Popup Beállítások & Kártyaválasztó',
             caption:
               'Kártya-központú Popup beállítások élő drag-and-drop oszlop-előnézettel, szűrhető kártyaválasztóval, animációkkal és oszlopszélességgel.',
-            alt: 'Az Orbit Popup beállításai: oszlopok, szigetek, élő drag-and-drop elrendezés és kategorizált kártyaválasztó',
+            alt: 'A Ctrl Space Popup beállításai: oszlopok, szigetek, élő drag-and-drop elrendezés és kategorizált kártyaválasztó',
           },
           {
             id: 'desktop-settings',
             title: 'Asztali Widget Stackek',
             caption:
               'Rögzíts kártyákat közvetlenül a COSMIC asztalra drag-and-drop Layout Editorral, Background/Top/Overlay rétegekkel, kategorizált választóval és menthető profilokkal.',
-            alt: 'Az Orbit asztali widget stack beállításai: interaktív elrendezés-szerkesztő, átfedési rétegek és Desktop-only kapcsolók',
+            alt: 'A Ctrl Space asztali widget stack beállításai: interaktív elrendezés-szerkesztő, átfedési rétegek és Desktop-only kapcsolók',
           },
           {
             id: 'profiles-settings',
             title: 'Kezdő Elrendezések & Profilok',
             caption:
               'Négy beépített kezdő elrendezés (Minimal, Everyday, Focus, Dashboard), plusz mentett Popup és Desktop profilok egykattintásos visszaállítással.',
-            alt: 'Az Orbit Profilok oldala: beépített Minimal, Everyday, Focus és Dashboard kezdő elrendezések, valamint mentett Popup és Desktop profilok',
+            alt: 'A Ctrl Space Profilok oldala: beépített Minimal, Everyday, Focus és Dashboard kezdő elrendezések, valamint mentett Popup és Desktop profilok',
           },
           {
             id: 'columns',
             title: 'Háromoszlopos Műszerfal',
             caption:
               'Akár három független szélességű oszlopban (1–5 elem/sor): naptár, időjárás, órák, feladatok, jegyzet, rendszer-hőmérsékletek, GPU és AI használat.',
-            alt: 'Orbit három oszlopban: naptár, időjárás, órák, feladatok, jegyzet, rendszerkártya hőmérsékletekkel, GPU-val és AI használattal',
+            alt: 'Ctrl Space három oszlopban: naptár, időjárás, órák, feladatok, jegyzet, rendszerkártya hőmérsékletekkel, GPU-val és AI használattal',
           },
         ],
       },
       demos: {
-        eyebrow: 'Élő Kártya Animációk · v2.4.0',
+        eyebrow: 'Élő Kártya Animációk · v2.4.1',
         title: 'Minden Kártya Mozgás Közben',
         subtitle:
           '25 valódi animált WebP demó közvetlenül a COSMIC alól. Szűrj kategória szerint, vagy kattints bármelyikre a nagyításhoz.',
@@ -1148,175 +1152,175 @@ export const translations: Record<Lang, TranslationSchema> = {
             category: 'core',
             title: 'Gyors-csempék & Csúszkák',
             description: 'Hullám-effektes csempék, hardvercsúszkák és aloldalak.',
-            alt: 'Az Orbit gyors-csempék és csúszkák animált bemutatója',
+            alt: 'A Ctrl Space gyors-csempék és csúszkák animált bemutatója',
           },
           {
             id: 'island',
             category: 'core',
             title: 'Dinamikus Sziget',
             description: 'Élő médialejátszó vezérlők, borítókép, kimenetváltó és következő meeting.',
-            alt: 'Az Orbit dinamikus sziget médialejátszó animált bemutatója',
+            alt: 'A Ctrl Space dinamikus sziget médialejátszó animált bemutatója',
           },
           {
             id: 'windows',
             category: 'core',
             title: 'Nyitott Ablakok',
             description: 'Élő ablak-előnézetek 1–5 oszlopban soronként — váltás vagy bezárás egy kattintással.',
-            alt: 'Az Orbit nyitott ablakok élő előnézeti kártya animált bemutatója',
+            alt: 'A Ctrl Space nyitott ablakok élő előnézeti kártya animált bemutatója',
           },
           {
             id: 'audio',
             category: 'core',
             title: 'Hang & Keverő',
             description: 'Kimenetek, bemenetek és alkalmazásonkénti hangerő-csúszkák.',
-            alt: 'Az Orbit hangkimenetek és app-szintű keverő animált bemutatója',
+            alt: 'A Ctrl Space hangkimenetek és app-szintű keverő animált bemutatója',
           },
           {
             id: 'notifications',
             category: 'core',
             title: 'Értesítések',
             description: 'Appok szerint csoportosított előzmények, szundi és beágyazott gombok.',
-            alt: 'Az Orbit értesítési központ animált bemutatója',
+            alt: 'A Ctrl Space értesítési központ animált bemutatója',
           },
           {
             id: 'phone',
             category: 'core',
             title: 'Telefon (KDE Connect)',
             description: 'Élő akkumulátor-szint, csörgetés gomb és vágólap-megosztás.',
-            alt: 'Az Orbit KDE Connect telefon kártya animált bemutatója',
+            alt: 'A Ctrl Space KDE Connect telefon kártya animált bemutatója',
           },
           {
             id: 'homeassistant',
             category: 'core',
             title: 'Home Assistant',
             description: 'Helyi lámpák, kapcsolók, jelenetek és szenzorok vezérlése LAN-on keresztül.',
-            alt: 'Az Orbit Home Assistant helyi hálózati vezérlőkártya animált bemutatója',
+            alt: 'A Ctrl Space Home Assistant helyi hálózati vezérlőkártya animált bemutatója',
           },
           {
             id: 'calendar',
             category: 'productivity',
             title: 'Naptár & Égbolt',
             description: 'Évszakos háttér, stabil 6 hetes nézet, ünnepnapok és napirend.',
-            alt: 'Az Orbit naptár kártya animált bemutatója',
+            alt: 'A Ctrl Space naptár kártya animált bemutatója',
           },
           {
             id: 'weather',
             category: 'productivity',
             title: 'Időjárás & Levegőminőség',
             description: 'Animált időjárási körülmények, óránkénti sávok, pollen és esőriasztás.',
-            alt: 'Az Orbit időjárás kártya animált bemutatója',
+            alt: 'A Ctrl Space időjárás kártya animált bemutatója',
           },
           {
             id: 'clipboard',
             category: 'productivity',
             title: 'Vágólap Előzmények',
             description: 'Natív Wayland szöveg- és kép-előzmények rácsban, kitűzéssel és azonnali kereséssel.',
-            alt: 'Az Orbit Wayland vágólap előzmények kártya animált bemutatója',
+            alt: 'A Ctrl Space Wayland vágólap előzmények kártya animált bemutatója',
           },
           {
             id: 'recentfiles',
             category: 'productivity',
             title: 'Legutóbbi Fájlok',
             description: 'Offline gyorspolc a legutóbbi dokumentumokhoz, letöltésekhez és képernyőképekhez.',
-            alt: 'Az Orbit offline Legutóbbi fájlok kártya animált bemutatója',
+            alt: 'A Ctrl Space offline Legutóbbi fájlok kártya animált bemutatója',
           },
           {
             id: 'tasks',
             category: 'productivity',
             title: 'Feladatok & Listák',
             description: 'Kipipálási animációk Evolution Data Server szinkronnal.',
-            alt: 'Az Orbit feladatlista kártya animált bemutatója',
+            alt: 'A Ctrl Space feladatlista kártya animált bemutatója',
           },
           {
             id: 'habits',
             category: 'productivity',
             title: 'Szokások',
             description: 'Napi pipálható rutinok sorozatokkal (streak), 7 napos előzménnyel és gyors hozzáadással.',
-            alt: 'Az Orbit Szokások követő kártya animált bemutatója',
+            alt: 'A Ctrl Space Szokások követő kártya animált bemutatója',
           },
           {
             id: 'clocks',
             category: 'productivity',
             title: 'Órák, Időzítők & Ébresztők',
             description: 'Világórák, élő nevesített időzítők és ismétlődő ébresztők.',
-            alt: 'Az Orbit órák és időzítők kártya animált bemutatója',
+            alt: 'A Ctrl Space órák és időzítők kártya animált bemutatója',
           },
           {
             id: 'notes',
             category: 'productivity',
             title: 'Gyorsjegyzet',
             description: 'Automatikusan mentett jegyzettömb interaktív markdown listákkal.',
-            alt: 'Az Orbit gyorsjegyzet kártya animált bemutatója',
+            alt: 'A Ctrl Space gyorsjegyzet kártya animált bemutatója',
           },
           {
             id: 'system',
             category: 'dev',
             title: 'Rendszermonitor',
             description: 'Élő CPU- és hálózati görbék, GPU szenzorok, hőmérsékletek és lemezek.',
-            alt: 'Az Orbit rendszermonitor kártya animált bemutatója',
+            alt: 'A Ctrl Space rendszermonitor kártya animált bemutatója',
           },
           {
             id: 'usage',
             category: 'dev',
             title: 'AI Asszisztens Használat',
             description: 'Munkamenet és heti limitek, tempójelző és 24 órás görbe (Claude, Codex, Antigravity).',
-            alt: 'Az Orbit AI asszisztens használati kártya animált bemutatója',
+            alt: 'A Ctrl Space AI asszisztens használati kártya animált bemutatója',
           },
           {
             id: 'git',
             category: 'dev',
             title: 'Git Projektek',
             description: 'Ágak (branch), módosított fájlok és ahead/behind számlálók helyi repókban.',
-            alt: 'Az Orbit Git projektek repófigyelő kártya animált bemutatója',
+            alt: 'A Ctrl Space Git projektek repófigyelő kártya animált bemutatója',
           },
           {
             id: 'uptime',
             category: 'dev',
             title: 'Uptime & Ping',
             description: 'HTTP státuszkódok és valós idejű válaszidő (latency) a szervereidhez és weboldalaidhoz.',
-            alt: 'Az Orbit Uptime és Ping monitorozó kártya animált bemutatója',
+            alt: 'A Ctrl Space Uptime és Ping monitorozó kártya animált bemutatója',
           },
           {
             id: 'backups',
             category: 'dev',
             title: 'Mentések & Pillanatképek',
             description: 'Timeshift, Snapper és systemd backup időzítők állapota egy pillantásra.',
-            alt: 'Az Orbit Mentések és pillanatképek kártya animált bemutatója',
+            alt: 'A Ctrl Space Mentések és pillanatképek kártya animált bemutatója',
           },
           {
             id: 'tailscale',
             category: 'dev',
             title: 'Tailscale',
             description: 'Tailnet állapot, eszközlista, exit node választás és egykattintásos SSH.',
-            alt: 'Az Orbit Tailscale hálózat és exit node kártya animált bemutatója',
+            alt: 'A Ctrl Space Tailscale hálózat és exit node kártya animált bemutatója',
           },
           {
             id: 'docker',
             category: 'dev',
             title: 'Docker Compose',
             description: 'Futó Compose stackek és egykattintásos konténer indítás/leállítás.',
-            alt: 'Az Orbit Docker Compose kártya animált bemutatója',
+            alt: 'A Ctrl Space Docker Compose kártya animált bemutatója',
           },
           {
             id: 'services',
             category: 'dev',
             title: 'systemd Szolgáltatások',
             description: 'Élő állapot, start/stop/restart vezérlők és gyors naplónézet.',
-            alt: 'Az Orbit systemd szolgáltatáskezelő animált bemutatója',
+            alt: 'A Ctrl Space systemd szolgáltatáskezelő animált bemutatója',
           },
           {
             id: 'ssh',
             category: 'dev',
             title: 'SSH Hosztok',
             description: 'Mentett SSH célpontok egykattintásos terminál-indítással.',
-            alt: 'Az Orbit SSH hosztok kártya animált bemutatója',
+            alt: 'A Ctrl Space SSH hosztok kártya animált bemutatója',
           },
           {
             id: 'ports',
             category: 'dev',
             title: 'Nyitott Portok',
             description: 'Figyelő TCP/UDP portok és a hozzájuk tartozó folyamatok élőben.',
-            alt: 'Az Orbit nyitott portok kártya animált bemutatója',
+            alt: 'A Ctrl Space nyitott portok kártya animált bemutatója',
           },
         ],
       },
@@ -1330,25 +1334,25 @@ export const translations: Record<Lang, TranslationSchema> = {
             id: 'new-panel-settings',
             title: 'Minden panel ikon külön állítható',
             description: 'Ki, ha aktív, vagy mindig látszik — minden jelzőre és minden csempe ikonjára, akkor is, ha a kártyája nincs használatban. A sorrendet a beállítások előképén, húzással adod meg.',
-            alt: 'Animált demó az Orbit panel beállításairól: az óra előre húzva a panel előképén, az értesítések és a kamera kikapcsolva, a mikrofon mindig látszik',
+            alt: 'Animált demó a Ctrl Space panel beállításairól: az óra előre húzva a panel előképén, az értesítések és a kamera kikapcsolva, a mikrofon mindig látszik',
           },
           {
             id: 'new-icon-popup',
             title: 'Jobb klikk az ikonra: csak az ő kártyája',
             description: 'Bluetooth, hang, AI használat, pomodoro: csak az, amiért jöttél, és mellékattintásra bezárul. Képernyőkép, színválasztó vagy OCR ikonon a jobb klikk azonnal el is indítja.',
-            alt: 'Animált demó: jobb klikk a fejhallgató, a hangerő, az AI használat és a pomodoro ikonra a COSMIC panelen, mindegyik csak a saját Orbit oldalát vagy kártyáját nyitja',
+            alt: 'Animált demó: jobb klikk a fejhallgató, a hangerő, az AI használat és a pomodoro ikonra a COSMIC panelen, mindegyik csak a saját Ctrl Space oldalát vagy kártyáját nyitja',
           },
           {
             id: 'new-tasks-tree',
             title: 'Feladatok fa szerkezetben',
             description: 'Hozz létre csoportokat, húzd beléjük és egymás alá a feladatokat, egy kattintással csukd össze őket. A Google és Nextcloud feladatlisták maguktól csoportként jelennek meg.',
-            alt: 'Animált demó az Orbit feladat kártyájáról: csoport létrehozása, feladatok behúzása és egymás alá rendezése, második csoport, összecsukás',
+            alt: 'Animált demó a Ctrl Space feladat kártyájáról: csoport létrehozása, feladatok behúzása és egymás alá rendezése, második csoport, összecsukás',
           },
           {
             id: 'new-panel-always',
             title: 'Mindig ott van, halványan, ha épp nincs mit mutatni',
             description: 'A „mindig látszik” ikon megtartja a helyét, és elhalványul, amíg nincs mögötte esemény, így a panel nem ugrál, ahogy az ikonok jönnek-mennek.',
-            alt: 'Animált demó az Orbit panel gombjáról: az ikonok alapállapotban, majd a kamera, mikrofon, pomodoro és néhány csempe mindig látszó, halvány ikonnal',
+            alt: 'Animált demó a Ctrl Space panel gombjáról: az ikonok alapállapotban, majd a kamera, mikrofon, pomodoro és néhány csempe mindig látszó, halvány ikonnal',
           },
         ],
         moreTitle: 'Még a 2.4.0-ban',
@@ -1371,35 +1375,39 @@ export const translations: Record<Lang, TranslationSchema> = {
       },
       faq: {
         eyebrow: 'GYIK',
-        title: 'Orbit: kérdések és válaszok',
-        subtitle: 'Röviden: mi az Orbit, hol fut, és hogyan telepítheted.',
+        title: 'Ctrl Space: kérdések és válaszok',
+        subtitle: 'Röviden: mi a Ctrl Space, hol fut, és hogyan telepítheted.',
         items: [
           {
-            q: 'Mi az Orbit?',
-            a: 'Az Orbit (cosmic-ext-applet-orbit) ingyenes, nyílt forráskódú gyorsbeállítási és vezérlőközpont applet a COSMIC asztali környezethez Linuxon. Egyetlen panel-popupban adja a gyorskapcsolókat, a hangerő- és fényerő-csúszkákat, a naptárat, az időjárást, az értesítéseket, a médiavezérlést, a feladatokat és a fejlesztői kártyákat — te döntöd el, mi látszik és milyen sorrendben.',
+            q: 'Mi a Ctrl Space?',
+            a: 'A Ctrl Space (cosmic-ext-applet-ctrl-space) ingyenes, nyílt forráskódú gyorsbeállítási és vezérlőközpont applet a COSMIC asztali környezethez Linuxon. Egyetlen panel-popupban adja a gyorskapcsolókat, a hangerő- és fényerő-csúszkákat, a naptárat, az időjárást, az értesítéseket, a médiavezérlést, a feladatokat és a fejlesztői kártyákat — te döntöd el, mi látszik és milyen sorrendben.',
           },
           {
-            q: 'Ki készíti az Orbitot?',
-            a: 'Az Orbitot Hánzs Dániel (danielhanzs) írja, aki full-stack web-, hibrid mobil- és natív fejlesztő. Nem hivatalos közösségi projekt: a COSMIC a System76 védjegye, az Orbitot nem a System76 készíti és nem is támogatja.',
+            q: 'Orbit volt a Ctrl Space régi neve?',
+            a: 'Igen. A 2.4-es verzióig Orbit (cosmic-ext-applet-orbit) volt a neve. Frissítéskor megmaradnak a beállításaid és a helye a panelen, és mostantól Ctrl+Space-szel bárhonnan megnyitható.',
           },
           {
-            q: 'Ingyenes az Orbit?',
-            a: 'Igen. Az Orbit ingyenes és nyílt forráskódú, GNU GPL-3.0 licenc alatt, fiók, reklám és fizetős csomag nélkül. A fejlesztést GitHub Sponsors és Ko-fi támogatások segítik.',
+            q: 'Ki készíti a Ctrl Space-t?',
+            a: 'A Ctrl Space-t Hánzs Dániel (danielhanzs) írja, aki full-stack web-, hibrid mobil- és natív fejlesztő. Nem hivatalos közösségi projekt: a COSMIC a System76 védjegye, a Ctrl Space-t nem a System76 készíti és nem is támogatja.',
+          },
+          {
+            q: 'Ingyenes a Ctrl Space?',
+            a: 'Igen. A Ctrl Space ingyenes és nyílt forráskódú, GNU GPL-3.0 licenc alatt, fiók, reklám és fizetős csomag nélkül. A fejlesztést GitHub Sponsors és Ko-fi támogatások segítik.',
           },
           {
             q: 'Milyen asztali környezeten és disztribúción fut?',
-            a: 'Az Orbithoz COSMIC 1.11 vagy újabb kell Wayland alatt: Pop!_OS, vagy bármely más Linux disztribúció, amelyre a COSMIC telepítve van. COSMIC panel applet, ezért GNOME-on és KDE Plasmán nem fut.',
+            a: 'A Ctrl Space-hez COSMIC 1.11 vagy újabb kell Wayland alatt: Pop!_OS, vagy bármely más Linux disztribúció, amelyre a COSMIC telepítve van. COSMIC panel applet, ezért GNOME-on és KDE Plasmán nem fut.',
           },
           {
-            q: 'Hogyan telepíthetem az Orbitot?',
-            a: 'Nyisd meg a COSMIC Store-t, keress rá az Orbitra az Applets alatt, és kattints a Telepítésre, majd add hozzá a panelhez: COSMIC Settings → Desktop → Panel → Applets → Add applet → Orbit. Forrásból is fordítható Rust 1.93 vagy újabb verzióval, a tárolóban lévő ./install.sh futtatásával.',
+            q: 'Hogyan telepíthetem a Ctrl Space-t?',
+            a: 'Nyisd meg a COSMIC Store-t, keress rá a Ctrl Space-re az Applets alatt, és kattints a Telepítésre, majd add hozzá a panelhez: COSMIC Settings → Desktop → Panel → Applets → Add applet → Ctrl Space. Forrásból is fordítható Rust 1.93 vagy újabb verzióval, a tárolóban lévő ./install.sh futtatásával.',
           },
           {
-            q: 'Mi az újdonság az Orbit 2.4.0-ban?',
+            q: 'Mi az újdonság a Ctrl Space 2.4.0-ban?',
             a: 'A 2026. december 17-én megjelent 2.4.0 ikononként állítható panel láthatóságot hoz (ki, ha aktív, mindig látszik) húzással rendezhető előképpel, jobb klikkes saját popupot minden panel ikonhoz, csoportokat és húzható fa szerkezetet a feladatoknak (a feladatlisták csoportként jelennek meg), görgethető és rendezhető feladat kártyát, valamint javítást a teljes képernyős elrendezéshez felső panel és dokk mellett.',
           },
           {
-            q: 'Mit küld az Orbit az internetre?',
+            q: 'Mit küld a Ctrl Space az internetre?',
             a: 'Csak az időjárás megy ki a hálózatra: az Open-Meteo megkapja a kiválasztott helyeket az előrejelzéshez és a levegőminőséghez, fiók nélkül. Az értesítések, jegyzetek, ébresztők, csempék és szkriptek a gépeden maradnak.',
           },
           {
@@ -1407,8 +1415,8 @@ export const translations: Record<Lang, TranslationSchema> = {
             a: 'Igen. A naptárak és feladatlisták az Evolution Data Serveren és a GNOME Online Accounts-on keresztül érkeznek, így az ott beállított fiókok megjelennek a naptár és a feladat kártyán, a kipipált feladat pedig visszaíródik a fiókba.',
           },
           {
-            q: 'Hány nyelven érhető el az Orbit?',
-            a: 'Az Orbit 76 nyelvre van lefordítva Project Fluenttel, a dátumok és számok a régió formátumában jelennek meg.',
+            q: 'Hány nyelven érhető el a Ctrl Space?',
+            a: 'A Ctrl Space 76 nyelvre van lefordítva Project Fluenttel, a dátumok és számok a régió formátumában jelennek meg.',
           },
         ],
       },
@@ -1433,7 +1441,7 @@ export const translations: Record<Lang, TranslationSchema> = {
             tag: 'Asztali Widgetek',
             title: 'Asztalra Rögzíthető Stackek & Layout Editor',
             description:
-              'Rögzíts bármilyen beépített vagy script kártyát a COSMIC asztalra a Settings → Desktop menüben vagy a cosmic-ext-applet-orbit --widgets --edit paranccsal.',
+              'Rögzíts bármilyen beépített vagy script kártyát a COSMIC asztalra a Settings → Desktop menüben vagy a cosmic-ext-applet-ctrl-space --widgets --edit paranccsal.',
             bullets: [
               'GPU-gyorsított drag-and-drop Layout Editor szomszéd- és él-igazítással, szélesség-állítással',
               'Elnevezett Widget profilok (pl. Munka vs. Otthon) kézi vagy Scene-alapú automatikus váltással',
@@ -1448,7 +1456,7 @@ export const translations: Record<Lang, TranslationSchema> = {
             bullets: [
               'Nyitott ablakok kártya élő előnézetekkel, soronként 1–5 oszlopban (fókusz vagy bezárás)',
               'Natív Wayland vágólap-előzmények szöveghez és képekhez, kitűzéssel és jelszókezelő-szűréssel',
-              'Teljes billentyűs navigáció (Tab, Ctrl+N/P/J/K), opcionális Super gomb és testreszabható animációk',
+              'Ctrl+Space-szel bárhonnan megnyílik; teljes billentyűs navigáció (Tab, Ctrl+N/P/J/K) és testreszabható animációk',
             ],
           },
           {
@@ -1495,9 +1503,9 @@ export const translations: Record<Lang, TranslationSchema> = {
         cosmicStoreDesc:
           'COSMIC 1.11 vagy újabb verzió szükséges. Opcionális csomagok (ddcutil, Docker, libvirt, gamemode, tesseract-ocr, tailscale, evolution-data-server) extra kártyákat nyitnak meg.',
         cosmicStoreSteps: [
-          'Nyisd meg a COSMIC Store-t, keress rá az "Orbit" névre az Applets alatt, és kattints a Telepítésre.',
-          'COSMIC Settings → Desktop → Panel → Applets → Add applet → Orbit.',
-          'Opcionális gyorsbillentyű: állítsd be a cosmic-ext-applet-orbit --toggle parancsot.',
+          'Nyisd meg a COSMIC Store-t, keress rá az "Ctrl Space" névre az Applets alatt, és kattints a Telepítésre.',
+          'COSMIC Settings → Desktop → Panel → Applets → Add applet → Ctrl Space.',
+          'Ctrl+Space-szel bárhonnan megnyílik, ezt első induláskor beállítja; más billentyűkhöz a cosmic-ext-applet-ctrl-space --toggle parancsot kösd be.',
         ],
         sourceTitle: 'Fordítás forrásból',
         sourceDesc: 'Telepítsd a függőségeket Debian/Ubuntu alatt, majd futtasd a telepítőt:',
@@ -1505,25 +1513,25 @@ export const translations: Record<Lang, TranslationSchema> = {
         copiedLabel: 'Másolva!',
         fullDocsText:
           'Hibaelhárítást, fordítási útmutatót vagy teljes dokumentációt keresel?',
-        fullDocsCta: 'Tovább az orbit.dhanzs.dev oldalra',
+        fullDocsCta: 'Tovább a ctrlspace.dhanzs.dev oldalra',
       },
       architecture: {
         title: 'Technikai Adatok',
         items: [
-          { label: 'Legújabb kiadás', value: 'v2.4.0 · 2026-12-17' },
+          { label: 'Legújabb kiadás', value: 'v2.4.1 · 2026-12-18' },
           { label: 'Nyelv', value: 'Rust (1.93+)' },
           { label: 'Környezet', value: 'COSMIC / libcosmic (Wayland)' },
           { label: 'Honosítás', value: 'Project Fluent (.ftl)' },
           { label: 'Terjesztés', value: 'COSMIC Store / Flatpak / Forrás' },
           { label: 'Licenc', value: 'GNU GPL-3.0' },
-          { label: 'Hivatalos oldal', value: 'orbit.dhanzs.dev' },
+          { label: 'Hivatalos oldal', value: 'ctrlspace.dhanzs.dev' },
         ],
       },
       supportBanner: {
-        title: 'Hasznos az Orbit a COSMIC asztalodon?',
+        title: 'Hasznos a Ctrl Space a COSMIC asztalodon?',
         description:
-          'Látogasd meg az Orbit hivatalos weboldalát a frissítésekért, adj csillagot GitHubon, vagy támogasd a folyamatos fejlesztést.',
-        websiteCta: 'orbit.dhanzs.dev',
+          'Látogasd meg a Ctrl Space hivatalos weboldalát a frissítésekért, adj csillagot GitHubon, vagy támogasd a folyamatos fejlesztést.',
+        websiteCta: 'ctrlspace.dhanzs.dev',
         sponsorsCta: 'GitHub Sponsors',
         kofiCta: 'Ko-fi',
       },
@@ -1620,15 +1628,15 @@ export const translations: Record<Lang, TranslationSchema> = {
       items: [
         {
           q: 'Ki az a Hánzs Dániel?',
-          a: 'Hánzs Dániel (GitHubon danielhanzs) full-stack web-, hibrid mobil- és natív szoftverfejlesztő, aki teljes termékeket épít az elejétől a végéig: backend API-kat, webes felületeket, többplatformos mobilappokat és Linux asztali szoftvereket. Ő az Orbit, a COSMIC asztalhoz készült nyílt forráskódú gyorsbeállítási applet szerzője.',
+          a: 'Hánzs Dániel (GitHubon danielhanzs) full-stack web-, hibrid mobil- és natív szoftverfejlesztő, aki teljes termékeket épít az elejétől a végéig: backend API-kat, webes felületeket, többplatformos mobilappokat és Linux asztali szoftvereket. Ő a Ctrl Space, a COSMIC asztalhoz készült nyílt forráskódú gyorsbeállítási applet szerzője.',
         },
         {
           q: 'Mi a dhanzs.dev?',
-          a: 'A dhanzs.dev Hánzs Dániel portfóliója és open-source központja. Bemutatja a projektjeit — Orbit, kolleraggregat.hu, cosmic-flatpak és ts-required-decorator — a forráskódjukra mutató linkekkel, és a munka támogatásának módjaival.',
+          a: 'A dhanzs.dev Hánzs Dániel portfóliója és open-source központja. Bemutatja a projektjeit — Ctrl Space, kolleraggregat.hu, cosmic-flatpak és ts-required-decorator — a forráskódjukra mutató linkekkel, és a munka támogatásának módjaival.',
         },
         {
-          q: 'Mi az Orbit?',
-          a: 'Az Orbit (cosmic-ext-applet-orbit) ingyenes, GPL-3.0 licencű gyorsbeállítási és vezérlőközpont applet a COSMIC asztalhoz, Rustban írva. Egyetlen panel-popupban adja a csempéket, csúszkákat, a naptárat, az időjárást, az értesítéseket, a feladatokat és a fejlesztői kártyákat. A legújabb verzió a 2.4.0, saját oldala az orbit.dhanzs.dev.',
+          q: 'Mi a Ctrl Space?',
+          a: 'A Ctrl Space (cosmic-ext-applet-ctrl-space) ingyenes, GPL-3.0 licencű gyorsbeállítási és vezérlőközpont applet a COSMIC asztalhoz, Rustban írva. Egyetlen panel-popupban adja a csempéket, csúszkákat, a naptárat, az időjárást, az értesítéseket, a feladatokat és a fejlesztői kártyákat. A legújabb verzió a 2.4.1, saját oldala a ctrlspace.dhanzs.dev.',
         },
         {
           q: 'Milyen technológiákkal dolgozik?',
@@ -1653,7 +1661,7 @@ export const translations: Record<Lang, TranslationSchema> = {
       title: 'Letértél a pályáról',
       description: 'A keresett oldal elmozdult a pályájáról vagy nem létezik.',
       backHome: 'Vissza a dhanzs.dev főoldalra',
-      exploreOrbit: 'Orbit megtekintése',
+      exploreCtrlSpace: 'Ctrl Space megtekintése',
     },
   },
 };

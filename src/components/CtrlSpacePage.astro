@@ -1,11 +1,11 @@
 ---
 import { Image } from 'astro:assets';
-import dropdownImg from '../assets/orbit/dropdown.png';
-import islandsImg from '../assets/orbit/islands.png';
-import settingsImg from '../assets/orbit/settings.png';
-import desktopSettingsImg from '../assets/orbit/desktop-settings.png';
-import profilesSettingsImg from '../assets/orbit/profiles-settings.png';
-import columnsImg from '../assets/orbit/columns.png';
+import dropdownImg from '../assets/ctrl-space/dropdown.png';
+import islandsImg from '../assets/ctrl-space/islands.png';
+import settingsImg from '../assets/ctrl-space/settings.png';
+import desktopSettingsImg from '../assets/ctrl-space/desktop-settings.png';
+import profilesSettingsImg from '../assets/ctrl-space/profiles-settings.png';
+import columnsImg from '../assets/ctrl-space/columns.png';
 import type { Lang } from '../i18n/translations';
 import { getLocalizedPath, getTranslations } from '../i18n/utils';
 import { SOCIAL_LINKS } from '../data/projects';
@@ -38,12 +38,12 @@ const newClipSizes = {
 const sourceInstallSnippet = `sudo apt install build-essential pkg-config libxkbcommon-dev libwayland-dev \\
     pulseaudio-utils curl git
 
-git clone https://github.com/danielhanzs/cosmic-ext-applet-orbit.git
-cd cosmic-ext-applet-orbit
+git clone https://github.com/danielhanzs/cosmic-ext-applet-ctrl-space.git
+cd cosmic-ext-applet-ctrl-space
 ./install.sh`;
 ---
 
-<!-- ORBIT HERO -->
+<!-- CTRL SPACE HERO -->
 <section class="relative overflow-hidden border-b border-[var(--border-subtle)] py-14 sm:py-20">
   <canvas
     data-orbital-canvas
@@ -57,12 +57,12 @@ cd cosmic-ext-applet-orbit
       <ol class="flex items-center gap-2 text-xs font-medium text-[var(--text-muted)]">
         <li>
           <a href={homePath} class="transition-colors hover:text-[var(--accent-text)]">
-            {t.orbitPage.breadcrumbHome}
+            {t.ctrlSpacePage.breadcrumbHome}
           </a>
         </li>
         <li aria-hidden="true">/</li>
         <li aria-current="page" class="text-[var(--text-primary)]">
-          {t.orbitPage.breadcrumbCurrent}
+          {t.ctrlSpacePage.breadcrumbCurrent}
         </li>
       </ol>
     </nav>
@@ -71,18 +71,18 @@ cd cosmic-ext-applet-orbit
       <div class="lg:col-span-7">
         <div class="flex items-center gap-4">
           <img
-            src="/images/orbit/icon.svg"
-            alt="Orbit icon"
+            src="/images/ctrl-space/icon.svg"
+            alt="Ctrl Space icon"
             width="64"
             height="64"
             class="h-16 w-16 rounded-2xl border border-[var(--border-strong)] bg-purple-950/50 p-2 shadow-lg"
           />
           <div>
             <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)]">
-              {t.orbitPage.eyebrow}
+              {t.ctrlSpacePage.eyebrow}
             </p>
             <div class="mt-1.5 flex flex-wrap gap-1.5">
-              {t.orbitPage.badges.map((badge) => (
+              {t.ctrlSpacePage.badges.map((badge) => (
                 <span class="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-0.5 font-mono text-xs text-[var(--text-secondary)]">
                   {badge}
                 </span>
@@ -94,42 +94,42 @@ cd cosmic-ext-applet-orbit
         <h1
           class="mt-6 font-display text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl"
         >
-          {t.orbitPage.title}
+          {t.ctrlSpacePage.title}
         </h1>
 
         <p
           class="mt-4 text-lg leading-relaxed text-[var(--text-secondary)]"
         >
-          {t.orbitPage.tagline}
+          {t.ctrlSpacePage.tagline}
         </p>
 
         <div
           class="mt-5 rounded-2xl border border-[var(--border-strong)] bg-purple-500/10 px-4 py-3 text-sm text-[var(--text-secondary)]"
         >
-          <p>{t.orbitPage.dedicatedSiteNotice}</p>
-          <p class="mt-1 text-xs text-[var(--text-muted)]">{t.orbitPage.disclaimer}</p>
+          <p>{t.ctrlSpacePage.dedicatedSiteNotice}</p>
+          <p class="mt-1 text-xs text-[var(--text-muted)]">{t.ctrlSpacePage.disclaimer}</p>
         </div>
 
         <div class="mt-7 flex flex-wrap items-center gap-3.5">
           <a
-            href={SOCIAL_LINKS.orbitWebsite}
+            href={SOCIAL_LINKS.ctrlSpaceWebsite}
             target="_blank"
             rel="noopener noreferrer"
             data-magnetic
             class="magnetic-btn btn-primary rounded-xl px-5 py-3 text-sm font-semibold"
           >
-            <span>{t.orbitPage.primaryWebsiteCta}</span>
+            <span>{t.ctrlSpacePage.primaryWebsiteCta}</span>
             <span aria-hidden="true">↗</span>
           </a>
 
           <a
-            href={SOCIAL_LINKS.orbitRepo}
+            href={SOCIAL_LINKS.ctrlSpaceRepo}
             target="_blank"
             rel="noopener noreferrer"
             data-magnetic
             class="magnetic-btn btn-secondary rounded-xl px-5 py-3 text-sm font-semibold"
           >
-            <span>{t.orbitPage.githubCta}</span>
+            <span>{t.ctrlSpacePage.githubCta}</span>
             <span aria-hidden="true">↗</span>
           </a>
 
@@ -139,7 +139,7 @@ cd cosmic-ext-applet-orbit
             rel="noopener noreferrer"
             class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3 text-sm font-semibold text-[var(--accent-text)] transition-colors hover:border-[var(--border-strong)]"
           >
-            <span>♥ {t.orbitPage.sponsorCta}</span>
+            <span>♥ {t.ctrlSpacePage.sponsorCta}</span>
             <span aria-hidden="true">↗</span>
           </a>
         </div>
@@ -155,16 +155,16 @@ cd cosmic-ext-applet-orbit
         >
           <div class="tilt-glare" aria-hidden="true"></div>
           <h2 class="font-display text-lg font-bold text-[var(--text-primary)]">
-            {t.orbitPage.architecture.title}
+            {t.ctrlSpacePage.architecture.title}
           </h2>
           <dl class="mt-4 divide-y divide-[var(--border-subtle)]">
-            {t.orbitPage.architecture.items.map((row) => (
+            {t.ctrlSpacePage.architecture.items.map((row) => (
               <div class="flex items-center justify-between gap-4 py-3 text-sm">
                 <dt class="text-[var(--text-muted)]">{row.label}</dt>
                 <dd class="text-right font-mono text-xs font-semibold text-[var(--text-primary)] sm:text-sm">
-                  {row.label.toLowerCase().includes('website') || row.value === 'orbit.dhanzs.dev' ? (
+                  {row.label.toLowerCase().includes('website') || row.value === 'ctrlspace.dhanzs.dev' ? (
                     <a
-                      href={SOCIAL_LINKS.orbitWebsite}
+                      href={SOCIAL_LINKS.ctrlSpaceWebsite}
                       target="_blank"
                       rel="noopener noreferrer"
                       class="text-[var(--accent-text)] hover:underline"
@@ -188,18 +188,18 @@ cd cosmic-ext-applet-orbit
 <section id="whats-new" class="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="whats-new-heading">
   <div data-reveal class="max-w-3xl">
     <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)]">
-      {t.orbitPage.whatsNew.eyebrow}
+      {t.ctrlSpacePage.whatsNew.eyebrow}
     </p>
     <h2 id="whats-new-heading" class="mt-2 font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
-      {t.orbitPage.whatsNew.title}
+      {t.ctrlSpacePage.whatsNew.title}
     </h2>
     <p class="mt-3 text-base text-[var(--text-secondary)]">
-      {t.orbitPage.whatsNew.subtitle}
+      {t.ctrlSpacePage.whatsNew.subtitle}
     </p>
   </div>
 
   <div class="mt-10 grid gap-5 md:grid-cols-2">
-    {t.orbitPage.whatsNew.items.map((item) => (
+    {t.ctrlSpacePage.whatsNew.items.map((item) => (
       <article
         data-glow-card
         class="glass-card glow-card flex flex-col justify-between rounded-2xl p-4"
@@ -207,14 +207,14 @@ cd cosmic-ext-applet-orbit
         <button
           type="button"
           data-lightbox-trigger
-          data-src={`/images/orbit/demos/${item.id}.webp`}
+          data-src={`/images/ctrl-space/demos/${item.id}.webp`}
           data-alt={item.alt}
           data-caption={`${item.title} — ${item.description}`}
-          aria-label={`${item.title}: ${t.orbitPage.whatsNew.zoomHint}`}
+          aria-label={`${item.title}: ${t.ctrlSpacePage.whatsNew.zoomHint}`}
           class="group relative block w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[#1c1c1c] text-left"
         >
           <img
-            src={`/images/orbit/demos/${item.id}.webp`}
+            src={`/images/ctrl-space/demos/${item.id}.webp`}
             alt={item.alt}
             width={newClipSizes[item.id][0]}
             height={newClipSizes[item.id][1]}
@@ -223,7 +223,7 @@ cd cosmic-ext-applet-orbit
             class="h-72 w-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02]"
           />
           <span class="absolute right-2.5 bottom-2.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface-solid)]/90 px-2 py-1 text-[11px] font-semibold text-[var(--text-primary)] opacity-90 backdrop-blur-md transition-opacity group-hover:opacity-100">
-            {t.orbitPage.whatsNew.zoomHint}
+            {t.ctrlSpacePage.whatsNew.zoomHint}
           </span>
         </button>
 
@@ -237,10 +237,10 @@ cd cosmic-ext-applet-orbit
 
   <div data-reveal data-glow-card class="glass-card glow-card mt-6 rounded-2xl p-6 sm:p-7">
     <h3 class="font-display text-xl font-bold text-[var(--text-primary)]">
-      {t.orbitPage.whatsNew.moreTitle}
+      {t.ctrlSpacePage.whatsNew.moreTitle}
     </h3>
     <ul class="mt-4 space-y-2">
-      {t.orbitPage.whatsNew.more.map((line) => (
+      {t.ctrlSpacePage.whatsNew.more.map((line) => (
         <li class="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]">
           <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-fuchsia-400" aria-hidden="true"></span>
           <span>{line}</span>
@@ -248,10 +248,10 @@ cd cosmic-ext-applet-orbit
       ))}
     </ul>
     <h3 class="mt-7 border-t border-[var(--border-subtle)] pt-6 font-display text-xl font-bold text-[var(--text-primary)]">
-      {t.orbitPage.whatsNew.previousTitle}
+      {t.ctrlSpacePage.whatsNew.previousTitle}
     </h3>
     <ul class="mt-4 space-y-2">
-      {t.orbitPage.whatsNew.previous.map((line) => (
+      {t.ctrlSpacePage.whatsNew.previous.map((line) => (
         <li class="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]">
           <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-purple-400" aria-hidden="true"></span>
           <span>{line}</span>
@@ -259,12 +259,12 @@ cd cosmic-ext-applet-orbit
       ))}
     </ul>
     <a
-      href={SOCIAL_LINKS.orbitChangelog}
+      href={SOCIAL_LINKS.ctrlSpaceChangelog}
       target="_blank"
       rel="noopener noreferrer"
       class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-text)] hover:underline"
     >
-      <span>{t.orbitPage.whatsNew.changelogCta}</span>
+      <span>{t.ctrlSpacePage.whatsNew.changelogCta}</span>
       <span aria-hidden="true">↗</span>
     </a>
   </div>
@@ -275,13 +275,13 @@ cd cosmic-ext-applet-orbit
   <div data-reveal class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
     <div class="max-w-2xl">
       <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)]">
-        {t.orbitPage.gallery.eyebrow}
+        {t.ctrlSpacePage.gallery.eyebrow}
       </p>
       <h2 id="gallery-heading" class="mt-2 font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
-        {t.orbitPage.gallery.title}
+        {t.ctrlSpacePage.gallery.title}
       </h2>
       <p class="mt-2 text-sm text-[var(--text-secondary)] sm:text-base">
-        {t.orbitPage.gallery.subtitle}
+        {t.ctrlSpacePage.gallery.subtitle}
       </p>
     </div>
 
@@ -318,9 +318,9 @@ cd cosmic-ext-applet-orbit
     </div>
   </div>
 
-  <div class="orbit-carousel-viewport mt-8" data-carousel-viewport>
-    <div class="orbit-carousel-track" data-carousel-track data-carousel-paused="false">
-      {t.orbitPage.gallery.items.map((item) => {
+  <div class="ctrl-space-carousel-viewport mt-8" data-carousel-viewport>
+    <div class="ctrl-space-carousel-track" data-carousel-track data-carousel-paused="false">
+      {t.ctrlSpacePage.gallery.items.map((item) => {
         const img = imageMap[item.id];
         return (
           <figure
@@ -336,7 +336,7 @@ cd cosmic-ext-applet-orbit
               data-src={img.src}
               data-alt={item.alt}
               data-caption={`${item.title} — ${item.caption}`}
-              aria-label={`${item.title}: ${t.orbitPage.gallery.zoomHint}`}
+              aria-label={`${item.title}: ${t.ctrlSpacePage.gallery.zoomHint}`}
               class="group relative block w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-code)] text-left"
             >
               <Image
@@ -347,7 +347,7 @@ cd cosmic-ext-applet-orbit
                 class="h-48 w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] sm:h-52"
               />
               <span class="absolute right-2.5 bottom-2.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface-solid)]/90 px-2 py-1 text-[11px] font-semibold text-[var(--text-primary)] opacity-90 backdrop-blur-md transition-opacity group-hover:opacity-100">
-                {t.orbitPage.gallery.zoomHint}
+                {t.ctrlSpacePage.gallery.zoomHint}
               </span>
             </button>
 
@@ -360,7 +360,7 @@ cd cosmic-ext-applet-orbit
       })}
 
       {/* Visual clone set for seamless infinite loop (hidden from screen readers & tab order) */}
-      {t.orbitPage.gallery.items.map((item, idx) => {
+      {t.ctrlSpacePage.gallery.items.map((item, idx) => {
         const img = imageMap[item.id];
         return (
           <figure
@@ -368,7 +368,7 @@ cd cosmic-ext-applet-orbit
             data-glow-card
             data-tilt-card
             data-tilt-max="4"
-            class="orbit-carousel-clone glass-card glow-card tilt-card flex w-[300px] shrink-0 flex-col justify-between rounded-2xl p-4 sm:w-[370px] lg:w-[410px]"
+            class="ctrl-space-carousel-clone glass-card glow-card tilt-card flex w-[300px] shrink-0 flex-col justify-between rounded-2xl p-4 sm:w-[370px] lg:w-[410px]"
           >
             <div class="tilt-glare" aria-hidden="true"></div>
             <button
@@ -385,7 +385,7 @@ cd cosmic-ext-applet-orbit
                 class="h-48 w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] sm:h-52"
               />
               <span class="absolute right-2.5 bottom-2.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface-solid)]/90 px-2 py-1 text-[11px] font-semibold text-[var(--text-primary)] opacity-90 backdrop-blur-md transition-opacity group-hover:opacity-100">
-                {t.orbitPage.gallery.zoomHint}
+                {t.ctrlSpacePage.gallery.zoomHint}
               </span>
             </button>
 
@@ -405,19 +405,19 @@ cd cosmic-ext-applet-orbit
   <div data-reveal class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
     <div class="max-w-2xl">
       <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)]">
-        {t.orbitPage.demos.eyebrow}
+        {t.ctrlSpacePage.demos.eyebrow}
       </p>
       <h2 id="demos-heading" class="mt-2 font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
-        {t.orbitPage.demos.title}
+        {t.ctrlSpacePage.demos.title}
       </h2>
       <p class="mt-3 text-base text-[var(--text-secondary)]">
-        {t.orbitPage.demos.subtitle}
+        {t.ctrlSpacePage.demos.subtitle}
       </p>
     </div>
 
     <!-- Category filters -->
-    <div class="flex flex-wrap gap-2" role="group" aria-label={t.orbitPage.demos.title}>
-      {t.orbitPage.demos.categories.map((cat, idx) => (
+    <div class="flex flex-wrap gap-2" role="group" aria-label={t.ctrlSpacePage.demos.title}>
+      {t.ctrlSpacePage.demos.categories.map((cat, idx) => (
         <button
           type="button"
           data-demo-filter={cat.id}
@@ -436,7 +436,7 @@ cd cosmic-ext-applet-orbit
   </div>
 
   <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-    {t.orbitPage.demos.items.map((demo) => (
+    {t.ctrlSpacePage.demos.items.map((demo) => (
       <article
         data-demo-card
         data-demo-category={demo.category}
@@ -449,21 +449,21 @@ cd cosmic-ext-applet-orbit
         <button
           type="button"
           data-lightbox-trigger
-          data-src={`/images/orbit/demos/${demo.id}.webp`}
+          data-src={`/images/ctrl-space/demos/${demo.id}.webp`}
           data-alt={demo.alt}
           data-caption={`${demo.title} — ${demo.description}`}
-          aria-label={`${demo.title}: ${t.orbitPage.demos.zoomHint}`}
+          aria-label={`${demo.title}: ${t.ctrlSpacePage.demos.zoomHint}`}
           class="group relative block w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-code)] text-left"
         >
           <img
-            src={`/images/orbit/demos/${demo.id}.webp`}
+            src={`/images/ctrl-space/demos/${demo.id}.webp`}
             alt={demo.alt}
             loading="lazy"
             decoding="async"
             class="h-60 w-full object-contain p-3 transition-transform duration-300 group-hover:scale-[1.02]"
           />
           <span class="absolute right-2.5 bottom-2.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface-solid)]/90 px-2 py-1 text-[11px] font-semibold text-[var(--text-primary)] opacity-90 backdrop-blur-md transition-opacity group-hover:opacity-100">
-            {t.orbitPage.demos.zoomHint}
+            {t.ctrlSpacePage.demos.zoomHint}
           </span>
         </button>
 
@@ -480,18 +480,18 @@ cd cosmic-ext-applet-orbit
 <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="features-heading">
   <div data-reveal class="max-w-2xl">
     <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)]">
-      {t.orbitPage.features.eyebrow}
+      {t.ctrlSpacePage.features.eyebrow}
     </p>
     <h2 id="features-heading" class="mt-2 font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
-      {t.orbitPage.features.title}
+      {t.ctrlSpacePage.features.title}
     </h2>
     <p class="mt-3 text-base text-[var(--text-secondary)]">
-      {t.orbitPage.features.subtitle}
+      {t.ctrlSpacePage.features.subtitle}
     </p>
   </div>
 
   <div class="mt-10 grid gap-6 md:grid-cols-2">
-    {t.orbitPage.features.cards.map((card, idx) => (
+    {t.ctrlSpacePage.features.cards.map((card, idx) => (
       <article
         data-reveal
         data-reveal-delay={String(idx * 60)}
@@ -530,26 +530,26 @@ cd cosmic-ext-applet-orbit
 <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="install-heading">
   <div data-reveal class="max-w-2xl">
     <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)]">
-      {t.orbitPage.install.eyebrow}
+      {t.ctrlSpacePage.install.eyebrow}
     </p>
     <h2 id="install-heading" class="mt-2 font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
-      {t.orbitPage.install.title}
+      {t.ctrlSpacePage.install.title}
     </h2>
     <p class="mt-3 text-base text-[var(--text-secondary)]">
-      {t.orbitPage.install.subtitle}
+      {t.ctrlSpacePage.install.subtitle}
     </p>
   </div>
 
   <div class="mt-10 grid gap-6 lg:grid-cols-12">
     <div data-reveal class="glass-card glow-card rounded-2xl p-6 lg:col-span-5" data-glow-card>
       <h3 class="font-display text-xl font-bold text-[var(--text-primary)]">
-        {t.orbitPage.install.cosmicStoreTitle}
+        {t.ctrlSpacePage.install.cosmicStoreTitle}
       </h3>
       <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-        {t.orbitPage.install.cosmicStoreDesc}
+        {t.ctrlSpacePage.install.cosmicStoreDesc}
       </p>
       <ol class="mt-5 space-y-3">
-        {t.orbitPage.install.cosmicStoreSteps.map((step, i) => (
+        {t.ctrlSpacePage.install.cosmicStoreSteps.map((step, i) => (
           <li class="flex items-start gap-3 text-sm text-[var(--text-secondary)]">
             <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent-solid)] font-mono text-xs font-bold text-white">
               {i + 1}
@@ -564,37 +564,37 @@ cd cosmic-ext-applet-orbit
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 class="font-display text-xl font-bold text-[var(--text-primary)]">
-            {t.orbitPage.install.sourceTitle}
+            {t.ctrlSpacePage.install.sourceTitle}
           </h3>
           <p class="mt-1 text-sm text-[var(--text-secondary)]">
-            {t.orbitPage.install.sourceDesc}
+            {t.ctrlSpacePage.install.sourceDesc}
           </p>
         </div>
         <button
           type="button"
-          data-copy-target="orbit-install-cmd"
-          data-copy-label={t.orbitPage.install.copyLabel}
-          data-copied-label={t.orbitPage.install.copiedLabel}
+          data-copy-target="ctrl-space-install-cmd"
+          data-copy-label={t.ctrlSpacePage.install.copyLabel}
+          data-copied-label={t.ctrlSpacePage.install.copiedLabel}
           class="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-text)] transition-colors hover:bg-purple-500/20"
         >
-          <span data-copy-text>{t.orbitPage.install.copyLabel}</span>
+          <span data-copy-text>{t.ctrlSpacePage.install.copyLabel}</span>
         </button>
       </div>
 
       <pre
-        id="orbit-install-cmd"
+        id="ctrl-space-install-cmd"
         class="mt-4 overflow-x-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-code)] p-4 font-mono text-xs leading-relaxed text-[var(--text-primary)]"
       ><code>{sourceInstallSnippet}</code></pre>
 
       <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4 text-sm">
-        <span class="text-[var(--text-secondary)]">{t.orbitPage.install.fullDocsText}</span>
+        <span class="text-[var(--text-secondary)]">{t.ctrlSpacePage.install.fullDocsText}</span>
         <a
-          href={SOCIAL_LINKS.orbitWebsite}
+          href={SOCIAL_LINKS.ctrlSpaceWebsite}
           target="_blank"
           rel="noopener noreferrer"
           class="font-semibold text-[var(--accent-text)] hover:underline"
         >
-          {t.orbitPage.install.fullDocsCta} ↗
+          {t.ctrlSpacePage.install.fullDocsCta} ↗
         </a>
       </div>
     </div>
@@ -602,21 +602,21 @@ cd cosmic-ext-applet-orbit
 </section>
 
 <!-- QUESTIONS AND ANSWERS (also as FAQPage structured data, in the layout) -->
-<section id="faq" class="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="orbit-faq-heading">
+<section id="faq" class="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="ctrl-space-faq-heading">
   <div data-reveal class="max-w-2xl">
     <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)]">
-      {t.orbitPage.faq.eyebrow}
+      {t.ctrlSpacePage.faq.eyebrow}
     </p>
-    <h2 id="orbit-faq-heading" class="mt-2 font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
-      {t.orbitPage.faq.title}
+    <h2 id="ctrl-space-faq-heading" class="mt-2 font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
+      {t.ctrlSpacePage.faq.title}
     </h2>
     <p class="mt-3 text-base text-[var(--text-secondary)]">
-      {t.orbitPage.faq.subtitle}
+      {t.ctrlSpacePage.faq.subtitle}
     </p>
   </div>
 
   <div class="mt-8 max-w-3xl space-y-3">
-    {t.orbitPage.faq.items.map((item, idx) => (
+    {t.ctrlSpacePage.faq.items.map((item, idx) => (
       <details open={idx === 0} class="glass-card group rounded-2xl px-5 py-4">
         <summary class="cursor-pointer list-none font-display text-base font-bold text-[var(--text-primary)] marker:hidden">
           <span class="mr-2 inline-block text-[var(--accent-text)] transition-transform group-open:rotate-90" aria-hidden="true">›</span>
@@ -637,21 +637,21 @@ cd cosmic-ext-applet-orbit
   >
     <div class="max-w-xl">
       <h2 class="font-display text-2xl font-bold text-[var(--text-primary)]">
-        {t.orbitPage.supportBanner.title}
+        {t.ctrlSpacePage.supportBanner.title}
       </h2>
       <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-        {t.orbitPage.supportBanner.description}
+        {t.ctrlSpacePage.supportBanner.description}
       </p>
     </div>
     <div class="flex flex-wrap gap-3">
       <a
-        href={SOCIAL_LINKS.orbitWebsite}
+        href={SOCIAL_LINKS.ctrlSpaceWebsite}
         target="_blank"
         rel="noopener noreferrer"
         data-magnetic
         class="magnetic-btn btn-primary rounded-xl px-4 py-2.5 text-sm font-semibold"
       >
-        <span>{t.orbitPage.supportBanner.websiteCta}</span>
+        <span>{t.ctrlSpacePage.supportBanner.websiteCta}</span>
         <span aria-hidden="true">↗</span>
       </a>
       <a
@@ -661,7 +661,7 @@ cd cosmic-ext-applet-orbit
         data-magnetic
         class="magnetic-btn btn-secondary rounded-xl px-4 py-2.5 text-sm font-semibold"
       >
-        <span>♥ {t.orbitPage.supportBanner.sponsorsCta}</span>
+        <span>♥ {t.ctrlSpacePage.supportBanner.sponsorsCta}</span>
         <span aria-hidden="true">↗</span>
       </a>
       <a
@@ -671,7 +671,7 @@ cd cosmic-ext-applet-orbit
         data-magnetic
         class="magnetic-btn btn-secondary rounded-xl px-4 py-2.5 text-sm font-semibold"
       >
-        <span>☕ {t.orbitPage.supportBanner.kofiCta}</span>
+        <span>☕ {t.ctrlSpacePage.supportBanner.kofiCta}</span>
         <span aria-hidden="true">↗</span>
       </a>
     </div>

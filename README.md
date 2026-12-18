@@ -1,6 +1,6 @@
 # dhanzs.dev
 
-Personal open-source developer portfolio & sponsor hub for **Hánzs Dániel** (`danielhanzs`), featuring a dedicated internal project showcase for **Orbit** (`cosmic-ext-applet-orbit`) at `/orbit` (and `/hu/orbit`) alongside links to its official standalone site [orbit.dhanzs.dev](https://orbit.dhanzs.dev/).
+Personal open-source developer portfolio & sponsor hub for **Hánzs Dániel** (`danielhanzs`), featuring a dedicated internal project showcase for **Ctrl Space** (`cosmic-ext-applet-ctrl-space`) at `/ctrl-space` (and `/hu/ctrl-space`) alongside links to its official standalone site [ctrlspace.dhanzs.dev](https://ctrlspace.dhanzs.dev/).
 
 ## Stack
 

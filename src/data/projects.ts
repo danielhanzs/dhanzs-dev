@@ -18,38 +18,38 @@ export const SOCIAL_LINKS = {
   github: 'https://github.com/danielhanzs',
   githubSponsors: 'https://github.com/sponsors/danielhanzs',
   kofi: 'https://ko-fi.com/danielhanzs',
-  orbitWebsite: 'https://orbit.dhanzs.dev/',
-  orbitRepo: 'https://github.com/danielhanzs/cosmic-ext-applet-orbit',
+  ctrlSpaceWebsite: 'https://ctrlspace.dhanzs.dev/',
+  ctrlSpaceRepo: 'https://github.com/danielhanzs/cosmic-ext-applet-ctrl-space',
   kollerWebsite: 'https://www.kolleraggregat.hu/',
   kollerRepo: 'https://github.com/danielhanzs/kolleraggregat-hu',
-  orbitChangelog: 'https://github.com/danielhanzs/cosmic-ext-applet-orbit/blob/main/CHANGELOG.md',
-  orbitReleases: 'https://github.com/danielhanzs/cosmic-ext-applet-orbit/releases',
+  ctrlSpaceChangelog: 'https://github.com/danielhanzs/cosmic-ext-applet-ctrl-space/blob/main/CHANGELOG.md',
+  ctrlSpaceReleases: 'https://github.com/danielhanzs/cosmic-ext-applet-ctrl-space/releases',
 } as const;
 
-/** Orbit's latest release, for the structured data. */
-export const ORBIT_RELEASE = { version: '2.4.0', date: '2026-12-17' } as const;
+/** Ctrl Space's latest release, for the structured data. */
+export const CTRL_SPACE_RELEASE = { version: '2.4.1', date: '2026-12-18' } as const;
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'orbit',
-    name: 'cosmic-ext-applet-orbit',
+    id: 'ctrl-space',
+    name: 'cosmic-ext-applet-ctrl-space',
     tagline: {
       en: 'Quick settings & control center applet for COSMIC™',
       hu: 'Gyorsbeállítási és vezérlőközpont applet COSMIC™-hoz',
     },
     description: {
-      en: 'Native Rust applet (v2.4.0) unifying quick settings, sliders, a panel you set icon by icon, starter layout Profiles, desktop widget stacks, live open-window previews, Wayland clipboard history, Recent files, Home Assistant, Tailscale, Git/Uptime/Backups, and AI usage cards.',
-      hu: 'Natív Rust applet (v2.4.0), amely egyesíti a gyorsbeállításokat, csúszkákat, az ikononként állítható panelt, a kezdő elrendezési Profilokat, az asztali widget stackeket, élő ablak-előnézeteket, Wayland vágólapot, Legutóbbi fájlokat, Home Assistant, Tailscale, Git/Uptime/Mentések és AI használati kártyákat.',
+      en: 'Native Rust applet (v2.4.1) unifying quick settings, sliders, a panel you set icon by icon, starter layout Profiles, desktop widget stacks, live open-window previews, Wayland clipboard history, Recent files, Home Assistant, Tailscale, Git/Uptime/Backups, and AI usage cards.',
+      hu: 'Natív Rust applet (v2.4.1), amely egyesíti a gyorsbeállításokat, csúszkákat, az ikononként állítható panelt, a kezdő elrendezési Profilokat, az asztali widget stackeket, élő ablak-előnézeteket, Wayland vágólapot, Legutóbbi fájlokat, Home Assistant, Tailscale, Git/Uptime/Mentések és AI használati kártyákat.',
     },
-    repoUrl: 'https://github.com/danielhanzs/cosmic-ext-applet-orbit',
-    websiteUrl: 'https://orbit.dhanzs.dev/',
-    internalPath: '/orbit',
+    repoUrl: 'https://github.com/danielhanzs/cosmic-ext-applet-ctrl-space',
+    websiteUrl: 'https://ctrlspace.dhanzs.dev/',
+    internalPath: '/ctrl-space',
     tags: ['Rust', 'COSMIC', 'Wayland', 'Flatpak', 'Fluent'],
     license: 'GPL-3.0',
     featured: true,
     status: {
-      en: 'v2.4.0 · Flagship',
-      hu: 'v2.4.0 · Főprojekt',
+      en: 'v2.4.1 · Flagship',
+      hu: 'v2.4.1 · Főprojekt',
     },
   },
   {

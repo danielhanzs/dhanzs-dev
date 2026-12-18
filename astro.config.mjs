@@ -4,6 +4,11 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://dhanzs.dev',
+  // Ctrl Space was called Orbit up to 2.4: its old pages lead to the new.
+  redirects: {
+    '/orbit': '/ctrl-space',
+    '/hu/orbit': '/hu/ctrl-space',
+  },
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'hu'],

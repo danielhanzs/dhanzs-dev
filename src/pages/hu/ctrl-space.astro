@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtrlSpacePage from '../../components/CtrlSpacePage.astro';
+import { getTranslations } from '../../i18n/utils';
+
+const lang = 'hu';
+const t = getTranslations(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.meta.ctrlSpaceTitle}
+  description={t.meta.ctrlSpaceDescription}
+  currentPath="/hu/ctrl-space"
+  ogImage="/images/ctrl-space/social.png"
+  pageType="ctrl-space"
+  faq={t.ctrlSpacePage.faq.items}
+>
+  <CtrlSpacePage lang={lang} />
+</BaseLayout>

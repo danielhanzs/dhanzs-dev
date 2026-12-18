@@ -623,7 +623,7 @@ function initCopyButtons() {
   });
 }
 
-// 10. Accessible Orbit Gallery Lightbox
+// 10. Accessible Ctrl Space Gallery Lightbox
 function initLightbox() {
   const dialog = document.querySelector<HTMLElement>('[data-lightbox]');
   const triggers = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-lightbox-trigger]'));

@@ -291,7 +291,7 @@ html.js-ready [data-reveal].is-visible {
 }
 
 /* Interactive floating badge pulse */
-@keyframes orbit-pulse {
+@keyframes ctrl-space-pulse {
   0%, 100% {
     transform: scale(1);
     opacity: 0.9;
@@ -302,8 +302,8 @@ html.js-ready [data-reveal].is-visible {
   }
 }
 
-.orbit-dot-pulse {
-  animation: orbit-pulse 2.4s ease-in-out infinite;
+.ctrl-space-dot-pulse {
+  animation: ctrl-space-pulse 2.4s ease-in-out infinite;
 }
 
 /* Interactive tech pill */
@@ -318,7 +318,7 @@ html.js-ready [data-reveal].is-visible {
 }
 
 /* Infinite horizontal screenshot carousel */
-@keyframes orbit-marquee {
+@keyframes ctrl-space-marquee {
   from {
     transform: translate3d(0, 0, 0);
   }
@@ -327,7 +327,7 @@ html.js-ready [data-reveal].is-visible {
   }
 }
 
-.orbit-carousel-viewport {
+.ctrl-space-carousel-viewport {
   position: relative;
   overflow: hidden;
   padding-block: 0.5rem;
@@ -335,17 +335,17 @@ html.js-ready [data-reveal].is-visible {
   mask-image: linear-gradient(to right, transparent, #000 3.5%, #000 96.5%, transparent);
 }
 
-.orbit-carousel-track {
+.ctrl-space-carousel-track {
   display: flex;
   gap: 1.25rem;
   width: max-content;
   will-change: transform;
-  animation: orbit-marquee 38s linear infinite;
+  animation: ctrl-space-marquee 38s linear infinite;
 }
 
-.orbit-carousel-viewport:hover .orbit-carousel-track,
-.orbit-carousel-viewport:focus-within .orbit-carousel-track,
-.orbit-carousel-track[data-carousel-paused="true"] {
+.ctrl-space-carousel-viewport:hover .ctrl-space-carousel-track,
+.ctrl-space-carousel-viewport:focus-within .ctrl-space-carousel-track,
+.ctrl-space-carousel-track[data-carousel-paused="true"] {
   animation-play-state: paused;
 }
 
@@ -361,18 +361,18 @@ html.js-ready [data-reveal].is-visible {
     transition-duration: 0.01ms !important;
   }
 
-  .orbit-carousel-viewport {
+  .ctrl-space-carousel-viewport {
     overflow-x: auto;
     -webkit-mask-image: none;
     mask-image: none;
   }
 
-  .orbit-carousel-track {
+  .ctrl-space-carousel-track {
     animation: none !important;
     transform: none !important;
   }
 
-  .orbit-carousel-clone {
+  .ctrl-space-carousel-clone {
     display: none !important;
   }
 

@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import type { Lang } from '../i18n/translations';
 import { getAlternateUrl, getTranslations } from '../i18n/utils';
-import { ORBIT_RELEASE, PROJECTS, SOCIAL_LINKS } from '../data/projects';
+import { CTRL_SPACE_RELEASE, PROJECTS, SOCIAL_LINKS } from '../data/projects';
 
 interface Props {
   lang: Lang;
@@ -12,7 +12,7 @@ interface Props {
   description: string;
   currentPath: string;
   ogImage?: string;
-  pageType?: 'home' | 'orbit' | 'koller' | 'notFound';
+  pageType?: 'home' | 'ctrl-space' | 'koller' | 'notFound';
   /** The page's questions and answers, as it shows them: also given as FAQPage structured data. */
   faq?: { q: string; a: string }[];
 }
@@ -52,7 +52,7 @@ const person = {
   image: `${siteUrl}/android-chrome-512x512.png`,
   description: t.meta.homeDescription,
   jobTitle: 'Full-Stack Web, Hybrid Mobile & Native Developer',
-  sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.githubSponsors, SOCIAL_LINKS.kofi, SOCIAL_LINKS.orbitWebsite],
+  sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.githubSponsors, SOCIAL_LINKS.kofi, SOCIAL_LINKS.ctrlSpaceWebsite],
   knowsAbout: ['Rust', 'COSMIC Desktop', 'Linux', 'Wayland', 'Flatpak', 'TypeScript', 'Web Development', 'Hybrid Mobile Development'],
 };
 
@@ -91,34 +91,34 @@ const faqPage = faq.length
   : [];
 
 const pageGraph =
-  pageType === 'orbit'
+  pageType === 'ctrl-space'
     ? [
         {
           '@type': 'SoftwareApplication',
-          '@id': `${SOCIAL_LINKS.orbitWebsite}#software`,
-          name: 'Orbit',
-          alternateName: ['cosmic-ext-applet-orbit', 'Orbit for COSMIC'],
+          '@id': `${SOCIAL_LINKS.ctrlSpaceWebsite}#software`,
+          name: 'Ctrl Space',
+          alternateName: ['cosmic-ext-applet-ctrl-space', 'Ctrl Space for COSMIC', 'Orbit', 'cosmic-ext-applet-orbit'],
           applicationCategory: 'UtilitiesApplication',
           applicationSubCategory: 'Desktop applet',
           operatingSystem: 'Linux with the COSMIC desktop 1.11 or newer',
           softwareRequirements: 'COSMIC desktop 1.11 or newer (Wayland)',
-          softwareVersion: ORBIT_RELEASE.version,
-          dateModified: ORBIT_RELEASE.date,
-          releaseNotes: SOCIAL_LINKS.orbitChangelog,
-          downloadUrl: SOCIAL_LINKS.orbitReleases,
-          installUrl: `${SOCIAL_LINKS.orbitWebsite}#install`,
-          url: SOCIAL_LINKS.orbitWebsite,
-          sameAs: [SOCIAL_LINKS.orbitRepo],
+          softwareVersion: CTRL_SPACE_RELEASE.version,
+          dateModified: CTRL_SPACE_RELEASE.date,
+          releaseNotes: SOCIAL_LINKS.ctrlSpaceChangelog,
+          downloadUrl: SOCIAL_LINKS.ctrlSpaceReleases,
+          installUrl: `${SOCIAL_LINKS.ctrlSpaceWebsite}#install`,
+          url: SOCIAL_LINKS.ctrlSpaceWebsite,
+          sameAs: [SOCIAL_LINKS.ctrlSpaceRepo],
           license: 'https://www.gnu.org/licenses/gpl-3.0.html',
           isAccessibleForFree: true,
           description,
-          image: new URL('/images/orbit/social.png', siteUrl).toString(),
-          screenshot: t.orbitPage.whatsNew.items.map((item) =>
-            new URL(`/images/orbit/demos/${item.id}.webp`, siteUrl).toString()
+          image: new URL('/images/ctrl-space/social.png', siteUrl).toString(),
+          screenshot: t.ctrlSpacePage.whatsNew.items.map((item) =>
+            new URL(`/images/ctrl-space/demos/${item.id}.webp`, siteUrl).toString()
           ),
           featureList: [
-            ...t.orbitPage.whatsNew.items.map((item) => item.title),
-            ...t.orbitPage.features.cards.map((card) => card.title),
+            ...t.ctrlSpacePage.whatsNew.items.map((item) => item.title),
+            ...t.ctrlSpacePage.features.cards.map((card) => card.title),
           ],
           author: { '@id': personId },
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -131,10 +131,10 @@ const pageGraph =
           description,
           inLanguage: lang,
           isPartOf: { '@id': websiteId },
-          about: { '@id': `${SOCIAL_LINKS.orbitWebsite}#software` },
-          dateModified: ORBIT_RELEASE.date,
+          about: { '@id': `${SOCIAL_LINKS.ctrlSpaceWebsite}#software` },
+          dateModified: CTRL_SPACE_RELEASE.date,
         },
-        breadcrumb('Orbit', homeUrl),
+        breadcrumb('Ctrl Space', homeUrl),
       ]
     : pageType === 'koller'
       ? [

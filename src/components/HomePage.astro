@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import dropdownImg from '../assets/orbit/dropdown.png';
+import dropdownImg from '../assets/ctrl-space/dropdown.png';
 import type { Lang } from '../i18n/translations';
 import { getLocalizedPath, getTranslations } from '../i18n/utils';
 import { PROJECTS, SOCIAL_LINKS } from '../data/projects';
@@ -11,7 +11,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getTranslations(lang);
-const orbitPath = getLocalizedPath('/orbit', lang);
+const ctrlSpacePath = getLocalizedPath('/ctrl-space', lang);
 const otherProjects = PROJECTS.filter((p) => !p.featured);
 ---
 
@@ -28,7 +28,7 @@ const otherProjects = PROJECTS.filter((p) => !p.featured);
       <div
         class="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[var(--accent-text)] shadow-sm backdrop-blur-md"
       >
-        <span class="h-2 w-2 rounded-full bg-fuchsia-400 orbit-dot-pulse" aria-hidden="true"></span>
+        <span class="h-2 w-2 rounded-full bg-fuchsia-400 ctrl-space-dot-pulse" aria-hidden="true"></span>
         <span>{t.hero.badge}</span>
       </div>
 
@@ -47,11 +47,11 @@ const otherProjects = PROJECTS.filter((p) => !p.featured);
 
       <div class="mt-9 flex flex-wrap items-center gap-3.5">
         <a
-          href={orbitPath}
+          href={ctrlSpacePath}
           data-magnetic
           class="magnetic-btn btn-primary rounded-xl px-5 py-3 text-sm font-semibold"
         >
-          <span>{t.hero.ctaOrbit}</span>
+          <span>{t.hero.ctaCtrlSpace}</span>
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"></path>
           </svg>
@@ -92,24 +92,24 @@ const otherProjects = PROJECTS.filter((p) => !p.featured);
   </div>
 </section>
 
-<!-- FEATURED PROJECT: ORBIT -->
-<section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24" aria-labelledby="featured-orbit-heading">
+<!-- FEATURED PROJECT: CTRL SPACE -->
+<section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24" aria-labelledby="featured-ctrl-space-heading">
   <div data-reveal class="mb-8 flex flex-wrap items-end justify-between gap-4">
     <div>
       <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)]">
         {t.featured.eyebrow}
       </p>
-      <h2 id="featured-orbit-heading" class="mt-2 font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
+      <h2 id="featured-ctrl-space-heading" class="mt-2 font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
         {t.featured.title}
       </h2>
     </div>
     <a
-      href={SOCIAL_LINKS.orbitWebsite}
+      href={SOCIAL_LINKS.ctrlSpaceWebsite}
       target="_blank"
       rel="noopener noreferrer"
       class="inline-flex items-center gap-1.5 font-mono text-sm font-medium text-[var(--accent-text)] underline decoration-purple-400/40 underline-offset-4 transition-colors hover:decoration-purple-400"
     >
-      <span>orbit.dhanzs.dev</span>
+      <span>ctrlspace.dhanzs.dev</span>
       <span aria-hidden="true">↗</span>
     </a>
   </div>
@@ -127,14 +127,14 @@ const otherProjects = PROJECTS.filter((p) => !p.featured);
       <div class="lg:col-span-6">
         <div class="flex items-center gap-3.5">
           <img
-            src="/images/orbit/icon.svg"
+            src="/images/ctrl-space/icon.svg"
             alt=""
             width="48"
             height="48"
             class="h-12 w-12 rounded-xl border border-[var(--border-subtle)] bg-purple-950/40 p-1.5"
           />
           <div class="flex flex-wrap gap-2">
-            {['v2.4.0', 'Rust', 'COSMIC', 'Wayland', 'GPL-3.0'].map((badge) => (
+            {['v2.4.1', 'Rust', 'COSMIC', 'Wayland', 'GPL-3.0'].map((badge) => (
               <span class="rounded-full border border-[var(--border-subtle)] bg-purple-500/10 px-2.5 py-0.5 font-mono text-xs font-medium text-[var(--accent-text)]">
                 {badge}
               </span>
@@ -160,7 +160,7 @@ const otherProjects = PROJECTS.filter((p) => !p.featured);
 
         <div class="mt-8 flex flex-wrap gap-3">
           <a
-            href={orbitPath}
+            href={ctrlSpacePath}
             data-magnetic
             class="magnetic-btn btn-primary rounded-xl px-4 py-2.5 text-sm font-semibold"
           >
@@ -168,7 +168,7 @@ const otherProjects = PROJECTS.filter((p) => !p.featured);
             <span aria-hidden="true">→</span>
           </a>
           <a
-            href={SOCIAL_LINKS.orbitWebsite}
+            href={SOCIAL_LINKS.ctrlSpaceWebsite}
             target="_blank"
             rel="noopener noreferrer"
             data-magnetic
@@ -178,7 +178,7 @@ const otherProjects = PROJECTS.filter((p) => !p.featured);
             <span aria-hidden="true">↗</span>
           </a>
           <a
-            href={SOCIAL_LINKS.orbitRepo}
+            href={SOCIAL_LINKS.ctrlSpaceRepo}
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] px-4 py-2.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
@@ -191,7 +191,7 @@ const otherProjects = PROJECTS.filter((p) => !p.featured);
 
       <div class="lg:col-span-6">
         <a
-          href={orbitPath}
+          href={ctrlSpacePath}
           class="group relative block overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-code)] p-2 shadow-2xl transition-transform duration-300 hover:scale-[1.01]"
         >
           <Image

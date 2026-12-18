@@ -1,6 +1,6 @@
 # dhanzs.dev
 
-> dhanzs.dev is the portfolio and open-source hub of Hánzs Dániel (GitHub: danielhanzs), a full-stack web, hybrid mobile and native software developer. He builds complete products end to end — backend APIs, web frontends, cross-platform mobile apps and Linux desktop software — and is the author of Orbit, a free quick settings applet for the COSMIC desktop. The site is in English and Hungarian.
+> dhanzs.dev is the portfolio and open-source hub of Hánzs Dániel (GitHub: danielhanzs), a full-stack web, hybrid mobile and native software developer. He builds complete products end to end — backend APIs, web frontends, cross-platform mobile apps and Linux desktop software — and is the author of Ctrl Space, a free quick settings applet for the COSMIC desktop. The site is in English and Hungarian.
 
 ## About
 
@@ -12,16 +12,18 @@
 
 ## Projects
 
-- [Orbit (cosmic-ext-applet-orbit)](https://dhanzs.dev/orbit): free, GPL-3.0 quick settings and control center applet for the COSMIC desktop, written in Rust. Tiles, sliders, calendar, weather, notifications, to-dos and developer cards in one panel popup. Latest version 2.4.0 (2026-12-17). Own site: https://orbit.dhanzs.dev/
+- [Ctrl Space (cosmic-ext-applet-ctrl-space)](https://dhanzs.dev/ctrl-space): free, GPL-3.0 quick settings and control center applet for the COSMIC desktop, written in Rust. Tiles, sliders, calendar, weather, notifications, to-dos and developer cards in one panel popup. Latest version 2.4.1 (2026-12-18). Own site: https://ctrlspace.dhanzs.dev/
 - [kolleraggregat.hu](https://dhanzs.dev/kolleraggregat): a zero-framework static website with local SEO and Schema.org data, built free of charge as a hobby project for a Hungarian soundproof power generator rental and electrical service
 - [cosmic-flatpak](https://github.com/danielhanzs/cosmic-flatpak): Flatpak packaging work for COSMIC desktop applets
 - [ts-required-decorator](https://github.com/danielhanzs/ts-required-decorator): a small TypeScript decorator for required properties and parameters
 
-## Orbit in short
+## Ctrl Space in short
 
+- Formerly: Orbit (cosmic-ext-applet-orbit), renamed after 2.4; opens with Ctrl+Space
 - What: a COSMIC panel applet; one popup with quick toggles, sliders and cards you choose and order yourself
 - Runs on: Linux with the COSMIC desktop 1.11 or newer (Pop!_OS and others), Wayland
-- Install: COSMIC Store → Applets → Orbit, then COSMIC Settings → Desktop → Panel → Applets → Add applet → Orbit; or build from source with `./install.sh`
+- Install: COSMIC Store → Applets → Ctrl Space, then COSMIC Settings → Desktop → Panel → Applets → Add applet → Ctrl Space; or build from source with `./install.sh`
+- New in 2.4.1 (2026-12-18): renamed from Orbit to Ctrl Space, with a new icon; Ctrl+Space opens the popup from any app, on by default
 - New in 2.4.0: every panel icon set on its own (off, when active, always shown) and ordered by dragging on the settings preview; a right click on a panel icon opens only its card; to-dos in groups and as a drag-and-drop tree; a scrollable, sortable tasks card
 - New in 2.3.0 (2026-12-14): fullscreen on a direct GPU layer-shell surface, ready to type in when opened with the Super key; volume up to 150% in step with COSMIC Settings; search results walked with all four arrow keys
 - Privacy: only the weather goes online (Open-Meteo); everything else stays on the computer
@@ -31,15 +33,15 @@
 ## Pages
 
 - [Home](https://dhanzs.dev/): profile, projects, sponsor links, quick answers
-- [Orbit deep dive](https://dhanzs.dev/orbit): what is new, screenshots, clips of every card, features, install, FAQ
+- [Ctrl Space deep dive](https://dhanzs.dev/ctrl-space): what is new, screenshots, clips of every card, features, install, FAQ
 - [kolleraggregat.hu case study](https://dhanzs.dev/kolleraggregat)
 - [Magyar változat](https://dhanzs.dev/hu/): the same pages in Hungarian
 
 ## Links
 
 - [GitHub profile](https://github.com/danielhanzs)
-- [Orbit's site](https://orbit.dhanzs.dev/) and its [summary for language models](https://orbit.dhanzs.dev/llms.txt)
-- [Orbit source](https://github.com/danielhanzs/cosmic-ext-applet-orbit) and [changelog](https://github.com/danielhanzs/cosmic-ext-applet-orbit/blob/main/CHANGELOG.md)
+- [Ctrl Space's site](https://ctrlspace.dhanzs.dev/) and its [summary for language models](https://ctrlspace.dhanzs.dev/llms.txt)
+- [Ctrl Space source](https://github.com/danielhanzs/cosmic-ext-applet-ctrl-space) and [changelog](https://github.com/danielhanzs/cosmic-ext-applet-ctrl-space/blob/main/CHANGELOG.md)
 
 ## Optional
 

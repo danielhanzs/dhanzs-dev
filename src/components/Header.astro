@@ -12,10 +12,10 @@ const { lang, currentPath } = Astro.props;
 const t = getTranslations(lang);
 
 const homeHref = getLocalizedPath('/', lang);
-const orbitHref = getLocalizedPath('/orbit', lang);
+const ctrlSpaceHref = getLocalizedPath('/ctrl-space', lang);
 const enHref = getAlternateUrl(currentPath, 'en');
 const huHref = getAlternateUrl(currentPath, 'hu');
-const isOrbitPage = currentPath.includes('/orbit');
+const isCtrlSpacePage = currentPath.includes('/ctrl-space');
 ---
 
 <header
@@ -47,17 +47,17 @@ const isOrbitPage = currentPath.includes('/orbit');
         {t.nav.projects}
       </a>
       <a
-        href={orbitHref}
-        aria-current={isOrbitPage ? 'page' : undefined}
+        href={ctrlSpaceHref}
+        aria-current={isCtrlSpacePage ? 'page' : undefined}
         class:list={[
           'inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-          isOrbitPage
+          isCtrlSpacePage
             ? 'bg-purple-600/20 text-[var(--accent-text)] ring-1 ring-[var(--border-strong)]'
             : 'text-[var(--text-secondary)] hover:bg-purple-500/10 hover:text-[var(--text-primary)]',
         ]}
       >
-        <span class="h-1.5 w-1.5 rounded-full bg-fuchsia-400 orbit-dot-pulse" aria-hidden="true"></span>
-        {t.nav.orbit}
+        <span class="h-1.5 w-1.5 rounded-full bg-fuchsia-400 ctrl-space-dot-pulse" aria-hidden="true"></span>
+        {t.nav.ctrlSpace}
       </a>
       <a
         href={`${homeHref}#about`}
@@ -204,11 +204,11 @@ const isOrbitPage = currentPath.includes('/orbit');
         {t.nav.projects}
       </a>
       <a
-        href={orbitHref}
-        aria-current={isOrbitPage ? 'page' : undefined}
+        href={ctrlSpaceHref}
+        aria-current={isCtrlSpacePage ? 'page' : undefined}
         class="rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:bg-purple-500/10 hover:text-[var(--text-primary)]"
       >
-        {t.nav.orbit}
+        {t.nav.ctrlSpace}
       </a>
       <a
         href={`${homeHref}#about`}
