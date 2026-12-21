@@ -372,6 +372,26 @@ function initOrbitalCanvas() {
 
   const getPalette = () => {
     const isLight = document.documentElement.dataset.theme === 'light';
+    // Ctrl Space's pages: phosphor green.
+    if (document.documentElement.dataset.page === 'ctrl-space') {
+      return isLight
+        ? {
+            ring: 'rgba(18, 138, 0, 0.16)',
+            ringHighlight: 'rgba(18, 138, 0, 0.36)',
+            node: 'rgba(15, 122, 0, 0.85)',
+            tether: 'rgba(18, 138, 0, 0.28)',
+            particle: 'rgba(18, 138, 0, ',
+            glow: 'rgba(47, 196, 20, 0.14)',
+          }
+        : {
+            ring: 'rgba(76, 245, 42, 0.16)',
+            ringHighlight: 'rgba(93, 247, 54, 0.45)',
+            node: 'rgba(93, 247, 54, 0.92)',
+            tether: 'rgba(76, 245, 42, 0.35)',
+            particle: 'rgba(160, 255, 140, ',
+            glow: 'rgba(76, 245, 42, 0.22)',
+          };
+    }
     return isLight
       ? {
           ring: 'rgba(126, 34, 206, 0.16)',

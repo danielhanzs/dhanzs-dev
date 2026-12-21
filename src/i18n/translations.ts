@@ -263,7 +263,7 @@ export const translations: Record<Lang, TranslationSchema> = {
       homeTitle: 'dhanzs.dev — Hánzs Dániel · Full-Stack Web, Mobile & Native Developer',
       homeDescription:
         'Portfolio of Hánzs Dániel (danielhanzs): full-stack web, hybrid mobile and native developer, and author of Ctrl Space, the quick settings applet for COSMIC.',
-      ctrlSpaceTitle: 'Ctrl Space for COSMIC Desktop — Quick Settings Applet (v2.4.1) · dhanzs.dev',
+      ctrlSpaceTitle: 'Ctrl Space for COSMIC Desktop — Quick Settings Applet (v2.4.5) · dhanzs.dev',
       ctrlSpaceDescription:
         'Ctrl Space (formerly Orbit) is a free, open-source quick settings applet for the COSMIC desktop, written in Rust, opened with Ctrl+Space. What is new, clips of every card, install steps and FAQ.',
       kollerTitle: 'kolleraggregat.hu — Pro Bono Hobby Web Project · dhanzs.dev',
@@ -308,12 +308,12 @@ export const translations: Record<Lang, TranslationSchema> = {
       ctaSponsor: 'Support My Work',
       stats: [
         { label: 'Focus', value: 'Web · Hybrid Mobile · Native' },
-        { label: 'Flagship OSS', value: 'Ctrl Space v2.4.1 (COSMIC)' },
+        { label: 'Flagship OSS', value: 'Ctrl Space v2.4.5 (COSMIC)' },
         { label: 'Delivery', value: 'Concept → Production' },
       ],
     },
     featured: {
-      eyebrow: 'Flagship Open Source Project · v2.4.1',
+      eyebrow: 'Flagship Open Source Project · v2.4.5',
       title: 'Ctrl Space — Control Center for COSMIC™',
       description:
         'A comprehensive quick settings, launcher, and control center applet built natively for the COSMIC desktop. Combines system toggles, hardware sliders, starter layout Profiles, desktop widget stacks, live open windows, Wayland clipboard history, Recent files, Home Assistant, and live developer telemetry.',
@@ -377,7 +377,7 @@ export const translations: Record<Lang, TranslationSchema> = {
       primaryWebsiteCta: 'Open ctrlspace.dhanzs.dev',
       githubCta: 'View on GitHub',
       sponsorCta: 'Sponsor Ctrl Space',
-      badges: ['v2.4.1', 'Rust', 'COSMIC 1.11+', 'Wayland', 'Flatpak', 'GPL-3.0'],
+      badges: ['v2.4.5', 'Rust', 'COSMIC 1.11+', 'Wayland', 'Flatpak', 'GPL-3.0'],
       gallery: {
         eyebrow: 'Visual Tour',
         title: 'Interface & Layout Modes',
@@ -430,7 +430,7 @@ export const translations: Record<Lang, TranslationSchema> = {
         ],
       },
       demos: {
-        eyebrow: 'Live Card Animations · v2.4.1',
+        eyebrow: 'Live Card Animations · v2.4.5',
         title: 'See Every Card in Motion',
         subtitle:
           '25 interactive animated WebP captures straight from Ctrl Space on COSMIC. Filter by category or click any card to inspect full-size.',
@@ -813,7 +813,7 @@ export const translations: Record<Lang, TranslationSchema> = {
       architecture: {
         title: 'Technical Footprint',
         items: [
-          { label: 'Latest Release', value: 'v2.4.1 · 2026-12-18' },
+          { label: 'Latest Release', value: 'v2.4.5 · 2026-12-21' },
           { label: 'Language', value: 'Rust (1.93+)' },
           { label: 'Toolkit', value: 'COSMIC / libcosmic (Wayland)' },
           { label: 'Localization', value: 'Project Fluent (.ftl)' },
@@ -931,7 +931,7 @@ export const translations: Record<Lang, TranslationSchema> = {
         },
         {
           q: 'What is Ctrl Space?',
-          a: 'Ctrl Space (cosmic-ext-applet-ctrl-space) is a free, GPL-3.0 licensed quick settings and control center applet for the COSMIC desktop, written in Rust. One panel popup holds tiles, sliders, a calendar, the weather, notifications, to-dos and developer cards. The latest version is 2.4.1, and its own site is ctrlspace.dhanzs.dev.',
+          a: 'Ctrl Space (cosmic-ext-applet-ctrl-space) is a free, GPL-3.0 licensed quick settings and control center applet for the COSMIC desktop, written in Rust. One panel popup holds tiles, sliders, a calendar, the weather, notifications, to-dos and developer cards. The latest version is 2.4.5, and its own site is ctrlspace.dhanzs.dev.',
         },
         {
           q: 'Which technologies does he work with?',
@@ -968,7 +968,7 @@ export const translations: Record<Lang, TranslationSchema> = {
       homeTitle: 'dhanzs.dev — Hánzs Dániel · Full-Stack Web, Mobil & Natív Fejlesztő',
       homeDescription:
         'Hánzs Dániel (danielhanzs) portfóliója: full-stack web-, hibrid mobil- és natív fejlesztő, a Ctrl Space COSMIC gyorsbeállítási applet szerzője.',
-      ctrlSpaceTitle: 'Ctrl Space a COSMIC asztali környezethez — Gyorsbeállítás applet (v2.4.1) · dhanzs.dev',
+      ctrlSpaceTitle: 'Ctrl Space a COSMIC asztali környezethez — Gyorsbeállítás applet (v2.4.5) · dhanzs.dev',
       ctrlSpaceDescription:
         'A Ctrl Space (korábban Orbit) ingyenes, nyílt forráskódú gyorsbeállítási applet a COSMIC asztalhoz, Rustban; Ctrl+Space-szel nyílik. Újdonságok, animációk minden kártyáról, telepítés és GYIK.',
       kollerTitle: 'kolleraggregat.hu — Ingyenes hobbi webprojekt · dhanzs.dev',
@@ -1013,12 +1013,12 @@ export const translations: Record<Lang, TranslationSchema> = {
       ctaSponsor: 'Támogass',
       stats: [
         { label: 'Fókusz', value: 'Web · Hibrid Mobil · Natív' },
-        { label: 'Kiemelt OSS', value: 'Ctrl Space v2.4.1 (COSMIC)' },
+        { label: 'Kiemelt OSS', value: 'Ctrl Space v2.4.5 (COSMIC)' },
         { label: 'Szemlélet', value: 'Ötlettől az éles üzemig' },
       ],
     },
     featured: {
-      eyebrow: 'Kiemelt Open Source Projekt · v2.4.1',
+      eyebrow: 'Kiemelt Open Source Projekt · v2.4.5',
       title: 'Ctrl Space — Vezérlőközpont COSMIC™-hoz',
       description:
         'Teljes értékű gyorsbeállítási, alkalmazásindító és vezérlőközpont applet natívan a COSMIC asztali környezethez. Egyesíti a gyorskapcsolókat, csúszkákat, a kezdő elrendezési Profilokat, asztali widget stackeket, élő nyitott ablakokat, Wayland vágólapot, Legutóbbi fájlokat, Home Assistantot és fejlesztői telemetriát.',
@@ -1082,7 +1082,7 @@ export const translations: Record<Lang, TranslationSchema> = {
       primaryWebsiteCta: 'Megnyitás: ctrlspace.dhanzs.dev',
       githubCta: 'Megtekintés GitHubon',
       sponsorCta: 'Ctrl Space támogatása',
-      badges: ['v2.4.1', 'Rust', 'COSMIC 1.11+', 'Wayland', 'Flatpak', 'GPL-3.0'],
+      badges: ['v2.4.5', 'Rust', 'COSMIC 1.11+', 'Wayland', 'Flatpak', 'GPL-3.0'],
       gallery: {
         eyebrow: 'Vizuális Túra',
         title: 'Felületek és Elrendezési Módok',
@@ -1135,7 +1135,7 @@ export const translations: Record<Lang, TranslationSchema> = {
         ],
       },
       demos: {
-        eyebrow: 'Élő Kártya Animációk · v2.4.1',
+        eyebrow: 'Élő Kártya Animációk · v2.4.5',
         title: 'Minden Kártya Mozgás Közben',
         subtitle:
           '25 valódi animált WebP demó közvetlenül a COSMIC alól. Szűrj kategória szerint, vagy kattints bármelyikre a nagyításhoz.',
@@ -1518,7 +1518,7 @@ export const translations: Record<Lang, TranslationSchema> = {
       architecture: {
         title: 'Technikai Adatok',
         items: [
-          { label: 'Legújabb kiadás', value: 'v2.4.1 · 2026-12-18' },
+          { label: 'Legújabb kiadás', value: 'v2.4.5 · 2026-12-21' },
           { label: 'Nyelv', value: 'Rust (1.93+)' },
           { label: 'Környezet', value: 'COSMIC / libcosmic (Wayland)' },
           { label: 'Honosítás', value: 'Project Fluent (.ftl)' },
@@ -1636,7 +1636,7 @@ export const translations: Record<Lang, TranslationSchema> = {
         },
         {
           q: 'Mi a Ctrl Space?',
-          a: 'A Ctrl Space (cosmic-ext-applet-ctrl-space) ingyenes, GPL-3.0 licencű gyorsbeállítási és vezérlőközpont applet a COSMIC asztalhoz, Rustban írva. Egyetlen panel-popupban adja a csempéket, csúszkákat, a naptárat, az időjárást, az értesítéseket, a feladatokat és a fejlesztői kártyákat. A legújabb verzió a 2.4.1, saját oldala a ctrlspace.dhanzs.dev.',
+          a: 'A Ctrl Space (cosmic-ext-applet-ctrl-space) ingyenes, GPL-3.0 licencű gyorsbeállítási és vezérlőközpont applet a COSMIC asztalhoz, Rustban írva. Egyetlen panel-popupban adja a csempéket, csúszkákat, a naptárat, az időjárást, az értesítéseket, a feladatokat és a fejlesztői kártyákat. A legújabb verzió a 2.4.5, saját oldala a ctrlspace.dhanzs.dev.',
         },
         {
           q: 'Milyen technológiákkal dolgozik?',

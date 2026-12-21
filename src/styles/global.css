@@ -53,6 +53,62 @@
     --focus-ring: #6b21a8;
   }
 
+  /* Ctrl Space's pages: an old green-screen terminal, in its icon's green. */
+  :root[data-page="ctrl-space"] {
+    --bg-primary: #050705;
+    --bg-secondary: #0a0f09;
+    --bg-surface: rgba(11, 18, 10, 0.78);
+    --bg-surface-solid: #0b120a;
+    --bg-elevated: rgba(17, 32, 16, 0.88);
+    --bg-code: #071006;
+    --text-primary: #d6ffcc;
+    --text-secondary: #a8e89a;
+    --text-muted: #7fbf70;
+    --border-subtle: rgba(76, 245, 42, 0.2);
+    --border-strong: rgba(76, 245, 42, 0.45);
+    --accent-solid: #2fc414;
+    --accent-solid-hover: #4cf52a;
+    --accent-text: #4cf52a;
+    --accent-glow: rgba(76, 245, 42, 0.22);
+    --accent-glow-strong: rgba(47, 217, 20, 0.18);
+    --spotlight-card: rgba(76, 245, 42, 0.12);
+    --spotlight-border: rgba(76, 245, 42, 0.5);
+    --glare-color: rgba(93, 247, 54, 0.12);
+    --grid-line: rgba(76, 245, 42, 0.07);
+    --shadow-card: 0 18px 50px -20px rgba(0, 0, 0, 0.9);
+    --focus-ring: #4cf52a;
+  }
+
+  :root[data-page="ctrl-space"][data-theme="light"] {
+    --bg-primary: #f4f7f3;
+    --bg-secondary: #e9f3e5;
+    --bg-surface: rgba(255, 255, 255, 0.9);
+    --bg-surface-solid: #ffffff;
+    --bg-elevated: rgba(226, 245, 220, 0.92);
+    --bg-code: #eef7ea;
+    --text-primary: #0c140b;
+    --text-secondary: #24401e;
+    --text-muted: #3d5238;
+    --border-subtle: rgba(18, 138, 0, 0.18);
+    --border-strong: rgba(18, 138, 0, 0.42);
+    --accent-solid: #128a00;
+    --accent-solid-hover: #0b6e00;
+    --accent-text: #0f7a00;
+    --accent-glow: rgba(18, 138, 0, 0.14);
+    --accent-glow-strong: rgba(47, 196, 20, 0.14);
+    --spotlight-card: rgba(18, 138, 0, 0.08);
+    --spotlight-border: rgba(18, 138, 0, 0.42);
+    --glare-color: rgba(47, 196, 20, 0.1);
+    --grid-line: rgba(18, 138, 0, 0.06);
+    --shadow-card: 0 16px 40px -20px rgba(10, 60, 0, 0.18);
+    --focus-ring: #128a00;
+  }
+
+  :root[data-page="ctrl-space"] :is(h1, h2, h3) {
+    font-family: "JetBrains Mono", "Fira Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    text-shadow: 0 0 18px var(--accent-glow);
+  }
+
   html {
     scroll-behavior: smooth;
     font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;

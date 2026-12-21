@@ -42,7 +42,7 @@ const isCtrlSpacePage = currentPath.includes('/ctrl-space');
     <nav aria-label={t.a11y.mainNavLabel} class="hidden items-center gap-1 md:flex">
       <a
         href={`${homeHref}#projects`}
-        class="rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-purple-500/10 hover:text-[var(--text-primary)]"
+        class="rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--spotlight-card)] hover:text-[var(--text-primary)]"
       >
         {t.nav.projects}
       </a>
@@ -52,22 +52,22 @@ const isCtrlSpacePage = currentPath.includes('/ctrl-space');
         class:list={[
           'inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
           isCtrlSpacePage
-            ? 'bg-purple-600/20 text-[var(--accent-text)] ring-1 ring-[var(--border-strong)]'
-            : 'text-[var(--text-secondary)] hover:bg-purple-500/10 hover:text-[var(--text-primary)]',
+            ? 'bg-[var(--accent-glow)] text-[var(--accent-text)] ring-1 ring-[var(--border-strong)]'
+            : 'text-[var(--text-secondary)] hover:bg-[var(--spotlight-card)] hover:text-[var(--text-primary)]',
         ]}
       >
-        <span class="h-1.5 w-1.5 rounded-full bg-fuchsia-400 ctrl-space-dot-pulse" aria-hidden="true"></span>
+        <span class="h-1.5 w-1.5 rounded-full bg-[#4cf52a] ctrl-space-dot-pulse" aria-hidden="true"></span>
         {t.nav.ctrlSpace}
       </a>
       <a
         href={`${homeHref}#about`}
-        class="rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-purple-500/10 hover:text-[var(--text-primary)]"
+        class="rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--spotlight-card)] hover:text-[var(--text-primary)]"
       >
         {t.nav.about}
       </a>
       <a
         href={`${homeHref}#sponsor`}
-        class="rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-purple-500/10 hover:text-[var(--text-primary)]"
+        class="rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--spotlight-card)] hover:text-[var(--text-primary)]"
       >
         {t.nav.sponsor}
       </a>
@@ -199,26 +199,26 @@ const isCtrlSpacePage = currentPath.includes('/ctrl-space');
     <div class="flex flex-col gap-1">
       <a
         href={`${homeHref}#projects`}
-        class="rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:bg-purple-500/10 hover:text-[var(--text-primary)]"
+        class="rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--spotlight-card)] hover:text-[var(--text-primary)]"
       >
         {t.nav.projects}
       </a>
       <a
         href={ctrlSpaceHref}
         aria-current={isCtrlSpacePage ? 'page' : undefined}
-        class="rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:bg-purple-500/10 hover:text-[var(--text-primary)]"
+        class="rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--spotlight-card)] hover:text-[var(--text-primary)]"
       >
         {t.nav.ctrlSpace}
       </a>
       <a
         href={`${homeHref}#about`}
-        class="rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:bg-purple-500/10 hover:text-[var(--text-primary)]"
+        class="rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--spotlight-card)] hover:text-[var(--text-primary)]"
       >
         {t.nav.about}
       </a>
       <a
         href={`${homeHref}#sponsor`}
-        class="rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:bg-purple-500/10 hover:text-[var(--text-primary)]"
+        class="rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--spotlight-card)] hover:text-[var(--text-primary)]"
       >
         {t.nav.sponsor}
       </a>
@@ -226,7 +226,7 @@ const isCtrlSpacePage = currentPath.includes('/ctrl-space');
         href={SOCIAL_LINKS.github}
         target="_blank"
         rel="noopener noreferrer"
-        class="rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--accent-text)] hover:bg-purple-500/10"
+        class="rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--accent-text)] hover:bg-[var(--spotlight-card)]"
       >
         {t.nav.github} ↗
       </a>

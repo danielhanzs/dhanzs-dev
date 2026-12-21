@@ -12,7 +12,7 @@
 
 ## Projects
 
-- [Ctrl Space (cosmic-ext-applet-ctrl-space)](https://dhanzs.dev/ctrl-space): free, GPL-3.0 quick settings and control center applet for the COSMIC desktop, written in Rust. Tiles, sliders, calendar, weather, notifications, to-dos and developer cards in one panel popup. Latest version 2.4.1 (2026-12-18). Own site: https://ctrlspace.dhanzs.dev/
+- [Ctrl Space (cosmic-ext-applet-ctrl-space)](https://dhanzs.dev/ctrl-space): free, GPL-3.0 quick settings and control center applet for the COSMIC desktop, written in Rust. Tiles, sliders, calendar, weather, notifications, to-dos and developer cards in one panel popup. Latest version 2.4.5 (2026-12-21). Own site: https://ctrlspace.dhanzs.dev/
 - [kolleraggregat.hu](https://dhanzs.dev/kolleraggregat): a zero-framework static website with local SEO and Schema.org data, built free of charge as a hobby project for a Hungarian soundproof power generator rental and electrical service
 - [cosmic-flatpak](https://github.com/danielhanzs/cosmic-flatpak): Flatpak packaging work for COSMIC desktop applets
 - [ts-required-decorator](https://github.com/danielhanzs/ts-required-decorator): a small TypeScript decorator for required properties and parameters
@@ -23,6 +23,7 @@
 - What: a COSMIC panel applet; one popup with quick toggles, sliders and cards you choose and order yourself
 - Runs on: Linux with the COSMIC desktop 1.11 or newer (Pop!_OS and others), Wayland
 - Install: COSMIC Store → Applets → Ctrl Space, then COSMIC Settings → Desktop → Panel → Applets → Add applet → Ctrl Space; or build from source with `./install.sh`
+- New in 2.4.5 (2026-12-21): a new icon (a switch, a terminal tile and a space bar) and an old-school green terminal look for the sites
 - New in 2.4.1 (2026-12-18): renamed from Orbit to Ctrl Space, with a new icon; Ctrl+Space opens the popup from any app, on by default
 - New in 2.4.0: every panel icon set on its own (off, when active, always shown) and ordered by dragging on the settings preview; a right click on a panel icon opens only its card; to-dos in groups and as a drag-and-drop tree; a scrollable, sortable tasks card
 - New in 2.3.0 (2026-12-14): fullscreen on a direct GPU layer-shell surface, ready to type in when opened with the Super key; volume up to 150% in step with COSMIC Settings; search results walked with all four arrow keys
