@@ -27,29 +27,29 @@ export const SOCIAL_LINKS = {
 } as const;
 
 /** Ctrl Space's latest release, for the structured data. */
-export const CTRL_SPACE_RELEASE = { version: '2.4.1', date: '2026-12-18' } as const;
+export const CTRL_SPACE_RELEASE = { version: '2.4.6', date: '2026-12-21' } as const;
 
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'ctrl-space',
     name: 'cosmic-ext-applet-ctrl-space',
     tagline: {
-      en: 'Quick settings & control center applet for COSMIC™',
-      hu: 'Gyorsbeállítási és vezérlőközpont applet COSMIC™-hoz',
+      en: 'Quick settings & control center for COSMIC™ and Wayland desktops',
+      hu: 'Gyorsbeállítási és vezérlőközpont COSMIC™ és Wayland asztalokhoz',
     },
     description: {
-      en: 'Native Rust applet (v2.4.1) unifying quick settings, sliders, a panel you set icon by icon, starter layout Profiles, desktop widget stacks, live open-window previews, Wayland clipboard history, Recent files, Home Assistant, Tailscale, Git/Uptime/Backups, and AI usage cards.',
-      hu: 'Natív Rust applet (v2.4.1), amely egyesíti a gyorsbeállításokat, csúszkákat, az ikononként állítható panelt, a kezdő elrendezési Profilokat, az asztali widget stackeket, élő ablak-előnézeteket, Wayland vágólapot, Legutóbbi fájlokat, Home Assistant, Tailscale, Git/Uptime/Mentések és AI használati kártyákat.',
+      en: 'Native Rust control center (v2.4.6) running as a COSMIC panel applet or standalone on KDE Plasma, Hyprland, Sway, niri, Wayfire, labwc, river, Xfce/LXQt/Budgie Wayland — with quick settings, sliders, desktop widgets, live window previews, Wayland clipboard history, Recent files, Home Assistant, Tailscale, Git/Uptime/Backups, and AI usage cards.',
+      hu: 'Natív Rust vezérlőközpont (v2.4.6) COSMIC panel appletként vagy standalone módban KDE Plasma, Hyprland, Sway, niri, Wayfire, labwc, river, Xfce/LXQt/Budgie Wayland alatt — gyorsbeállításokkal, csúszkákkal, asztali widgetekkel, élő ablak-előnézetekkel, Wayland vágólappal, Legutóbbi fájlokkal, Home Assistant, Tailscale, Git/Uptime/Mentések és AI használati kártyákkal.',
     },
     repoUrl: 'https://github.com/danielhanzs/cosmic-ext-applet-ctrl-space',
     websiteUrl: 'https://ctrlspace.dhanzs.dev/',
     internalPath: '/ctrl-space',
-    tags: ['Rust', 'COSMIC', 'Wayland', 'Flatpak', 'Fluent'],
+    tags: ['Rust', 'COSMIC', 'Wayland', 'KDE', 'Hyprland', 'Sway', 'Flatpak'],
     license: 'GPL-3.0',
     featured: true,
     status: {
-      en: 'v2.4.1 · Flagship',
-      hu: 'v2.4.1 · Főprojekt',
+      en: 'v2.4.6 · Flagship',
+      hu: 'v2.4.6 · Főprojekt',
     },
   },
   {

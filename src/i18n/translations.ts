@@ -263,9 +263,9 @@ export const translations: Record<Lang, TranslationSchema> = {
       homeTitle: 'dhanzs.dev — Hánzs Dániel · Full-Stack Web, Mobile & Native Developer',
       homeDescription:
         'Portfolio of Hánzs Dániel (danielhanzs): full-stack web, hybrid mobile and native developer, and author of Ctrl Space, the quick settings applet for COSMIC.',
-      ctrlSpaceTitle: 'Ctrl Space for COSMIC Desktop — Quick Settings Applet (v2.4.5) · dhanzs.dev',
+      ctrlSpaceTitle: 'Ctrl Space for COSMIC & Wayland Desktops — Quick Settings (v2.4.6) · dhanzs.dev',
       ctrlSpaceDescription:
-        'Ctrl Space (formerly Orbit) is a free, open-source quick settings applet for the COSMIC desktop, written in Rust, opened with Ctrl+Space. What is new, clips of every card, install steps and FAQ.',
+        'Ctrl Space (formerly Orbit) is a free, open-source quick settings and control center for COSMIC and standalone Wayland desktops (KDE Plasma, Hyprland, Sway, niri, Wayfire, labwc, river, Xfce/LXQt/Budgie Wayland), written in Rust, opened with Ctrl+Space.',
       kollerTitle: 'kolleraggregat.hu — Pro Bono Hobby Web Project · dhanzs.dev',
       kollerDescription:
         'Case study of kolleraggregat.hu: a zero-framework static website built free of charge as a hobby project for a Hungarian soundproof power generator rental & electrical service.',
@@ -313,10 +313,10 @@ export const translations: Record<Lang, TranslationSchema> = {
       ],
     },
     featured: {
-      eyebrow: 'Flagship Open Source Project · v2.4.5',
-      title: 'Ctrl Space — Control Center for COSMIC™',
+      eyebrow: 'Flagship Open Source Project · v2.4.6',
+      title: 'Ctrl Space — Control Center for COSMIC™ & Wayland',
       description:
-        'A comprehensive quick settings, launcher, and control center applet built natively for the COSMIC desktop. Combines system toggles, hardware sliders, starter layout Profiles, desktop widget stacks, live open windows, Wayland clipboard history, Recent files, Home Assistant, and live developer telemetry.',
+        'A comprehensive quick settings, launcher, and control center built natively for COSMIC and running standalone on KDE Plasma, Hyprland, Sway, niri, Wayfire, labwc, river, and Xfce/LXQt/Budgie Wayland. Combines system toggles, hardware sliders, starter layout Profiles, desktop widget stacks, live open windows, Wayland clipboard history, Recent files, Home Assistant, and live developer telemetry.',
       highlights: [
         'v2.4.1: now Ctrl Space, opened with Ctrl+Space from any app; every panel icon set on its own, right-click icon popups, to-dos as a tree',
         'Start Menu launcher search, Open windows live thumbnails (1–5/row), Wayland text/image clipboard & Screen OCR',
@@ -367,9 +367,9 @@ export const translations: Record<Lang, TranslationSchema> = {
       breadcrumbHome: 'dhanzs.dev',
       breadcrumbCurrent: 'Ctrl Space',
       eyebrow: 'Internal Project Showcase',
-      title: 'Ctrl Space for COSMIC™ Desktop',
+      title: 'Ctrl Space for COSMIC™ & Wayland Desktops',
       tagline:
-        'Quick settings, sliders, synced calendars, weather radar, notifications, and developer cards unified in one keyboard-friendly panel applet.',
+        'Quick settings, sliders, synced calendars, weather radar, notifications, and developer cards — native on COSMIC, standalone on KDE Plasma, Hyprland, Sway, niri and other Wayland desktops.',
       disclaimer:
         'Unofficial community project — not made or endorsed by System76.',
       dedicatedSiteNotice:
@@ -377,7 +377,7 @@ export const translations: Record<Lang, TranslationSchema> = {
       primaryWebsiteCta: 'Open ctrlspace.dhanzs.dev',
       githubCta: 'View on GitHub',
       sponsorCta: 'Sponsor Ctrl Space',
-      badges: ['v2.4.5', 'Rust', 'COSMIC 1.11+', 'Wayland', 'Flatpak', 'GPL-3.0'],
+      badges: ['v2.4.6', 'Rust', 'COSMIC 1.11+', 'Wayland', 'KDE / Sway / Hyprland / niri', 'Flatpak', 'GPL-3.0'],
       gallery: {
         eyebrow: 'Visual Tour',
         title: 'Interface & Layout Modes',
@@ -691,7 +691,7 @@ export const translations: Record<Lang, TranslationSchema> = {
           },
           {
             q: 'Which desktops and distributions does Ctrl Space run on?',
-            a: 'Ctrl Space needs the COSMIC desktop 1.11 or newer on Wayland: Pop!_OS, or any other Linux distribution with COSMIC installed. It is a COSMIC panel applet, so it does not run on GNOME or KDE Plasma.',
+            a: 'Ctrl Space runs natively as a panel applet on COSMIC 1.11+ and in standalone mode (ctrl-space --standalone) on any Wayland compositor supporting zwlr_layer_shell_v1: KDE Plasma 6 (Wayland), Hyprland, Sway, niri, Wayfire, labwc, river, Xfce 4.20+ Wayland, LXQt 2.x Wayland and Budgie Wayland. Packages cover .deb, .rpm, AUR, Nix, tarball and AppImage. GNOME (Mutter), Pantheon and X11-only sessions are not supported.',
           },
           {
             q: 'How do I install Ctrl Space?',
@@ -796,7 +796,7 @@ export const translations: Record<Lang, TranslationSchema> = {
           'Available directly in the COSMIC Store or reproducible locally with Rust 1.93+.',
         cosmicStoreTitle: 'Recommended: COSMIC Store (Flatpak)',
         cosmicStoreDesc:
-          'Requires COSMIC 1.11 or newer. Optional packages (ddcutil, Docker, libvirt, gamemode, tesseract-ocr, tailscale, evolution-data-server) unlock extra cards.',
+          'Native on COSMIC 1.11+, or standalone via ctrl-space --standalone on KDE Plasma Wayland, Hyprland, Sway, niri, Wayfire, labwc, river and Xfce/LXQt/Budgie Wayland. Optional packages (ddcutil, Docker, libvirt, gamemode, tesseract-ocr, tailscale, evolution-data-server) unlock extra cards.',
         cosmicStoreSteps: [
           'Open COSMIC Store, search for "Ctrl Space" under Applets, and click Install.',
           'Open COSMIC Settings → Desktop → Panel → Applets → Add applet → Ctrl Space.',
@@ -813,11 +813,11 @@ export const translations: Record<Lang, TranslationSchema> = {
       architecture: {
         title: 'Technical Footprint',
         items: [
-          { label: 'Latest Release', value: 'v2.4.5 · 2026-12-21' },
+          { label: 'Latest Release', value: 'v2.4.6 · 2026-12-21' },
           { label: 'Language', value: 'Rust (1.93+)' },
           { label: 'Toolkit', value: 'COSMIC / libcosmic (Wayland)' },
           { label: 'Localization', value: 'Project Fluent (.ftl)' },
-          { label: 'Distribution', value: 'COSMIC Store / Flatpak / Source' },
+          { label: 'Distribution', value: 'COSMIC Store / Flatpak / .deb / .rpm / AUR / Nix' },
           { label: 'License', value: 'GNU GPL-3.0' },
           { label: 'Website', value: 'ctrlspace.dhanzs.dev' },
         ],
@@ -968,9 +968,9 @@ export const translations: Record<Lang, TranslationSchema> = {
       homeTitle: 'dhanzs.dev — Hánzs Dániel · Full-Stack Web, Mobil & Natív Fejlesztő',
       homeDescription:
         'Hánzs Dániel (danielhanzs) portfóliója: full-stack web-, hibrid mobil- és natív fejlesztő, a Ctrl Space COSMIC gyorsbeállítási applet szerzője.',
-      ctrlSpaceTitle: 'Ctrl Space a COSMIC asztali környezethez — Gyorsbeállítás applet (v2.4.5) · dhanzs.dev',
+      ctrlSpaceTitle: 'Ctrl Space COSMIC és Wayland asztalokra — Gyorsbeállítások (v2.4.6) · dhanzs.dev',
       ctrlSpaceDescription:
-        'A Ctrl Space (korábban Orbit) ingyenes, nyílt forráskódú gyorsbeállítási applet a COSMIC asztalhoz, Rustban; Ctrl+Space-szel nyílik. Újdonságok, animációk minden kártyáról, telepítés és GYIK.',
+        'A Ctrl Space (korábban Orbit) ingyenes, nyílt forráskódú gyorsbeállítási vezérlőközpont COSMIC-hoz és más Wayland asztalokhoz (KDE Plasma, Hyprland, Sway, niri, Wayfire, labwc, river, Xfce/LXQt/Budgie Wayland), Rustban; Ctrl+Space-szel nyílik.',
       kollerTitle: 'kolleraggregat.hu — Ingyenes hobbi webprojekt · dhanzs.dev',
       kollerDescription:
         'A kolleraggregat.hu bemutatója: keretrendszer nélküli, ingyenes hobbi projektként készült statikus weboldal hangszigetelt aggregátor-bérbeadáshoz és villanyszerelői telepítéshez.',
@@ -1018,10 +1018,10 @@ export const translations: Record<Lang, TranslationSchema> = {
       ],
     },
     featured: {
-      eyebrow: 'Kiemelt Open Source Projekt · v2.4.5',
-      title: 'Ctrl Space — Vezérlőközpont COSMIC™-hoz',
+      eyebrow: 'Kiemelt Open Source Projekt · v2.4.6',
+      title: 'Ctrl Space — Vezérlőközpont COSMIC™ és Wayland asztalokra',
       description:
-        'Teljes értékű gyorsbeállítási, alkalmazásindító és vezérlőközpont applet natívan a COSMIC asztali környezethez. Egyesíti a gyorskapcsolókat, csúszkákat, a kezdő elrendezési Profilokat, asztali widget stackeket, élő nyitott ablakokat, Wayland vágólapot, Legutóbbi fájlokat, Home Assistantot és fejlesztői telemetriát.',
+        'Teljes értékű gyorsbeállítási, alkalmazásindító és vezérlőközpont natívan COSMIC-ra, illetve standalone módban KDE Plasma, Hyprland, Sway, niri, Wayfire, labwc, river és Xfce/LXQt/Budgie Wayland alá. Egyesíti a gyorskapcsolókat, csúszkákat, a kezdő elrendezési Profilokat, asztali widget stackeket, élő ablakokat, Wayland vágólapot, Legutóbbi fájlokat, Home Assistantot és fejlesztői telemetriát.',
       highlights: [
         'v2.4.1: mostantól Ctrl Space, Ctrl+Space-szel bárhonnan nyílik; ikononként állítható panel, jobb klikkes ikon-popupok, feladatok fa szerkezetben',
         'Start Menü indító-kereső, élő ablak-előnézetek (1–5/sor), Wayland szöveg/kép vágólap és Képernyő OCR',
@@ -1072,9 +1072,9 @@ export const translations: Record<Lang, TranslationSchema> = {
       breadcrumbHome: 'dhanzs.dev',
       breadcrumbCurrent: 'Ctrl Space',
       eyebrow: 'Belső Projekt Bemutató',
-      title: 'Ctrl Space a COSMIC™ Asztali Környezethez',
+      title: 'Ctrl Space COSMIC™ és Wayland Asztali Környezetekhez',
       tagline:
-        'Gyorsbeállítások, csúszkák, szinkronizált naptár, időjárás-radar, értesítések és fejlesztői kártyák egyetlen billentyűzetbarát panel-appletben.',
+        'Gyorsbeállítások, csúszkák, szinkronizált naptár, időjárás-radar, értesítések és fejlesztői kártyák — natívan COSMIC-on, standalone módban KDE Plasma, Hyprland, Sway, niri és más Wayland asztalokon.',
       disclaimer:
         'Nem hivatalos közösségi projekt — nem a System76 készíti vagy támogatja.',
       dedicatedSiteNotice:
@@ -1082,7 +1082,7 @@ export const translations: Record<Lang, TranslationSchema> = {
       primaryWebsiteCta: 'Megnyitás: ctrlspace.dhanzs.dev',
       githubCta: 'Megtekintés GitHubon',
       sponsorCta: 'Ctrl Space támogatása',
-      badges: ['v2.4.5', 'Rust', 'COSMIC 1.11+', 'Wayland', 'Flatpak', 'GPL-3.0'],
+      badges: ['v2.4.6', 'Rust', 'COSMIC 1.11+', 'Wayland', 'KDE / Sway / Hyprland / niri', 'Flatpak', 'GPL-3.0'],
       gallery: {
         eyebrow: 'Vizuális Túra',
         title: 'Felületek és Elrendezési Módok',
@@ -1396,7 +1396,7 @@ export const translations: Record<Lang, TranslationSchema> = {
           },
           {
             q: 'Milyen asztali környezeten és disztribúción fut?',
-            a: 'A Ctrl Space-hez COSMIC 1.11 vagy újabb kell Wayland alatt: Pop!_OS, vagy bármely más Linux disztribúció, amelyre a COSMIC telepítve van. COSMIC panel applet, ezért GNOME-on és KDE Plasmán nem fut.',
+            a: 'A Ctrl Space natív panel appletként fut COSMIC 1.11+ alatt, standalone módban (ctrl-space --standalone) pedig minden zwlr_layer_shell_v1-et támogató Wayland compositoron: KDE Plasma 6 (Wayland), Hyprland, Sway, niri, Wayfire, labwc, river, Xfce 4.20+ Wayland, LXQt 2.x Wayland és Budgie Wayland. Elérhető .deb, .rpm, AUR, Nix, tarball és AppImage csomagokkal. A GNOME (Mutter), Pantheon és az X11-es sessionök nem támogatottak.',
           },
           {
             q: 'Hogyan telepíthetem a Ctrl Space-t?',
@@ -1501,7 +1501,7 @@ export const translations: Record<Lang, TranslationSchema> = {
           'Elérhető közvetlenül a COSMIC Store-ból vagy helyben lefordítható Rust 1.93+ környezettel.',
         cosmicStoreTitle: 'Ajánlott: COSMIC Store (Flatpak)',
         cosmicStoreDesc:
-          'COSMIC 1.11 vagy újabb verzió szükséges. Opcionális csomagok (ddcutil, Docker, libvirt, gamemode, tesseract-ocr, tailscale, evolution-data-server) extra kártyákat nyitnak meg.',
+          'Natív COSMIC 1.11+ alatt, vagy standalone módban (ctrl-space --standalone) KDE Plasma Wayland, Hyprland, Sway, niri, Wayfire, labwc, river és Xfce/LXQt/Budgie Wayland alatt. Opcionális csomagok (ddcutil, Docker, libvirt, gamemode, tesseract-ocr, tailscale, evolution-data-server) extra kártyákat nyitnak meg.',
         cosmicStoreSteps: [
           'Nyisd meg a COSMIC Store-t, keress rá az "Ctrl Space" névre az Applets alatt, és kattints a Telepítésre.',
           'COSMIC Settings → Desktop → Panel → Applets → Add applet → Ctrl Space.',
@@ -1518,11 +1518,11 @@ export const translations: Record<Lang, TranslationSchema> = {
       architecture: {
         title: 'Technikai Adatok',
         items: [
-          { label: 'Legújabb kiadás', value: 'v2.4.5 · 2026-12-21' },
+          { label: 'Legújabb kiadás', value: 'v2.4.6 · 2026-12-21' },
           { label: 'Nyelv', value: 'Rust (1.93+)' },
           { label: 'Környezet', value: 'COSMIC / libcosmic (Wayland)' },
           { label: 'Honosítás', value: 'Project Fluent (.ftl)' },
-          { label: 'Terjesztés', value: 'COSMIC Store / Flatpak / Forrás' },
+          { label: 'Terjesztés', value: 'COSMIC Store / Flatpak / .deb / .rpm / AUR / Nix' },
           { label: 'Licenc', value: 'GNU GPL-3.0' },
           { label: 'Hivatalos oldal', value: 'ctrlspace.dhanzs.dev' },
         ],
