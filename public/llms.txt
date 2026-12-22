@@ -12,7 +12,7 @@
 
 ## Projects
 
-- [Ctrl Space (cosmic-ext-applet-ctrl-space)](https://dhanzs.dev/ctrl-space): free, GPL-3.0 quick settings and control center for COSMIC and standalone Wayland desktops (KDE Plasma, Hyprland, Sway, niri, Wayfire, labwc, river, Xfce/LXQt/Budgie Wayland), written in Rust. Tiles, sliders, calendar, weather, notifications, to-dos and developer cards in one popup. Latest version 2.4.6 (2026-12-21). Own site: https://ctrlspace.dhanzs.dev/
+- [Ctrl Space (cosmic-ext-applet-ctrl-space)](https://dhanzs.dev/ctrl-space): free, GPL-3.0 quick settings and control center for COSMIC and standalone Wayland desktops (KDE Plasma, Hyprland, Sway, niri, Wayfire, labwc, river, Xfce/LXQt/Budgie Wayland), written in Rust. Tiles, sliders, calendar, weather, notifications, to-dos and developer cards in one popup. Latest version 2.5.0 (2026-12-22). Own site: https://ctrlspace.dhanzs.dev/
 - [kolleraggregat.hu](https://dhanzs.dev/kolleraggregat): a zero-framework static website with local SEO and Schema.org data, built free of charge as a hobby project for a Hungarian soundproof power generator rental and electrical service
 - [cosmic-flatpak](https://github.com/danielhanzs/cosmic-flatpak): Flatpak packaging work for COSMIC desktop applets
 - [ts-required-decorator](https://github.com/danielhanzs/ts-required-decorator): a small TypeScript decorator for required properties and parameters
