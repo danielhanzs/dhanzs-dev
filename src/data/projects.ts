@@ -19,11 +19,11 @@ export const SOCIAL_LINKS = {
   githubSponsors: 'https://github.com/sponsors/danielhanzs',
   kofi: 'https://ko-fi.com/danielhanzs',
   ctrlSpaceWebsite: 'https://ctrlspace.dhanzs.dev/',
-  ctrlSpaceRepo: 'https://github.com/danielhanzs/cosmic-ext-applet-ctrl-space',
+  ctrlSpaceRepo: 'https://github.com/danielhanzs/ctrl-space',
   kollerWebsite: 'https://www.kolleraggregat.hu/',
   kollerRepo: 'https://github.com/danielhanzs/kolleraggregat-hu',
-  ctrlSpaceChangelog: 'https://github.com/danielhanzs/cosmic-ext-applet-ctrl-space/blob/main/CHANGELOG.md',
-  ctrlSpaceReleases: 'https://github.com/danielhanzs/cosmic-ext-applet-ctrl-space/releases',
+  ctrlSpaceChangelog: 'https://github.com/danielhanzs/ctrl-space/blob/main/CHANGELOG.md',
+  ctrlSpaceReleases: 'https://github.com/danielhanzs/ctrl-space/releases',
 } as const;
 
 /** Ctrl Space's latest release, for the structured data. */
@@ -41,7 +41,7 @@ export const PROJECTS: ProjectItem[] = [
       en: 'Native Rust control center (v2.5.0) running as a COSMIC panel applet or standalone on KDE Plasma, Hyprland, Sway, niri, Wayfire, labwc, river, Xfce/LXQt/Budgie Wayland — with quick settings, sliders, desktop widgets, live window previews, Wayland clipboard history, Recent files, Home Assistant, Tailscale, Git/Uptime/Backups, and AI usage cards.',
       hu: 'Natív Rust vezérlőközpont (v2.5.0) COSMIC panel appletként vagy standalone módban KDE Plasma, Hyprland, Sway, niri, Wayfire, labwc, river, Xfce/LXQt/Budgie Wayland alatt — gyorsbeállításokkal, csúszkákkal, asztali widgetekkel, élő ablak-előnézetekkel, Wayland vágólappal, Legutóbbi fájlokkal, Home Assistant, Tailscale, Git/Uptime/Mentések és AI használati kártyákkal.',
     },
-    repoUrl: 'https://github.com/danielhanzs/cosmic-ext-applet-ctrl-space',
+    repoUrl: 'https://github.com/danielhanzs/ctrl-space',
     websiteUrl: 'https://ctrlspace.dhanzs.dev/',
     internalPath: '/ctrl-space',
     tags: ['Rust', 'COSMIC', 'Wayland', 'KDE', 'Hyprland', 'Sway', 'Flatpak'],

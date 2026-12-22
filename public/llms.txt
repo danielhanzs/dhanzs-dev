@@ -42,7 +42,7 @@
 
 - [GitHub profile](https://github.com/danielhanzs)
 - [Ctrl Space's site](https://ctrlspace.dhanzs.dev/) and its [summary for language models](https://ctrlspace.dhanzs.dev/llms.txt)
-- [Ctrl Space source](https://github.com/danielhanzs/cosmic-ext-applet-ctrl-space) and [changelog](https://github.com/danielhanzs/cosmic-ext-applet-ctrl-space/blob/main/CHANGELOG.md)
+- [Ctrl Space source](https://github.com/danielhanzs/ctrl-space) and [changelog](https://github.com/danielhanzs/ctrl-space/blob/main/CHANGELOG.md)
 
 ## Optional
 
